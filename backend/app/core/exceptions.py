@@ -208,3 +208,27 @@ def register_exception_handlers(app: FastAPI) -> None:
                 "request_id": request_id,
             },
         )
+
+
+class InvalidNumber(ValueError):
+    """Raised when a string cannot be parsed as a valid number."""
+
+
+class PlaceholderValue(ValueError):
+    """Raised when an RHP placeholder is used where a number is expected."""
+
+
+class UnknownUnit(ValueError):
+    """Raised when a unit is not supported by the unit catalogue."""
+
+
+class IncompatibleUnits(ValueError):
+    """Raised when two units cannot be converted into each other."""
+
+
+class UnparseablePeriod(ValueError):
+    """Raised when a financial period label cannot be interpreted."""
+
+
+class InterimNotAnnualised(ValueError):
+    """Raised when an interim financial period is annualised."""
