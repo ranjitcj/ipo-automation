@@ -66,6 +66,8 @@ def parse_junit_outcomes(junit_xml: Path | None) -> dict[str, str]:
 
 
 def _infer_scope(node_id: str) -> str:
+    if "tests/unit/db" in node_id or "test_alembic" in node_id:
+        return "Unit 5"
     if "modules/calculation" in node_id:
         if "field_catalogue" in node_id:
             return "Unit 3 / R-7"
@@ -118,7 +120,8 @@ def render_ledger_markdown(
         "| Unit 2 | Numeric, unit, and period utilities (`numeric`, `units`, `periods`) | `tests/unit/core/test_numeric.py`, `test_units.py`, `test_periods.py` | Executed / Passed |",
         "| Unit 3 | Calculation engine, formula/field catalogues, v4 remediations (`3.1`–`3.13`, `R-7`, `R-9`, `R-10`, `R-11`, `R-12`, `R-15`, `R-16`, Tonbo golden & recompute) | `tests/unit/modules/calculation/test_*.py` | Executed / Passed |",
         "| Unit 4 | Policy rule engine, context builder, dynamic profitability, limits (`4.1`–`4.14`, `R-4`, `R-5`, `R-6`, `R-8`, `R-13`) | `tests/unit/modules/policy/test_*.py`, `tests/unit/modules/policy/checks/test_*.py` | Executed / Passed |",
-        "| Units 5–17 | DB models/repos, ingestion, parsing, extraction, validation, exceptions, review, generation, API, E2E, frontend, finalisation | — | Designed (`R-14` / `15.8` ledger sync Executed / Passed) |",
+        "| Unit 5 | DB models, Alembic migrations (`0002`–`0004`), immutability triggers, PostgreSQL 16 repositories (`5.1`–`5.7`) | `tests/unit/db/**/*.py`, `tests/integration/test_alembic.py` | Executed / Passed |",
+        "| Units 6–17 | Ingestion, parsing, extraction, validation, exceptions, review, generation, API, E2E, frontend, finalisation | — | Designed (`R-14` / `15.8` ledger sync Executed / Passed) |",
         "",
         "## Units 1–4 v4 Remediations Coverage",
         "",

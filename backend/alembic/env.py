@@ -29,6 +29,7 @@ config.set_main_option(
 
 # Import model modules here as they are created.
 # This ensures Alembic detects their metadata.
+import app.db.models  # noqa: F401
 target_metadata = Base.metadata
 
 

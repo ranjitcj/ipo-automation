@@ -10,7 +10,8 @@ Progress vocabulary: `Designed` / `Implemented` / `Executed` / `Passed` / `Faile
 | Unit 2 | Numeric, unit, and period utilities (`numeric`, `units`, `periods`) | `tests/unit/core/test_numeric.py`, `test_units.py`, `test_periods.py` | Executed / Passed |
 | Unit 3 | Calculation engine, formula/field catalogues, v4 remediations (`3.1`–`3.13`, `R-7`, `R-9`, `R-10`, `R-11`, `R-12`, `R-15`, `R-16`, Tonbo golden & recompute) | `tests/unit/modules/calculation/test_*.py` | Executed / Passed |
 | Unit 4 | Policy rule engine, context builder, dynamic profitability, limits (`4.1`–`4.14`, `R-4`, `R-5`, `R-6`, `R-8`, `R-13`) | `tests/unit/modules/policy/test_*.py`, `tests/unit/modules/policy/checks/test_*.py` | Executed / Passed |
-| Units 5–17 | DB models/repos, ingestion, parsing, extraction, validation, exceptions, review, generation, API, E2E, frontend, finalisation | — | Designed (`R-14` / `15.8` ledger sync Executed / Passed) |
+| Unit 5 | DB models, Alembic migrations (`0002`–`0004`), immutability triggers, PostgreSQL 16 repositories (`5.1`–`5.7`) | `tests/unit/db/**/*.py`, `tests/integration/test_alembic.py` | Executed / Passed |
+| Units 6–17 | Ingestion, parsing, extraction, validation, exceptions, review, generation, API, E2E, frontend, finalisation | — | Designed (`R-14` / `15.8` ledger sync Executed / Passed) |
 
 ## Units 1–4 v4 Remediations Coverage
 
@@ -35,12 +36,12 @@ Progress vocabulary: `Designed` / `Implemented` / `Executed` / `Passed` / `Faile
 | `R-17` | `REG_UNCERTAINTY`, `REGULATORY_BREACH`, `REG_SOURCE_STALE`, `NOT_APPLICABLE`, `UNVERIFIED` enums | `tests/unit/core/test_enums.py` | Executed / Passed |
 | `R-18` | Dockerfile & Compose LibreOffice config; container runtime checks | `tests/integration/test_docker_libreoffice.py` | Static Passed; 3 container checks Skipped (Docker Desktop not running) |
 
-## Per-Test Execution Ledger (499 collected tests)
+## Per-Test Execution Ledger (521 collected tests)
 
 | Test ID | Unit / Scope | Designed | Implemented | Executed | Passed | Failed | Fixture Status |
 |---|---|---|---|---|---|---|---|
-| `tests/integration/test_alembic.py::test_1_9_T1_upgrade_head_succeeds` | Unit 1 | Yes | Yes | Yes | Yes | No | unit / isolated |
-| `tests/integration/test_alembic.py::test_1_9_T2_downgrade_and_upgrade_repeatable` | Unit 1 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/integration/test_alembic.py::test_1_9_T1_upgrade_head_succeeds` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/integration/test_alembic.py::test_1_9_T2_downgrade_and_upgrade_repeatable` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/integration/test_docker_libreoffice.py::test_r18_dockerfile_and_compose_include_libreoffice_and_backend` | Unit 1 / R-18 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/integration/test_docker_libreoffice.py::test_r18_soffice_version_succeeds_in_container` | Unit 1 / R-18 | Yes | Yes | No | No | No | skipped (host Docker unavailable) |
 | `tests/integration/test_docker_libreoffice.py::test_r18_sample_docx_converts_to_pdf_with_pages` | Unit 1 / R-18 | Yes | Yes | No | No | No | skipped (host Docker unavailable) |
@@ -152,6 +153,28 @@ Progress vocabulary: `Designed` / `Implemented` / `Executed` / `Passed` / `Faile
 | `tests/unit/core/test_units.py::test_float_value_rejected` | Unit 2 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/core/test_units.py::test_unknown_target_unit_rejected` | Unit 2 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/core/test_units.py::test_negative_amount_conversion` | Unit 2 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/db/repositories/test_audit_repo.py::test_5_7_t1_three_appends_increment_seq_and_chain_hashes` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/db/repositories/test_audit_repo.py::test_5_7_t2_two_threads_append_concurrently_without_duplicate_seq` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/db/repositories/test_audit_repo.py::test_5_7_t3_direct_update_on_audit_events_rejected` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/db/repositories/test_document_repo.py::test_5_2_t1_add_then_get_returns_same_data` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/db/repositories/test_document_repo.py::test_5_2_t2_get_unknown_id_raises_not_found` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/db/repositories/test_document_repo.py::test_5_2_t3_list_filters_by_doc_type_and_confidentiality` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/db/repositories/test_field_repo.py::test_5_4_t1_no_override_returns_extracted_value` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/db/repositories/test_field_repo.py::test_5_4_t2_with_override_returns_override_value_and_id` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/db/repositories/test_field_repo.py::test_5_4_t3_two_unresolved_conflicting_rows_return_status_conflict` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/db/repositories/test_field_repo.py::test_5_4_t4_absent_field_returns_not_available` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/db/repositories/test_metric_compliance_exception_repos.py::test_5_6_t1_save_metrics_and_compliance_for_run1_and_run2` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/db/repositories/test_metric_compliance_exception_repos.py::test_5_6_t2_and_t3_exception_upsert_dedupes_and_reopens_resolved` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/db/repositories/test_override_repo.py::test_5_5_t1_two_overrides_history_length_two_original_unchanged` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/db/repositories/test_override_repo.py::test_5_5_t2_empty_reason_raises_validation_failed` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/db/repositories/test_page_repo.py::test_5_3_t1_insert_554_pages_count_ordered` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/db/repositories/test_page_repo.py::test_5_3_t2_page_out_of_range_raises_not_found` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/db/repositories/test_page_repo.py::test_5_3_t3_search_text_ilike_returns_expected_pages` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/db/test_schema_and_triggers.py::test_5_1_t1_duplicate_document_checksum_in_same_case_rejected` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/db/test_schema_and_triggers.py::test_5_1_t2_update_on_extracted_fields_rejected_by_pg_trigger` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/db/test_schema_and_triggers.py::test_5_1_t3_delete_on_audit_events_rejected_by_pg_trigger` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/db/test_schema_and_triggers.py::test_5_1_update_and_delete_on_documents_and_pages_rejected_by_pg_trigger` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/db/test_schema_and_triggers.py::test_5_1_t4_money_columns_are_numeric_round_trip_keeps_exact_scale` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/calculation/test_allotment.py::test_3_7_t1_allotment_at_25x` | Unit 3 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/calculation/test_allotment.py::test_3_7_t2_allotment_at_50x` | Unit 3 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/calculation/test_allotment.py::test_3_7_t3_concentration_boundary_at_11_9x` | Unit 3 | Yes | Yes | Yes | Yes | No | unit / isolated |
