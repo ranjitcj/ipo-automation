@@ -8,6 +8,9 @@ from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
+_BACKEND_DIR = Path(__file__).resolve().parents[1]
+
+
 class Settings(BaseSettings):
     # Application
     app_name: str = "IPO Automation API"
@@ -17,7 +20,7 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173"
 
     # Storage
-    storage_root: Path = Path("storage")
+    storage_root: Path = _BACKEND_DIR / "storage"
     max_upload_mb: int = Field(default=50, gt=0)
     allowed_extensions: list[str] = [".pdf", ".xlsx", ".xls", ".csv"]
 
@@ -38,16 +41,16 @@ class Settings(BaseSettings):
     display_tolerance: Decimal = Decimal("0.01")
 
     # Configuration directories
-    catalogue_dir: Path = Path("app/config_data")
-    policy_dir: Path = Path("app/policy")
-    template_dir: Path = Path("app/templates")
+    catalogue_dir: Path = _BACKEND_DIR / "app" / "config_data"
+    policy_dir: Path = _BACKEND_DIR / "app" / "policy"
+    template_dir: Path = _BACKEND_DIR / "app" / "templates"
 
     # Logging
     log_level: str = "INFO"
     log_json: bool = True
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=(str(_BACKEND_DIR / ".env"), ".env"),
         env_file_encoding="utf-8",
         extra="ignore",
         case_sensitive=False,
@@ -63,6 +66,14 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def validate_settings(self):
+        # Resolve relative storage_root against backend root if invoked outside backend/
+        if (
+            not self.storage_root.is_absolute()
+            and not self.storage_root.exists()
+            and (_BACKEND_DIR / self.storage_root).exists()
+        ):
+            self.storage_root = _BACKEND_DIR / self.storage_root
+
         # Validate storage directory
         if not self.storage_root.exists():
             raise ValueError(

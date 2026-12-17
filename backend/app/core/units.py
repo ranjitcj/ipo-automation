@@ -48,10 +48,12 @@ _MONETARY_FACTORS: dict[str, Decimal] = {
 
 _NON_CONVERTIBLE_UNITS = {
     "percent",
+    "percentage",
     "shares",
     "count",
     "rupees_per_share",
     "ratio",
+    "days",
 }
 
 
@@ -60,6 +62,8 @@ _SUPPORTED_UNITS = (
     set(_MONETARY_FACTORS)
     | _NON_CONVERTIBLE_UNITS
 )
+
+SUPPORTED_UNITS = frozenset(_SUPPORTED_UNITS)
 
 
 # ---------------------------------------------------------

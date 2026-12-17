@@ -414,6 +414,7 @@ def parse_period(label: str) -> Period:
 # =========================================================
 
 
+
 def periods_comparable(
     a: Period,
     b: Period,
@@ -422,10 +423,12 @@ def periods_comparable(
     Determine whether two financial periods are comparable.
 
     Rules:
-        - Both must have the same kind.
-        - Both must have the same month duration.
+        - Both must have the same period kind.
+        - Both must have the same duration.
         - Two point-in-time periods are comparable.
         - Annual and interim periods cannot be compared.
+        - Interim periods with equal duration are comparable,
+          regardless of their calendar months.
     """
 
     if not isinstance(a, Period) or not isinstance(b, Period):
@@ -433,16 +436,17 @@ def periods_comparable(
             "Both arguments must be Period instances"
         )
 
+    if a.kind != b.kind:
+        return False
+
     if (
         a.kind == PeriodKind.POINT_IN_TIME
         and b.kind == PeriodKind.POINT_IN_TIME
     ):
         return True
 
-    return (
-        a.kind == b.kind
-        and a.months == b.months
-    )
+    return a.months == b.months
+
 
 
 # =========================================================

@@ -17,9 +17,14 @@ if config.config_file_name is not None:
 # Load database URL from application settings
 settings = get_settings()
 
+database_url = config.get_main_option("sqlalchemy.url")
+
+if not database_url or "placeholder" in database_url:
+    database_url = settings.database_url
+
 config.set_main_option(
     "sqlalchemy.url",
-    settings.database_url.replace("%", "%%"),
+    database_url.replace("%", "%%"),
 )
 
 # Import model modules here as they are created.

@@ -232,3 +232,14 @@ class UnparseablePeriod(ValueError):
 
 class InterimNotAnnualised(ValueError):
     """Raised when an interim financial period is annualised."""
+
+class CatalogueError(ValueError):
+    """Raised when formula catalogue validation fails."""
+
+
+class UnsafeExpression(CatalogueError):
+    """Raised when a formula contains unsupported syntax."""
+
+
+class UnknownFormulaError(NotFound, CatalogueError):
+    """Raised when a requested formula_id does not exist in the catalogue."""

@@ -1,0 +1,379 @@
+schema_version: 1
+
+formulas:
+  - formula_id: revenue_growth
+    formula_name: Revenue Growth
+    expression: ((current_revenue - previous_revenue) / previous_revenue) * 100
+    inputs:
+      - input_name: current_revenue
+        field_key: revenue_from_operations
+        period_offset: 0
+      - input_name: previous_revenue
+        field_key: revenue_from_operations
+        period_offset: -1
+    result_unit: percent
+    display_places: 2
+    comparable_required: true
+    positive_denominator: true
+    source_note: Data Document section 4
+
+  - formula_id: ebitda_margin
+    formula_name: EBITDA Margin
+    expression: (ebitda / revenue) * 100
+    inputs:
+      - input_name: ebitda
+        field_key: ebitda
+      - input_name: revenue
+        field_key: revenue_from_operations
+    result_unit: percent
+    display_places: 2
+    comparable_required: true
+    positive_denominator: true
+    source_note: Data Document section 4
+
+  - formula_id: pat_margin
+    formula_name: PAT Margin
+    expression: (pat / revenue) * 100
+    inputs:
+      - input_name: pat
+        field_key: profit_after_tax
+      - input_name: revenue
+        field_key: revenue_from_operations
+    result_unit: percent
+    display_places: 2
+    comparable_required: true
+    positive_denominator: true
+    source_note: Data Document section 4 - governing definition
+
+  - formula_id: pat_margin_on_total_income
+    formula_name: PAT Margin on Total Income
+    expression: (pat / total_income) * 100
+    inputs:
+      - input_name: pat
+        field_key: profit_after_tax
+      - input_name: total_income
+        field_key: total_income
+    result_unit: percent
+    display_places: 2
+    comparable_required: true
+    positive_denominator: true
+    source_note: Reference reconciliation metric
+
+  - formula_id: debt_to_equity
+    formula_name: Debt to Equity
+    expression: total_debt / net_worth
+    inputs:
+      - input_name: total_debt
+        field_key: total_debt
+      - input_name: net_worth
+        field_key: closing_net_worth
+    result_unit: ratio
+    display_places: 2
+    comparable_required: true
+    positive_denominator: true
+    source_note: Data Document section 4
+
+  - formula_id: ronw_closing
+    formula_name: Return on Net Worth - Closing
+    expression: (pat / closing_net_worth) * 100
+    inputs:
+      - input_name: pat
+        field_key: profit_after_tax
+      - input_name: closing_net_worth
+        field_key: closing_net_worth
+        period_offset: 0
+    result_unit: percent
+    display_places: 2
+    comparable_required: true
+    positive_denominator: true
+    source_note: RHP KPI definition - verify against RHP
+
+  - formula_id: ronw_average
+    formula_name: Return on Net Worth - Average
+    expression: (pat / average_net_worth) * 100
+    inputs:
+      - input_name: pat
+        field_key: profit_after_tax
+      - input_name: average_net_worth
+        field_key: average_net_worth
+    result_unit: percent
+    display_places: 2
+    positive_denominator: true
+    source_note: RHP KPI definition - verify against RHP
+
+  - formula_id: cagr
+    formula_name: Compound Annual Growth Rate
+    expression: (((end_value / start_value) ** (1 / years)) - 1) * 100
+    inputs:
+      - input_name: end_value
+        field_key: revenue_from_operations
+        period_offset: 0
+      - input_name: start_value
+        field_key: revenue_from_operations
+        period_offset: -2
+      - input_name: years
+        field_key: cagr_years
+    result_unit: percent
+    display_places: 2
+    comparable_required: false
+    positive_denominator: true
+    source_note: Data Document section 4
+
+  - formula_id: nav_per_share
+    formula_name: Net Asset Value per Share
+    expression: (net_worth * 10000000) / equity_shares
+    inputs:
+      - input_name: net_worth
+        field_key: closing_net_worth
+      - input_name: equity_shares
+        field_key: pre_issue_equity_shares
+    result_unit: rupees_per_share
+    display_places: 2
+    positive_denominator: true
+    source_note: Data Document section 4
+
+  - formula_id: eps_pat_over_post_issue_shares
+    formula_name: EPS - PAT / Post Issue Shares
+    expression: (pat * 10000000) / post_issue_shares
+    inputs:
+      - input_name: pat
+        field_key: profit_after_tax
+      - input_name: post_issue_shares
+        field_key: post_issue_equity_shares
+    result_unit: rupees_per_share
+    display_places: 2
+    comparable_required: false
+    positive_denominator: true
+    source_note: Reference working basis
+
+  - formula_id: pe_rhp_diluted_basis
+    formula_name: P/E - RHP Diluted EPS Basis
+    expression: issue_price / rhp_diluted_eps
+    inputs:
+      - input_name: issue_price
+        field_key: issue_price
+      - input_name: rhp_diluted_eps
+        field_key: rhp_diluted_eps
+    result_unit: ratio
+    display_places: 2
+    comparable_required: false
+    positive_denominator: true
+    negative_denominator_not_meaningful: true
+    source_note: RHP diluted EPS basis
+
+  - formula_id: pe_working_basis
+    formula_name: P/E - Working Basis
+    expression: issue_price / eps
+    inputs:
+      - input_name: issue_price
+        field_key: issue_price
+      - input_name: eps
+        field_key: eps_pat_over_post_issue_shares
+    result_unit: ratio
+    display_places: 2
+    comparable_required: false
+    positive_denominator: true
+    negative_denominator_not_meaningful: true
+    source_note: Reference working reconciliation
+
+  - formula_id: post_offer_market_cap
+    formula_name: Post-Offer Market Capitalisation
+    expression: (issue_price * post_issue_shares) / 10000000
+    inputs:
+      - input_name: issue_price
+        field_key: issue_price
+      - input_name: post_issue_shares
+        field_key: post_issue_equity_shares
+    result_unit: INR crore
+    display_places: 2
+    source_note: Data Document section 4
+
+  - formula_id: enterprise_value
+    formula_name: Enterprise Value
+    expression: market_cap + debt - cash
+    inputs:
+      - input_name: market_cap
+        field_key: post_offer_market_cap
+      - input_name: debt
+        field_key: total_debt
+      - input_name: cash
+        field_key: cash_and_cash_equivalents
+    result_unit: INR crore
+    display_places: 2
+    source_note: Market capitalisation + debt - cash
+
+  - formula_id: ev_ebitda
+    formula_name: EV / EBITDA
+    expression: enterprise_value / ebitda
+    inputs:
+      - input_name: enterprise_value
+        field_key: enterprise_value
+      - input_name: ebitda
+        field_key: ebitda
+    result_unit: ratio
+    display_places: 2
+    comparable_required: true
+    positive_denominator: true
+    source_note: Valuation metric
+
+  - formula_id: price_to_book
+    formula_name: Price to Book
+    expression: issue_price / book_value_per_share
+    inputs:
+      - input_name: issue_price
+        field_key: issue_price
+      - input_name: book_value_per_share
+        field_key: book_value_per_share
+    result_unit: ratio
+    display_places: 2
+    positive_denominator: true
+    source_note: Valuation metric
+
+  - formula_id: peer_median_pe
+    formula_name: Peer Median P/E
+    expression: (peer_1_pe + peer_2_pe + peer_3_pe) - min(peer_1_pe, peer_2_pe, peer_3_pe) - max(peer_1_pe, peer_2_pe, peer_3_pe)
+    inputs:
+      - input_name: peer_1_pe
+        field_key: peer_1_pe
+      - input_name: peer_2_pe
+        field_key: peer_2_pe
+      - input_name: peer_3_pe
+        field_key: peer_3_pe
+    result_unit: ratio
+    display_places: 2
+    source_note: Data Document section 4 - peer comparison
+
+  - formula_id: premium_discount_to_peer
+    formula_name: Premium / Discount to Peer Median
+    expression: ((ipo_multiple / peer_median) - 1) * 100
+    inputs:
+      - input_name: ipo_multiple
+        field_key: pe_working_basis
+      - input_name: peer_median
+        field_key: peer_median_pe
+    result_unit: percent
+    display_places: 2
+    positive_denominator: true
+    source_note: Data Document section 4 - IPO multiple / peer median - 1
+
+  - formula_id: free_float_offer_basis
+    formula_name: Free Float - Offer Basis
+    expression: (public_offer_shares / post_issue_shares) * 100
+    inputs:
+      - input_name: public_offer_shares
+        field_key: public_offer_shares
+      - input_name: post_issue_shares
+        field_key: post_issue_equity_shares
+    result_unit: percent
+    display_places: 2
+    positive_denominator: true
+    source_note: Data Document section 4 - offer basis
+
+  - formula_id: free_float_policy_basis
+    formula_name: Free Float - Policy Basis
+    expression: ((post_issue_shares - promoter_shares - locked_in_shares) / post_issue_shares) * 100
+    inputs:
+      - input_name: post_issue_shares
+        field_key: post_issue_equity_shares
+      - input_name: promoter_shares
+        field_key: promoter_holding_shares
+      - input_name: locked_in_shares
+        field_key: lock_in_shares
+    result_unit: percent
+    display_places: 2
+    positive_denominator: true
+    source_note: Policy basis excluding promoter holding and lock-in shares
+
+  - formula_id: allocation_value
+    formula_name: Anchor / Investor Allocation Value
+    expression: (allotted_shares * issue_price) / 10000000
+    inputs:
+      - input_name: allotted_shares
+        field_key: anchor_allotted_shares
+      - input_name: issue_price
+        field_key: issue_price
+    result_unit: INR crore
+    display_places: 2
+    source_note: Data Document section 4 - anchor allocation value
+
+  - formula_id: anchor_category_shares
+    formula_name: Anchor Category Share Percentage
+    expression: (category_shares / total_anchor_shares) * 100
+    inputs:
+      - input_name: category_shares
+        field_key: anchor_category_allotted_shares
+      - input_name: total_anchor_shares
+        field_key: total_anchor_shares
+    result_unit: percent
+    display_places: 2
+    positive_denominator: true
+    source_note: Data Document section 4 - anchor category shares
+
+  - formula_id: top5_top10_concentration
+    formula_name: Top-5 / Top-10 Anchor Concentration
+    expression: (top_n_allocation / total_anchor_allocation) * 100
+    inputs:
+      - input_name: top_n_allocation
+        field_key: top_n_anchor_allocation_value
+      - input_name: total_anchor_allocation
+        field_key: total_anchor_allocation_value
+    result_unit: percent
+    display_places: 2
+    positive_denominator: true
+    source_note: Data Document section 4 - anchor concentration
+
+  - formula_id: mf_scheme_count
+    formula_name: Mutual Fund Scheme Count
+    expression: distinct_mf_schemes
+    inputs:
+      - input_name: distinct_mf_schemes
+        field_key: mf_scheme_count_input
+    result_unit: count
+    display_places: 0
+    source_note: Data Document section 4 - anchor MF scheme count
+
+  - formula_id: working_capital_days
+    formula_name: Net Working Capital Days
+    expression: ((trade_receivables + inventories - trade_payables) / revenue) * 365
+    inputs:
+      - input_name: trade_receivables
+        field_key: trade_receivables
+      - input_name: inventories
+        field_key: inventories
+      - input_name: trade_payables
+        field_key: trade_payables
+      - input_name: revenue
+        field_key: revenue_from_operations
+    result_unit: days
+    display_places: 1
+    comparable_required: true
+    positive_denominator: true
+    source_note: Data Document section 4 - working capital cycle
+
+  - formula_id: cash_conversion
+    formula_name: Cash Conversion Ratio
+    expression: (cfo / ebitda) * 100
+    inputs:
+      - input_name: cfo
+        field_key: cash_flow_from_operations
+      - input_name: ebitda
+        field_key: ebitda
+    result_unit: percent
+    display_places: 2
+    comparable_required: true
+    positive_denominator: true
+    source_note: Data Document section 4 - CFO / EBITDA
+
+  - formula_id: top10_customer_share
+    formula_name: Top-10 Customer Revenue Share
+    expression: (top10_customer_revenue / revenue) * 100
+    inputs:
+      - input_name: top10_customer_revenue
+        field_key: top10_customer_revenue
+      - input_name: revenue
+        field_key: revenue_from_operations
+    result_unit: percent
+    display_places: 2
+    comparable_required: true
+    positive_denominator: true
+    source_note: Data Document section 4 - customer concentration
