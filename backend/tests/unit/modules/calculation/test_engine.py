@@ -1305,7 +1305,7 @@ def test_3_4_point_in_time_same_date_comparable_with_annual():
 
 
 def test_3_5_t1_and_t2_tonbo_ebitda_and_pat_margins():
-    from tests.fixtures.tonbo.ground_truth import (
+    from tests.fixtures.tonbo.synthetic_unverified import (
         FY26,
         TONBO_CASE_ID,
         TonboFieldReader,
@@ -1423,7 +1423,7 @@ def test_3_5_t5_metric_persisted_with_inputs_and_field_ids(
 
 
 def test_3_6_t1_compute_all_dependency_order():
-    from tests.fixtures.tonbo.ground_truth import (
+    from tests.fixtures.tonbo.synthetic_unverified import (
         FY26,
         TONBO_CASE_ID,
         TonboFieldReader,
@@ -1447,7 +1447,7 @@ def test_3_6_t1_compute_all_dependency_order():
 
 
 def test_3_6_t3_compute_all_full_tonbo_fixture_and_blocked_record():
-    from tests.fixtures.tonbo.ground_truth import (
+    from tests.fixtures.tonbo.synthetic_unverified import (
         FY26,
         TONBO_CASE_ID,
         TonboFieldReader,
@@ -1485,7 +1485,7 @@ def test_3_6_t3_compute_all_full_tonbo_fixture_and_blocked_record():
 
 
 def test_3_6_t4_compute_all_idempotent_two_versions():
-    from tests.fixtures.tonbo.ground_truth import (
+    from tests.fixtures.tonbo.synthetic_unverified import (
         FY26,
         TONBO_CASE_ID,
         TonboFieldReader,

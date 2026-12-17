@@ -22,7 +22,16 @@ class Settings(BaseSettings):
     # Storage
     storage_root: Path = _BACKEND_DIR / "storage"
     max_upload_mb: int = Field(default=50, gt=0)
-    allowed_extensions: list[str] = [".pdf", ".xlsx", ".xls", ".csv"]
+    allowed_extensions: list[str] = [
+        ".pdf",
+        ".xlsx",
+        ".xls",
+        ".csv",
+        ".docx",
+        ".pptx",
+        ".html",
+        ".htm",
+    ]
 
     # OCR
     ocr_dpi: int = Field(default=300, gt=0)
@@ -42,8 +51,8 @@ class Settings(BaseSettings):
 
     # Configuration directories
     catalogue_dir: Path = _BACKEND_DIR / "app" / "config_data"
-    policy_dir: Path = _BACKEND_DIR / "app" / "policy"
-    template_dir: Path = _BACKEND_DIR / "app" / "templates"
+    policy_dir: Path = _BACKEND_DIR / "app" / "config_data" / "policy"
+    template_dir: Path = _BACKEND_DIR / "app" / "config_data" / "templates"
 
     # Logging
     log_level: str = "INFO"

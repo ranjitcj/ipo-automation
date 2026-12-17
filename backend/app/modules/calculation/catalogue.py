@@ -333,12 +333,23 @@ def _parse_formula(raw: dict) -> FormulaDefinition:
             )
 
         try:
+            expected_unit = item.get("expected_unit")
+            if expected_unit is not None and (
+                not isinstance(expected_unit, str)
+                or expected_unit not in SUPPORTED_UNITS
+            ):
+                raise CatalogueError(
+                    f"Unknown expected_unit {expected_unit!r} in formula {formula_id}"
+                )
             formula_input = FormulaInput(
                 input_name=item["input_name"],
                 field_key=item["field_key"],
                 period_offset=item.get("period_offset", 0),
+                expected_unit=expected_unit,
             )
 
+        except CatalogueError:
+            raise
         except (TypeError, ValueError, AttributeError) as exc:
             raise CatalogueError(
                 f"Invalid input in formula {formula_id}"

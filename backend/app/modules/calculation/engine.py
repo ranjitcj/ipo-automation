@@ -44,7 +44,11 @@ from app.modules.calculation.models import (
     CalculationReason,
     ExceptionStatus,
     FormulaDefinition,
+    FormulaInput,
+    MarketCapBand,
     MetricDelta,
+    PeerEntry,
+    PeerMedianResult,
     ResolvedInput,
 )
 
@@ -176,15 +180,92 @@ def calculate_metric(
     metric_id = str(uuid4())
 
     # -----------------------------------------------------
+    # Specialised R-9 / R-12 handling before generic input resolution
+    # -----------------------------------------------------
+
+    if formula_id == "peer_median_pe" and hasattr(field_reader, "get_peers"):
+        peers = field_reader.get_peers(case_id)
+        if peers is not None:
+            peer_summary = compute_peer_median_pe(
+                peers=peers,
+                case_id=case_id,
+                period=period,
+                catalogue_version=catalogue.version,
+                display_places=formula.display_places,
+            )
+            return _finalize(peer_summary.metric)
+
+    # -----------------------------------------------------
     # Resolve inputs
     # -----------------------------------------------------
 
-    resolved = resolve_inputs(
-        formula=formula,
-        case_id=case_id,
-        period=period,
-        field_reader=field_reader,
-    )
+    if formula_id == "cagr" and any(i.input_name == "years" for i in formula.inputs):
+        value_inputs = tuple(i for i in formula.inputs if i.input_name != "years")
+        cagr_proxy = FormulaDefinition(
+            formula_id=formula.formula_id,
+            expression="end_value / start_value",
+            inputs=value_inputs,
+            result_unit=formula.result_unit,
+            display_places=formula.display_places,
+            comparable_required=formula.comparable_required,
+            positive_denominator=formula.positive_denominator,
+            negative_denominator_not_meaningful=formula.negative_denominator_not_meaningful,
+            source_note=formula.source_note,
+            dependencies=formula.dependencies,
+            formula_name=formula.formula_name,
+        )
+        resolved = resolve_inputs(
+            formula=cagr_proxy,
+            case_id=case_id,
+            period=period,
+            field_reader=field_reader,
+        )
+        if not isinstance(resolved, ExceptionStatus):
+            by_name = {item.input_name: item for item in resolved}
+            start_item = by_name.get("start_value")
+            end_item = by_name.get("end_value")
+            if start_item is not None and end_item is not None:
+                if (
+                    start_item.period.kind == PeriodKind.INTERIM
+                    or end_item.period.kind == PeriodKind.INTERIM
+                ):
+                    resolved = ExceptionStatus(
+                        reason_code=CalculationReason.NON_COMPARABLE_PERIOD,
+                        field_key=end_item.field_key,
+                        message="CAGR requires completed annual periods, not interim",
+                    )
+                else:
+                    try:
+                        span_years = derive_cagr_years(
+                            start_item.period,
+                            end_item.period,
+                        )
+                    except ValueError as exc:
+                        resolved = ExceptionStatus(
+                            reason_code=CalculationReason.NON_COMPARABLE_PERIOD,
+                            field_key=end_item.field_key,
+                            message=str(exc),
+                        )
+                    else:
+                        years_resolved = ResolvedInput(
+                            input_name="years",
+                            field_key="cagr_years",
+                            value=span_years,
+                            unit="count",
+                            period=period,
+                            field_id="derived_period_span",
+                            source_file_id=end_item.source_file_id,
+                            source_page=end_item.source_page,
+                            validation_status="verified",
+                        )
+                        resolved = [*resolved, years_resolved]
+    else:
+        resolved = resolve_inputs(
+            formula=formula,
+            case_id=case_id,
+            period=period,
+            field_reader=field_reader,
+        )
 
     # -----------------------------------------------------
     # Handle missing or blocked inputs
@@ -603,6 +684,12 @@ class _ComputedMetricOverlayFieldReader:
             or field_key in self._catalogue.formulas
         )
 
+    def get_peers(self, case_id: str):
+        getter = getattr(self._base, "get_peers", None)
+        if callable(getter):
+            return getter(case_id)
+        return None
+
     def get_effective_value(
         self,
         case_id: str,
@@ -1018,3 +1105,372 @@ def compute_all(
         metric_repository.save_run(case_id, results)
 
     return results
+
+
+# =========================================================
+# R-9 / R-12 Specialised Engine Helpers
+# =========================================================
+
+
+def derive_cagr_years(start_period: Period, end_period: Period) -> Decimal:
+    """Derive exact year span between two completed reporting periods (R-12)."""
+    if end_period.end_date <= start_period.end_date:
+        raise ValueError("CAGR end_period must be strictly after start_period")
+
+    months_diff = (
+        (end_period.end_date.year - start_period.end_date.year) * 12
+        + (end_period.end_date.month - start_period.end_date.month)
+    )
+    if months_diff <= 0 or months_diff % 12 != 0:
+        days_diff = (end_period.end_date - start_period.end_date).days
+        return Decimal(days_diff) / Decimal("365")
+    return Decimal(months_diff // 12)
+
+
+def compute_cagr(
+    case_id: str,
+    field_reader: FieldReader,
+    start_period: Period,
+    end_period: Period,
+    field_key: str = "revenue_from_operations",
+    catalogue: FormulaCatalogue | None = None,
+) -> CalculatedMetric:
+    """Compute CAGR over arbitrary start_period -> end_period using period-derived span."""
+    cat_version = catalogue.version if catalogue is not None else "direct"
+
+    if (
+        start_period.kind == PeriodKind.INTERIM
+        or end_period.kind == PeriodKind.INTERIM
+    ):
+        return CalculatedMetric(
+            metric_id=str(uuid4()),
+            case_id=case_id,
+            formula_id="cagr",
+            period=end_period,
+            result=None,
+            display_result=None,
+            formula_text="(((end_value / start_value) ** (1 / years)) - 1) * 100",
+            inputs=(),
+            unit="percent",
+            status="BLOCKED",
+            reason_code=CalculationReason.NON_COMPARABLE_PERIOD,
+            catalogue_version=cat_version,
+        )
+
+    span_years = derive_cagr_years(start_period, end_period)
+    ad_hoc = FormulaDefinition(
+        formula_id="cagr",
+        formula_name="Compound Annual Growth Rate",
+        expression="(((end_value / start_value) ** (1 / years)) - 1) * 100",
+        inputs=(
+            FormulaInput("end_value", field_key, 0, expected_unit="INR crore"),
+            FormulaInput("start_value", field_key, 0, expected_unit="INR crore"),
+        ),
+        result_unit="percent",
+        display_places=2,
+        positive_denominator=True,
+    )
+    end_rec = field_reader.get_effective_value(case_id, field_key, end_period, 0)
+    start_rec = field_reader.get_effective_value(case_id, field_key, start_period, 0)
+    if end_rec is None or end_rec.value is None or start_rec is None or start_rec.value is None:
+        return CalculatedMetric(
+            metric_id=str(uuid4()),
+            case_id=case_id,
+            formula_id="cagr",
+            period=end_period,
+            result=None,
+            display_result=None,
+            formula_text=ad_hoc.expression,
+            inputs=(),
+            unit="percent",
+            status="BLOCKED",
+            reason_code=CalculationReason.MISSING_INPUT,
+            catalogue_version=cat_version,
+        )
+
+    resolved = [
+        ResolvedInput(
+            input_name="end_value",
+            field_key=field_key,
+            value=end_rec.value,
+            unit=end_rec.unit,
+            period=end_rec.period,
+            field_id=end_rec.field_id or "cagr_end",
+            source_file_id=end_rec.source_file_id,
+            source_page=end_rec.source_page,
+            validation_status=end_rec.validation_status,
+            override_id=end_rec.override_id,
+        ),
+        ResolvedInput(
+            input_name="start_value",
+            field_key=field_key,
+            value=start_rec.value,
+            unit=start_rec.unit,
+            period=start_rec.period,
+            field_id=start_rec.field_id or "cagr_start",
+            source_file_id=start_rec.source_file_id,
+            source_page=start_rec.source_page,
+            validation_status=start_rec.validation_status,
+            override_id=start_rec.override_id,
+        ),
+        ResolvedInput(
+            input_name="years",
+            field_key="cagr_years",
+            value=span_years,
+            unit="count",
+            period=end_period,
+            field_id="derived_period_span",
+        ),
+    ]
+    full_formula = FormulaDefinition(
+        formula_id="cagr",
+        formula_name="Compound Annual Growth Rate",
+        expression="(((end_value / start_value) ** (1 / years)) - 1) * 100",
+        inputs=(
+            FormulaInput("end_value", field_key, 0),
+            FormulaInput("start_value", field_key, 0),
+            FormulaInput("years", "cagr_years", 0),
+        ),
+        result_unit="percent",
+        display_places=2,
+        positive_denominator=True,
+    )
+    eval_res = evaluate_formula(full_formula, resolved)
+    if eval_res.value is None:
+        return CalculatedMetric(
+            metric_id=str(uuid4()),
+            case_id=case_id,
+            formula_id="cagr",
+            period=end_period,
+            result=None,
+            display_result=None,
+            formula_text=full_formula.expression,
+            inputs=tuple(resolved),
+            unit="percent",
+            status="BLOCKED",
+            reason_code=eval_res.reason_code or CalculationReason.NOT_MEANINGFUL,
+            catalogue_version=cat_version,
+        )
+
+    quantum = Decimal("0.01")
+    display_val = eval_res.value.quantize(quantum, rounding=ROUND_HALF_UP)
+    return CalculatedMetric(
+        metric_id=str(uuid4()),
+        case_id=case_id,
+        formula_id="cagr",
+        period=end_period,
+        result=eval_res.value,
+        display_result=display_val,
+        formula_text=full_formula.expression,
+        inputs=tuple(resolved),
+        unit="percent",
+        status="CALCULATED",
+        reason_code=None,
+        catalogue_version=cat_version,
+        metadata={"derived_span_years": span_years},
+    )
+
+
+def compute_peer_median_pe(
+    peers: Sequence[PeerEntry],
+    case_id: str,
+    period: Period,
+    catalogue_version: str = "direct",
+    display_places: int = 2,
+) -> PeerMedianResult:
+    """
+    Compute median P/E across included peers (R-9).
+    Even included count averages the two middle P/Es.
+    Zero included peers returns BLOCKED. Excluded peers stay listed.
+    """
+    included: list[PeerEntry] = []
+    excluded: list[PeerEntry] = []
+
+    for peer in peers:
+        if not isinstance(peer, PeerEntry):
+            raise TypeError("peers must contain PeerEntry instances")
+        if peer.include and peer.pe is not None:
+            included.append(peer)
+        else:
+            excluded.append(peer)
+
+    metadata = {
+        "included_peers": tuple(
+            {"name": p.name, "pe": p.pe, "period": str(p.period), "rationale": p.rationale}
+            for p in included
+        ),
+        "excluded_peers": tuple(
+            {"name": p.name, "pe": p.pe, "period": str(p.period), "rationale": p.rationale}
+            for p in excluded
+        ),
+    }
+
+    if not included:
+        metric = CalculatedMetric(
+            metric_id=str(uuid4()),
+            case_id=case_id,
+            formula_id="peer_median_pe",
+            period=period,
+            result=None,
+            display_result=None,
+            formula_text="median(included_peer_pes)",
+            inputs=(),
+            unit="ratio",
+            status="BLOCKED",
+            reason_code=CalculationReason.MISSING_INPUT,
+            catalogue_version=catalogue_version,
+            metadata=metadata,
+        )
+        return PeerMedianResult(
+            metric=metric,
+            included_peers=tuple(included),
+            excluded_peers=tuple(excluded),
+        )
+
+    sorted_pes = sorted(p.pe for p in included if p.pe is not None)
+    count = len(sorted_pes)
+    mid = count // 2
+    if count % 2 == 1:
+        median_val = sorted_pes[mid]
+    else:
+        median_val = (sorted_pes[mid - 1] + sorted_pes[mid]) / Decimal("2")
+
+    quantum = Decimal(1).scaleb(-display_places)
+    display_val = median_val.quantize(quantum, rounding=ROUND_HALF_UP)
+
+    resolved_inputs = tuple(
+        ResolvedInput(
+            input_name=f"peer_{idx + 1}_pe",
+            field_key="peers",
+            value=peer.pe,  # type: ignore[arg-type]
+            unit="ratio",
+            period=period,
+            field_id=f"peer:{peer.name}",
+            validation_status="verified",
+        )
+        for idx, peer in enumerate(included)
+    )
+
+    metric = CalculatedMetric(
+        metric_id=str(uuid4()),
+        case_id=case_id,
+        formula_id="peer_median_pe",
+        period=period,
+        result=median_val,
+        display_result=display_val,
+        formula_text="median(included_peer_pes)",
+        inputs=resolved_inputs,
+        unit="ratio",
+        status="CALCULATED",
+        reason_code=None,
+        catalogue_version=catalogue_version,
+        metadata=metadata,
+    )
+    return PeerMedianResult(
+        metric=metric,
+        included_peers=tuple(included),
+        excluded_peers=tuple(excluded),
+    )
+
+
+def compute_post_offer_market_cap_band(
+    case_id: str,
+    catalogue: FormulaCatalogue,
+    field_reader: FieldReader,
+    period: Period,
+) -> MarketCapBand:
+    """
+    Compute post_offer_market_cap at both floor (price_band_lower) and cap
+    (price_band_upper) prices in a single call (R-12).
+    """
+
+    class _BandPriceOverrideReader:
+        def __init__(self, base: FieldReader, price_record: EffectiveFieldValue):
+            self._base = base
+            self._price = price_record
+
+        def has_field_key(self, field_key: str) -> bool:
+            return self._base.has_field_key(field_key)
+
+        def get_effective_value(
+            self,
+            case_id: str,
+            field_key: str,
+            period: Period,
+            period_offset: int = 0,
+        ) -> EffectiveFieldValue | None:
+            if field_key == "issue_price":
+                return self._price
+            return self._base.get_effective_value(
+                case_id=case_id,
+                field_key=field_key,
+                period=period,
+                period_offset=period_offset,
+            )
+
+    lower = field_reader.get_effective_value(case_id, "price_band_lower", period, 0)
+    upper = field_reader.get_effective_value(case_id, "price_band_upper", period, 0)
+    fallback = field_reader.get_effective_value(case_id, "issue_price", period, 0)
+
+    floor_rec = lower or fallback
+    cap_rec = upper or fallback
+
+    if floor_rec is None or floor_rec.value is None or cap_rec is None or cap_rec.value is None:
+        blocked = calculate_metric(
+            catalogue=catalogue,
+            formula_id="post_offer_market_cap",
+            case_id=case_id,
+            period=period,
+            field_reader=field_reader,
+        )
+        return MarketCapBand(
+            floor=blocked,
+            cap=blocked,
+            floor_price=Decimal("0"),
+            cap_price=Decimal("0"),
+        )
+
+    floor_price_as_issue = EffectiveFieldValue(
+        field_key="issue_price",
+        value=floor_rec.value,
+        unit=floor_rec.unit,
+        period=floor_rec.period,
+        field_id=floor_rec.field_id or "price_band_lower",
+        source_file_id=floor_rec.source_file_id,
+        source_page=floor_rec.source_page,
+        validation_status=floor_rec.validation_status,
+        override_id=floor_rec.override_id,
+    )
+    cap_price_as_issue = EffectiveFieldValue(
+        field_key="issue_price",
+        value=cap_rec.value,
+        unit=cap_rec.unit,
+        period=cap_rec.period,
+        field_id=cap_rec.field_id or "price_band_upper",
+        source_file_id=cap_rec.source_file_id,
+        source_page=cap_rec.source_page,
+        validation_status=cap_rec.validation_status,
+        override_id=cap_rec.override_id,
+    )
+
+    floor_metric = calculate_metric(
+        catalogue=catalogue,
+        formula_id="post_offer_market_cap",
+        case_id=case_id,
+        period=period,
+        field_reader=_BandPriceOverrideReader(field_reader, floor_price_as_issue),
+    )
+    cap_metric = calculate_metric(
+        catalogue=catalogue,
+        formula_id="post_offer_market_cap",
+        case_id=case_id,
+        period=period,
+        field_reader=_BandPriceOverrideReader(field_reader, cap_price_as_issue),
+    )
+
+    return MarketCapBand(
+        floor=floor_metric,
+        cap=cap_metric,
+        floor_price=floor_rec.value,
+        cap_price=cap_rec.value,
+    )

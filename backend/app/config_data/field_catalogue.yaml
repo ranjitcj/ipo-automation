@@ -1,0 +1,758 @@
+schema_version: 1
+source_document: Data Document section 4 (56 fields across 4.1-4.5)
+source_status: partially_unverified_pending_data_doc
+notes: >-
+  Structured with 56 canonical fields across sections 4.1 (15), 4.2 (13),
+  4.3 (9), 4.4 (9), and 4.5 (10). Covers every key referenced by Units 3 and 4
+  plus Data Document section 4 items named in the build plan; exact field labels
+  marked data_doc_verified=false until cross-checked against the Data Document file.
+
+old_to_new_key_map:
+  pat_fy24:
+    field_key: profit_after_tax
+    period: FY24
+  pat_fy25:
+    field_key: profit_after_tax
+    period: FY25
+  pat_fy26:
+    field_key: profit_after_tax
+    period: FY26
+  pat_stub:
+    field_key: profit_after_tax
+    period: INTERIM
+  post_offer_market_cap_floor:
+    field_key: post_offer_market_cap
+    price_point: floor
+  post_offer_market_cap_cap:
+    field_key: post_offer_market_cap
+    price_point: cap
+  price_band_lower:
+    field_key: issue_price
+    price_point: floor
+  price_band_upper:
+    field_key: issue_price
+    price_point: cap
+  peer_1_pe:
+    field_key: peers
+    index: 0
+  peer_2_pe:
+    field_key: peers
+    index: 1
+  peer_3_pe:
+    field_key: peers
+    index: 2
+  cagr_years:
+    field_key: revenue_from_operations
+    dimension: period_span_years
+
+fields:
+  # ==========================================================
+  # 4.1 Issuer and Issue Details (15 fields)
+  # ==========================================================
+  - field_key: issuer_name
+    label: Issuer Name
+    category: issuer_and_issue
+    section: "4.1"
+    unit: text
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [RHP, NSE_ISSUE_INFO]
+    data_doc_verified: false
+
+  - field_key: issue_type
+    label: Issue Type (Mainboard / SME / OFS / Fresh)
+    category: issuer_and_issue
+    section: "4.1"
+    unit: text
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [RHP, NSE_ISSUE_INFO]
+    data_doc_verified: false
+
+  - field_key: fresh_issue_amount
+    label: Fresh Issue Amount
+    category: issuer_and_issue
+    section: "4.1"
+    unit: INR crore
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [RHP, PRICE_BAND_AD]
+    data_doc_verified: false
+
+  - field_key: ofs_amount
+    label: Offer for Sale Amount
+    category: issuer_and_issue
+    section: "4.1"
+    unit: INR crore
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [RHP, PRICE_BAND_AD]
+    data_doc_verified: false
+
+  - field_key: total_issue_size
+    label: Total Issue Size
+    category: issuer_and_issue
+    section: "4.1"
+    unit: INR crore
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [RHP, NSE_ISSUE_INFO, PRICE_BAND_AD]
+    data_doc_verified: false
+
+  - field_key: issue_price
+    label: Issue Price / Price Band
+    category: issuer_and_issue
+    section: "4.1"
+    unit: INR
+    dimensions: [price_point]
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [PRICE_BAND_AD, NSE_ISSUE_INFO, RHP]
+    data_doc_verified: false
+
+  - field_key: lot_size
+    label: Bid Lot Size
+    category: issuer_and_issue
+    section: "4.1"
+    unit: shares
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [NSE_ISSUE_INFO, PRICE_BAND_AD, RHP]
+    data_doc_verified: false
+
+  - field_key: issue_dates
+    label: Issue Dates (Open / Close / Allotment / Listing)
+    category: issuer_and_issue
+    section: "4.1"
+    unit: date
+    dimensions: [milestone]
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [NSE_ISSUE_INFO, PRICE_BAND_AD, RHP]
+    data_doc_verified: false
+
+  - field_key: lead_managers
+    label: Book Running Lead Managers
+    category: issuer_and_issue
+    section: "4.1"
+    unit: text
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+
+  - field_key: registrar
+    label: Registrar to the Issue
+    category: issuer_and_issue
+    section: "4.1"
+    unit: text
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+
+  - field_key: objects_of_the_offer
+    label: Objects of the Offer
+    category: issuer_and_issue
+    section: "4.1"
+    unit: text
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+
+  - field_key: pre_issue_equity_shares
+    label: Pre-Issue Equity Shares
+    category: issuer_and_issue
+    section: "4.1"
+    unit: shares
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+
+  - field_key: post_issue_equity_shares
+    label: Post-Issue Equity Shares
+    category: issuer_and_issue
+    section: "4.1"
+    unit: shares
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+
+  - field_key: public_offer_shares
+    label: Total Public Offer Shares
+    category: issuer_and_issue
+    section: "4.1"
+    unit: shares
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [RHP, NSE_ISSUE_INFO]
+    data_doc_verified: false
+
+  - field_key: promoter_holding_shares
+    label: Promoter Holding Shares
+    category: issuer_and_issue
+    section: "4.1"
+    unit: shares
+    dimensions: [stage]
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+
+  # ==========================================================
+  # 4.2 Financial Information (13 fields)
+  # ==========================================================
+  - field_key: revenue_from_operations
+    label: Revenue from Operations
+    category: financial
+    section: "4.2"
+    unit: INR crore
+    dimensions: [period, basis]
+    period_required: true
+    basis_required: true
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+
+  - field_key: total_income
+    label: Total Income
+    category: financial
+    section: "4.2"
+    unit: INR crore
+    dimensions: [period, basis]
+    period_required: true
+    basis_required: true
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+
+  - field_key: ebitda
+    label: EBITDA
+    category: financial
+    section: "4.2"
+    unit: INR crore
+    dimensions: [period, basis]
+    period_required: true
+    basis_required: true
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+
+  - field_key: profit_after_tax
+    label: Profit After Tax (PAT)
+    category: financial
+    section: "4.2"
+    unit: INR crore
+    dimensions: [period, basis]
+    period_required: true
+    basis_required: true
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+
+  - field_key: closing_net_worth
+    label: Closing Net Worth / Equity
+    category: financial
+    section: "4.2"
+    unit: INR crore
+    dimensions: [period, basis]
+    period_required: true
+    basis_required: true
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+
+  - field_key: average_net_worth
+    label: Average Net Worth
+    category: financial
+    section: "4.2"
+    unit: INR crore
+    dimensions: [period, basis]
+    period_required: true
+    basis_required: true
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+
+  - field_key: total_debt
+    label: Total Debt / Borrowings
+    category: financial
+    section: "4.2"
+    unit: INR crore
+    dimensions: [period, basis]
+    period_required: true
+    basis_required: true
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+
+  - field_key: cash_and_cash_equivalents
+    label: Cash and Cash Equivalents
+    category: financial
+    section: "4.2"
+    unit: INR crore
+    dimensions: [period, basis]
+    period_required: true
+    basis_required: true
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+
+  - field_key: cash_flow_from_operations
+    label: Net Cash Flow from Operating Activities
+    category: financial
+    section: "4.2"
+    unit: INR crore
+    dimensions: [period, basis]
+    period_required: true
+    basis_required: true
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+
+  - field_key: rhp_diluted_eps
+    label: Restated Diluted EPS
+    category: financial
+    section: "4.2"
+    unit: rupees_per_share
+    dimensions: [period, basis]
+    period_required: true
+    basis_required: true
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+
+  - field_key: book_value_per_share
+    label: Net Asset / Book Value per Share
+    category: financial
+    section: "4.2"
+    unit: rupees_per_share
+    dimensions: [period, basis]
+    period_required: true
+    basis_required: true
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+
+  - field_key: trade_receivables
+    label: Trade Receivables
+    category: financial
+    section: "4.2"
+    unit: INR crore
+    dimensions: [period, basis]
+    period_required: true
+    basis_required: true
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+
+  - field_key: top10_customer_revenue
+    label: Top-10 Customer Revenue
+    category: financial
+    section: "4.2"
+    unit: INR crore
+    dimensions: [period, basis]
+    period_required: true
+    basis_required: true
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+
+  # ==========================================================
+  # 4.3 Valuation and Market Metrics (9 fields)
+  # ==========================================================
+  - field_key: inventories
+    label: Inventories
+    category: valuation_and_market
+    section: "4.3"
+    unit: INR crore
+    dimensions: [period, basis]
+    period_required: true
+    basis_required: true
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+
+  - field_key: trade_payables
+    label: Trade Payables
+    category: valuation_and_market
+    section: "4.3"
+    unit: INR crore
+    dimensions: [period, basis]
+    period_required: true
+    basis_required: true
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+
+  - field_key: post_offer_market_cap
+    label: Post-Offer Market Capitalisation
+    category: valuation_and_market
+    section: "4.3"
+    unit: INR crore
+    dimensions: [price_point]
+    period_required: false
+    basis_required: false
+    origin: CALCULATED
+    criticality: CRITICAL
+    preferred_sources: [CALCULATION_ENGINE]
+    data_doc_verified: false
+
+  - field_key: enterprise_value
+    label: Enterprise Value
+    category: valuation_and_market
+    section: "4.3"
+    unit: INR crore
+    dimensions: [price_point]
+    period_required: false
+    basis_required: false
+    origin: CALCULATED
+    criticality: CRITICAL
+    preferred_sources: [CALCULATION_ENGINE]
+    data_doc_verified: false
+
+  - field_key: pe_working_basis
+    label: P/E (Working Post-Issue Shares Basis)
+    category: valuation_and_market
+    section: "4.3"
+    unit: ratio
+    dimensions: [price_point]
+    period_required: true
+    basis_required: false
+    origin: CALCULATED
+    criticality: CRITICAL
+    preferred_sources: [CALCULATION_ENGINE]
+    data_doc_verified: false
+
+  - field_key: peers
+    label: Listed Industry Peer Multiples
+    category: valuation_and_market
+    section: "4.3"
+    unit: ratio
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+
+  - field_key: peer_median_pe
+    label: Peer Median P/E
+    category: valuation_and_market
+    section: "4.3"
+    unit: ratio
+    period_required: false
+    basis_required: false
+    origin: CALCULATED
+    criticality: NON_CRITICAL
+    preferred_sources: [CALCULATION_ENGINE]
+    data_doc_verified: false
+
+  - field_key: gmp_per_share
+    label: Grey Market Premium (Unofficial Snapshot)
+    category: valuation_and_market
+    section: "4.3"
+    unit: rupees_per_share
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [SNAPSHOT]
+    data_doc_verified: false
+
+  - field_key: subscription_multiple
+    label: Category Subscription Multiple
+    category: valuation_and_market
+    section: "4.3"
+    unit: ratio
+    dimensions: [investor_category]
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [NSE_ISSUE_INFO, SNAPSHOT]
+    data_doc_verified: false
+
+  # ==========================================================
+  # 4.4 Anchor Book Details (9 fields)
+  # ==========================================================
+  - field_key: anchor_allotted_shares
+    label: Anchor Investor Allotted Shares
+    category: anchor
+    section: "4.4"
+    unit: shares
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [ANCHOR_LETTER, NSE_POST_ANCHOR]
+    data_doc_verified: false
+
+  - field_key: anchor_category_allotted_shares
+    label: Anchor Category Allotted Shares
+    category: anchor
+    section: "4.4"
+    unit: shares
+    dimensions: [anchor_category]
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [ANCHOR_LETTER, NSE_POST_ANCHOR]
+    data_doc_verified: false
+
+  - field_key: total_anchor_shares
+    label: Total Anchor Portion Shares
+    category: anchor
+    section: "4.4"
+    unit: shares
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [ANCHOR_LETTER, NSE_POST_ANCHOR]
+    data_doc_verified: false
+
+  - field_key: top_n_anchor_allocation_value
+    label: Top-N Anchor Allocation Value
+    category: anchor
+    section: "4.4"
+    unit: INR crore
+    dimensions: [top_n]
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [ANCHOR_LETTER]
+    data_doc_verified: false
+
+  - field_key: total_anchor_allocation_value
+    label: Total Anchor Allocation Value
+    category: anchor
+    section: "4.4"
+    unit: INR crore
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [ANCHOR_LETTER]
+    data_doc_verified: false
+
+  - field_key: mf_scheme_count_input
+    label: Distinct Mutual Fund Schemes in Anchor Book
+    category: anchor
+    section: "4.4"
+    unit: count
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [ANCHOR_LETTER]
+    data_doc_verified: false
+
+  - field_key: lock_in_shares
+    label: Post-Offer Locked-In Shares
+    category: anchor
+    section: "4.4"
+    unit: shares
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [RHP, ANCHOR_LETTER]
+    data_doc_verified: false
+
+  - field_key: free_float_offer_basis
+    label: Free Float (Offer Basis)
+    category: anchor
+    section: "4.4"
+    unit: percent
+    period_required: false
+    basis_required: false
+    origin: CALCULATED
+    criticality: NON_CRITICAL
+    preferred_sources: [CALCULATION_ENGINE]
+    data_doc_verified: false
+
+  - field_key: free_float_policy_basis
+    label: Free Float (Policy Basis Excluding Promoter and Lock-In)
+    category: anchor
+    section: "4.4"
+    unit: percent
+    period_required: false
+    basis_required: false
+    origin: CALCULATED
+    criticality: CRITICAL
+    preferred_sources: [CALCULATION_ENGINE]
+    data_doc_verified: false
+
+  # ==========================================================
+  # 4.5 Policy and Compliance Inputs & Outputs (10 fields)
+  # ==========================================================
+  - field_key: issuer_rating
+    label: Issuer Long-Term Credit Rating
+    category: policy_and_compliance
+    section: "4.5"
+    unit: rating
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [RATING_RATIONALE]
+    data_doc_verified: false
+
+  - field_key: issuer_rating_outlook
+    label: Issuer Rating Outlook
+    category: policy_and_compliance
+    section: "4.5"
+    unit: text
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [RATING_RATIONALE]
+    data_doc_verified: false
+
+  - field_key: proposed_amount
+    label: Proposed Application Amount
+    category: policy_and_compliance
+    section: "4.5"
+    unit: INR crore
+    period_required: false
+    basis_required: false
+    origin: REVIEWER_INPUT
+    criticality: CRITICAL
+    preferred_sources: [REVIEWER]
+    data_doc_verified: false
+
+  - field_key: oversubscription_multiples
+    label: Expected QIB Oversubscription Multiples
+    category: policy_and_compliance
+    section: "4.5"
+    unit: ratio
+    period_required: false
+    basis_required: false
+    origin: REVIEWER_INPUT
+    criticality: CRITICAL
+    preferred_sources: [REVIEWER]
+    data_doc_verified: false
+
+  - field_key: net_worth
+    label: Bank Net Worth
+    category: policy_and_compliance
+    section: "4.5"
+    unit: INR crore
+    period_required: false
+    basis_required: false
+    origin: REVIEWER_INPUT
+    criticality: CRITICAL
+    preferred_sources: [REVIEWER]
+    data_doc_verified: false
+
+  - field_key: paid_up_capital_and_reserves
+    label: Bank Paid-Up Capital and Reserves
+    category: policy_and_compliance
+    section: "4.5"
+    unit: INR crore
+    period_required: false
+    basis_required: false
+    origin: REVIEWER_INPUT
+    criticality: CRITICAL
+    preferred_sources: [REVIEWER]
+    data_doc_verified: false
+
+  - field_key: current_exposure
+    label: Current Capital Market Exposure
+    category: policy_and_compliance
+    section: "4.5"
+    unit: INR crore
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: CRITICAL
+    preferred_sources: [EXPOSURE_SUMMARY]
+    data_doc_verified: false
+
+  - field_key: annual_ipo_envelope
+    label: Annual IPO Investment Envelope
+    category: policy_and_compliance
+    section: "4.5"
+    unit: INR crore
+    period_required: false
+    basis_required: false
+    origin: REVIEWER_INPUT
+    criticality: CRITICAL
+    preferred_sources: [REVIEWER]
+    data_doc_verified: false
+
+  - field_key: annual_utilised
+    label: Annual IPO Limit Utilised Before Issue
+    category: policy_and_compliance
+    section: "4.5"
+    unit: INR crore
+    period_required: false
+    basis_required: false
+    origin: REVIEWER_INPUT
+    criticality: CRITICAL
+    preferred_sources: [REVIEWER]
+    data_doc_verified: false
+
+  - field_key: eps_pat_over_post_issue_shares
+    label: EPS (PAT / Post-Issue Shares Working Basis)
+    category: policy_and_compliance
+    section: "4.5"
+    unit: rupees_per_share
+    period_required: true
+    basis_required: false
+    origin: CALCULATED
+    criticality: CRITICAL
+    preferred_sources: [CALCULATION_ENGINE]
+    data_doc_verified: false

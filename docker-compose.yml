@@ -17,5 +17,27 @@ services:
       timeout: 5s
       retries: 10
 
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: ipo-automation-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_NAME: IPO Automation API
+      APP_ENV: development
+      API_PREFIX: /api/v1
+      DATABASE_URL: postgresql+psycopg://ipo_app:change_this_local_password@postgres:5432/ipo_automation
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      STORAGE_ROOT: /app/storage
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend_storage:/app/storage
+
 volumes:
   postgres_data:
+  backend_storage:

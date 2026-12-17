@@ -29,10 +29,14 @@ def recompute_tonbo_independently(
     with localcontext() as ctx:
         ctx.prec = 50
 
-        rev_26 = v("revenue_from_operations", 0)
+        rev_26, _, p_end = raw[("revenue_from_operations", 0)]
         rev_25 = v("revenue_from_operations", -1)
-        rev_24 = v("revenue_from_operations", -2)
-        cagr_years = v("cagr_years", 0)
+        rev_24, _, p_start = raw[("revenue_from_operations", -2)]
+        cagr_entry = raw.get(("cagr_years", 0))
+        if cagr_entry is not None:
+            cagr_years = cagr_entry[0]
+        else:
+            cagr_years = Decimal(p_end.end_date.year - p_start.end_date.year)
         ebitda = v("ebitda", 0)
         pat = v("profit_after_tax", 0)
         total_income = v("total_income", 0)
@@ -119,7 +123,7 @@ def main() -> int:
 
     from app.modules.calculation.catalogue import load_formula_catalogue
     from app.modules.calculation.engine import compute_all
-    from tests.fixtures.tonbo.ground_truth import (
+    from tests.fixtures.tonbo.synthetic_unverified import (
         FY26,
         TONBO_CASE_ID,
         TONBO_RAW_FIELDS,

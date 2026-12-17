@@ -30,6 +30,8 @@ class ComplianceStatus(str, Enum):
     CONDITIONAL = "CONDITIONAL"
     MANUAL_REVIEW = "MANUAL_REVIEW"
     BLOCKED = "BLOCKED"
+    NOT_APPLICABLE = "NOT_APPLICABLE"
+    UNVERIFIED = "UNVERIFIED"
 
 
 class ExceptionType(str, Enum):
@@ -41,6 +43,9 @@ class ExceptionType(str, Enum):
     POLICY_BREACH = "POLICY_BREACH"
     PLAUSIBILITY = "PLAUSIBILITY"
     SOURCE_QUALITY = "SOURCE_QUALITY"
+    REG_UNCERTAINTY = "REG_UNCERTAINTY"
+    REGULATORY_BREACH = "REGULATORY_BREACH"
+    REG_SOURCE_STALE = "REG_SOURCE_STALE"
 
 
 class MissingFieldSeverity(str, Enum):

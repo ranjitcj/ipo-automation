@@ -243,3 +243,7 @@ class UnsafeExpression(CatalogueError):
 
 class UnknownFormulaError(NotFound, CatalogueError):
     """Raised when a requested formula_id does not exist in the catalogue."""
+
+
+class PolicyError(ValueError):
+    """Raised when policy configuration loading or validation fails."""

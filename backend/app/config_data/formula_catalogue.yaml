@@ -8,9 +8,11 @@ formulas:
       - input_name: current_revenue
         field_key: revenue_from_operations
         period_offset: 0
+        expected_unit: INR crore
       - input_name: previous_revenue
         field_key: revenue_from_operations
         period_offset: -1
+        expected_unit: INR crore
     result_unit: percent
     display_places: 2
     comparable_required: true
@@ -23,8 +25,10 @@ formulas:
     inputs:
       - input_name: ebitda
         field_key: ebitda
+        expected_unit: INR crore
       - input_name: revenue
         field_key: revenue_from_operations
+        expected_unit: INR crore
     result_unit: percent
     display_places: 2
     comparable_required: true
@@ -37,8 +41,10 @@ formulas:
     inputs:
       - input_name: pat
         field_key: profit_after_tax
+        expected_unit: INR crore
       - input_name: revenue
         field_key: revenue_from_operations
+        expected_unit: INR crore
     result_unit: percent
     display_places: 2
     comparable_required: true
@@ -51,8 +57,10 @@ formulas:
     inputs:
       - input_name: pat
         field_key: profit_after_tax
+        expected_unit: INR crore
       - input_name: total_income
         field_key: total_income
+        expected_unit: INR crore
     result_unit: percent
     display_places: 2
     comparable_required: true
@@ -65,8 +73,10 @@ formulas:
     inputs:
       - input_name: total_debt
         field_key: total_debt
+        expected_unit: INR crore
       - input_name: net_worth
         field_key: closing_net_worth
+        expected_unit: INR crore
     result_unit: ratio
     display_places: 2
     comparable_required: true
@@ -79,9 +89,11 @@ formulas:
     inputs:
       - input_name: pat
         field_key: profit_after_tax
+        expected_unit: INR crore
       - input_name: closing_net_worth
         field_key: closing_net_worth
         period_offset: 0
+        expected_unit: INR crore
     result_unit: percent
     display_places: 2
     comparable_required: true
@@ -94,8 +106,10 @@ formulas:
     inputs:
       - input_name: pat
         field_key: profit_after_tax
+        expected_unit: INR crore
       - input_name: average_net_worth
         field_key: average_net_worth
+        expected_unit: INR crore
     result_unit: percent
     display_places: 2
     positive_denominator: true
@@ -108,16 +122,19 @@ formulas:
       - input_name: end_value
         field_key: revenue_from_operations
         period_offset: 0
+        expected_unit: INR crore
       - input_name: start_value
         field_key: revenue_from_operations
         period_offset: -2
+        expected_unit: INR crore
       - input_name: years
         field_key: cagr_years
+        expected_unit: count
     result_unit: percent
     display_places: 2
     comparable_required: false
     positive_denominator: true
-    source_note: Data Document section 4
+    source_note: Data Document section 4 - year span derived from start/end periods
 
   - formula_id: nav_per_share
     formula_name: Net Asset Value per Share
@@ -125,12 +142,14 @@ formulas:
     inputs:
       - input_name: net_worth
         field_key: closing_net_worth
+        expected_unit: INR crore
       - input_name: equity_shares
         field_key: pre_issue_equity_shares
+        expected_unit: shares
     result_unit: rupees_per_share
     display_places: 2
     positive_denominator: true
-    source_note: Data Document section 4
+    source_note: Data Document section 4 - verify RHP net worth definition
 
   - formula_id: eps_pat_over_post_issue_shares
     formula_name: EPS - PAT / Post Issue Shares
@@ -138,8 +157,10 @@ formulas:
     inputs:
       - input_name: pat
         field_key: profit_after_tax
+        expected_unit: INR crore
       - input_name: post_issue_shares
         field_key: post_issue_equity_shares
+        expected_unit: shares
     result_unit: rupees_per_share
     display_places: 2
     comparable_required: false
@@ -152,8 +173,10 @@ formulas:
     inputs:
       - input_name: issue_price
         field_key: issue_price
+        expected_unit: INR
       - input_name: rhp_diluted_eps
         field_key: rhp_diluted_eps
+        expected_unit: rupees_per_share
     result_unit: ratio
     display_places: 2
     comparable_required: false
@@ -167,8 +190,10 @@ formulas:
     inputs:
       - input_name: issue_price
         field_key: issue_price
+        expected_unit: INR
       - input_name: eps
         field_key: eps_pat_over_post_issue_shares
+        expected_unit: rupees_per_share
     result_unit: ratio
     display_places: 2
     comparable_required: false
@@ -182,8 +207,10 @@ formulas:
     inputs:
       - input_name: issue_price
         field_key: issue_price
+        expected_unit: INR
       - input_name: post_issue_shares
         field_key: post_issue_equity_shares
+        expected_unit: shares
     result_unit: INR crore
     display_places: 2
     source_note: Data Document section 4
@@ -194,10 +221,13 @@ formulas:
     inputs:
       - input_name: market_cap
         field_key: post_offer_market_cap
+        expected_unit: INR crore
       - input_name: debt
         field_key: total_debt
+        expected_unit: INR crore
       - input_name: cash
         field_key: cash_and_cash_equivalents
+        expected_unit: INR crore
     result_unit: INR crore
     display_places: 2
     source_note: Market capitalisation + debt - cash
@@ -208,8 +238,10 @@ formulas:
     inputs:
       - input_name: enterprise_value
         field_key: enterprise_value
+        expected_unit: INR crore
       - input_name: ebitda
         field_key: ebitda
+        expected_unit: INR crore
     result_unit: ratio
     display_places: 2
     comparable_required: true
@@ -222,8 +254,10 @@ formulas:
     inputs:
       - input_name: issue_price
         field_key: issue_price
+        expected_unit: INR
       - input_name: book_value_per_share
         field_key: book_value_per_share
+        expected_unit: rupees_per_share
     result_unit: ratio
     display_places: 2
     positive_denominator: true
@@ -231,17 +265,14 @@ formulas:
 
   - formula_id: peer_median_pe
     formula_name: Peer Median P/E
-    expression: (peer_1_pe + peer_2_pe + peer_3_pe) - min(peer_1_pe, peer_2_pe, peer_3_pe) - max(peer_1_pe, peer_2_pe, peer_3_pe)
+    expression: peers
     inputs:
-      - input_name: peer_1_pe
-        field_key: peer_1_pe
-      - input_name: peer_2_pe
-        field_key: peer_2_pe
-      - input_name: peer_3_pe
-        field_key: peer_3_pe
+      - input_name: peers
+        field_key: peers
+        expected_unit: ratio
     result_unit: ratio
     display_places: 2
-    source_note: Data Document section 4 - peer comparison
+    source_note: Data Document section 4 - list-based peer comparison
 
   - formula_id: premium_discount_to_peer
     formula_name: Premium / Discount to Peer Median
@@ -249,8 +280,10 @@ formulas:
     inputs:
       - input_name: ipo_multiple
         field_key: pe_working_basis
+        expected_unit: ratio
       - input_name: peer_median
         field_key: peer_median_pe
+        expected_unit: ratio
     result_unit: percent
     display_places: 2
     positive_denominator: true
@@ -262,8 +295,10 @@ formulas:
     inputs:
       - input_name: public_offer_shares
         field_key: public_offer_shares
+        expected_unit: shares
       - input_name: post_issue_shares
         field_key: post_issue_equity_shares
+        expected_unit: shares
     result_unit: percent
     display_places: 2
     positive_denominator: true
@@ -275,10 +310,13 @@ formulas:
     inputs:
       - input_name: post_issue_shares
         field_key: post_issue_equity_shares
+        expected_unit: shares
       - input_name: promoter_shares
         field_key: promoter_holding_shares
+        expected_unit: shares
       - input_name: locked_in_shares
         field_key: lock_in_shares
+        expected_unit: shares
     result_unit: percent
     display_places: 2
     positive_denominator: true
@@ -290,8 +328,10 @@ formulas:
     inputs:
       - input_name: allotted_shares
         field_key: anchor_allotted_shares
+        expected_unit: shares
       - input_name: issue_price
         field_key: issue_price
+        expected_unit: INR
     result_unit: INR crore
     display_places: 2
     source_note: Data Document section 4 - anchor allocation value
@@ -302,8 +342,10 @@ formulas:
     inputs:
       - input_name: category_shares
         field_key: anchor_category_allotted_shares
+        expected_unit: shares
       - input_name: total_anchor_shares
         field_key: total_anchor_shares
+        expected_unit: shares
     result_unit: percent
     display_places: 2
     positive_denominator: true
@@ -315,8 +357,10 @@ formulas:
     inputs:
       - input_name: top_n_allocation
         field_key: top_n_anchor_allocation_value
+        expected_unit: INR crore
       - input_name: total_anchor_allocation
         field_key: total_anchor_allocation_value
+        expected_unit: INR crore
     result_unit: percent
     display_places: 2
     positive_denominator: true
@@ -328,6 +372,7 @@ formulas:
     inputs:
       - input_name: distinct_mf_schemes
         field_key: mf_scheme_count_input
+        expected_unit: count
     result_unit: count
     display_places: 0
     source_note: Data Document section 4 - anchor MF scheme count
@@ -338,12 +383,16 @@ formulas:
     inputs:
       - input_name: trade_receivables
         field_key: trade_receivables
+        expected_unit: INR crore
       - input_name: inventories
         field_key: inventories
+        expected_unit: INR crore
       - input_name: trade_payables
         field_key: trade_payables
+        expected_unit: INR crore
       - input_name: revenue
         field_key: revenue_from_operations
+        expected_unit: INR crore
     result_unit: days
     display_places: 1
     comparable_required: true
@@ -356,8 +405,10 @@ formulas:
     inputs:
       - input_name: cfo
         field_key: cash_flow_from_operations
+        expected_unit: INR crore
       - input_name: ebitda
         field_key: ebitda
+        expected_unit: INR crore
     result_unit: percent
     display_places: 2
     comparable_required: true
@@ -370,8 +421,10 @@ formulas:
     inputs:
       - input_name: top10_customer_revenue
         field_key: top10_customer_revenue
+        expected_unit: INR crore
       - input_name: revenue
         field_key: revenue_from_operations
+        expected_unit: INR crore
     result_unit: percent
     display_places: 2
     comparable_required: true

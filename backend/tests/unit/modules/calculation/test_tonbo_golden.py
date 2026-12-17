@@ -12,7 +12,7 @@ from app.modules.calculation.catalogue import load_formula_catalogue
 from app.modules.calculation.engine import calculate_metric, compute_all
 from app.modules.calculation.resolver import EffectiveFieldValue
 from scripts.recompute_tonbo import recompute_tonbo_independently
-from tests.fixtures.tonbo.ground_truth import (
+from tests.fixtures.tonbo.synthetic_unverified import (
     FY26,
     TONBO_CASE_ID,
     TONBO_EXPECTED_DISPLAY,

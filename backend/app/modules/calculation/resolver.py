@@ -17,7 +17,9 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import Protocol, runtime_checkable
 
+from app.core.exceptions import IncompatibleUnits, UnknownUnit
 from app.core.periods import Period
+from app.core.units import normalize_unit
 
 from app.modules.calculation.catalogue import CatalogueError
 
@@ -310,6 +312,35 @@ def resolve_inputs(
             )
 
         # -------------------------------------------------
+        # Unit conversion with original lineage (R-15)
+        # -------------------------------------------------
+
+        original_value = record.value
+        original_unit = record.unit
+        resolved_value = record.value
+        resolved_unit = record.unit
+
+        if formula_input.expected_unit is not None:
+            target_unit = formula_input.expected_unit
+            if original_unit != target_unit:
+                try:
+                    resolved_value = normalize_unit(
+                        original_value,
+                        original_unit,
+                        target_unit,
+                    )
+                    resolved_unit = target_unit
+                except (IncompatibleUnits, UnknownUnit) as exc:
+                    return ExceptionStatus(
+                        reason_code=CalculationReason.BLOCKED_INPUT,
+                        field_key=field_key,
+                        message=(
+                            f"Unit conversion failed for {field_key}: "
+                            f"{original_unit!r} -> {target_unit!r}: {exc}"
+                        ),
+                    )
+
+        # -------------------------------------------------
         # Preserve full lineage
         # -------------------------------------------------
 
@@ -317,14 +348,16 @@ def resolve_inputs(
             ResolvedInput(
                 input_name=formula_input.input_name,
                 field_key=field_key,
-                value=record.value,
-                unit=record.unit,
+                value=resolved_value,
+                unit=resolved_unit,
                 period=record.period,
                 field_id=record.field_id,
                 source_file_id=record.source_file_id,
                 source_page=record.source_page,
                 validation_status=record.validation_status,
                 override_id=record.override_id,
+                original_value=original_value,
+                original_unit=original_unit,
             )
         )
 

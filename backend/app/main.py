@@ -1,5 +1,6 @@
 
 import logging
+import os
 import re
 from uuid import uuid4
 
@@ -107,18 +108,10 @@ def health_live():
     }
 
 
-@app.get(
-    f"{settings.api_prefix}/health/ready",
-    tags=["system"],
-)
-def health_ready():
-    """
-    Readiness check.
+def _readiness_response() -> JSONResponse:
+    """Build readiness check payload for /health and /health/ready."""
 
-    Requires database and storage availability.
-    """
-
-    checks = {}
+    checks: dict[str, bool] = {}
 
     # Database check
     checks["db"] = check_database_connection()
@@ -130,10 +123,7 @@ def health_ready():
         checks["storage"] = (
             storage_path.exists()
             and storage_path.is_dir()
-            and __import__("os").access(
-                storage_path,
-                __import__("os").W_OK,
-            )
+            and os.access(storage_path, os.W_OK)
         )
 
     except OSError:
@@ -148,3 +138,31 @@ def health_ready():
             "checks": checks,
         },
     )
+
+
+@app.get(
+    f"{settings.api_prefix}/health",
+    tags=["system"],
+)
+def health():
+    """
+    Health check endpoint used by the frontend smoke check.
+
+    Uses the same readiness checks as /health/ready (200 or 503).
+    """
+
+    return _readiness_response()
+
+
+@app.get(
+    f"{settings.api_prefix}/health/ready",
+    tags=["system"],
+)
+def health_ready():
+    """
+    Readiness check.
+
+    Requires database and storage availability.
+    """
+
+    return _readiness_response()

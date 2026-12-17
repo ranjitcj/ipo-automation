@@ -68,3 +68,33 @@ def test_1_1_T4_settings_cached(tmp_path, monkeypatch):
     assert first is second
 
     get_settings.cache_clear()
+
+
+def test_r3_default_config_dirs_exist_and_extensions_include_office_and_html(
+    tmp_path,
+    monkeypatch,
+):
+    from app.modules.policy.loader import load_policy
+
+    monkeypatch.setenv(
+        "DATABASE_URL",
+        "postgresql+psycopg://test:test@localhost/test",
+    )
+    monkeypatch.setenv("STORAGE_ROOT", str(tmp_path))
+
+    get_settings.cache_clear()
+    settings = get_settings()
+
+    assert settings.catalogue_dir.is_dir()
+    assert settings.policy_dir.is_dir()
+    assert settings.template_dir.is_dir()
+
+    for ext in (".pdf", ".xlsx", ".xls", ".csv", ".docx", ".pptx", ".html", ".htm"):
+        assert ext in settings.allowed_extensions
+
+    policy_file = settings.policy_dir / "au_bank_v1.yaml"
+    assert policy_file.is_file()
+    policy = load_policy(policy_file, allow_draft=True)
+    assert policy.policy_id == "AU_SFB_INVESTMENT_POLICY_V1"
+
+    get_settings.cache_clear()

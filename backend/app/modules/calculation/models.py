@@ -17,6 +17,8 @@ Models preserve:
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from decimal import Decimal
+from types import MappingProxyType
+from typing import Any, Mapping
 
 from app.core.periods import Period
 from app.core.units import SUPPORTED_UNITS
@@ -69,6 +71,7 @@ class FormulaInput:
     input_name: str
     field_key: str
     period_offset: int = 0
+    expected_unit: str | None = None
 
     def __post_init__(self):
         _require_non_empty_string(
@@ -85,6 +88,15 @@ class FormulaInput:
             raise TypeError(
                 "period_offset must be an integer"
             )
+
+        if self.expected_unit is not None:
+            _require_non_empty_string(
+                self.expected_unit, "expected_unit"
+            )
+            if self.expected_unit not in SUPPORTED_UNITS:
+                raise ValueError(
+                    f"Unsupported expected_unit: {self.expected_unit!r}"
+                )
 
 
 @dataclass(frozen=True)
@@ -194,6 +206,8 @@ class ResolvedInput:
     source_page: int | None = None
     validation_status: str = "verified"
     override_id: str | None = None
+    original_value: Decimal | None = None
+    original_unit: str | None = None
 
     def __post_init__(self):
 
@@ -209,6 +223,16 @@ class ResolvedInput:
             )
 
         _require_decimal(self.value, "Resolved input value")
+
+        if self.original_value is None:
+            object.__setattr__(self, "original_value", self.value)
+        else:
+            _require_decimal(self.original_value, "Original resolved input value")
+
+        if self.original_unit is None:
+            object.__setattr__(self, "original_unit", self.unit)
+        else:
+            _require_non_empty_string(self.original_unit, "original_unit")
 
         if not isinstance(self.period, Period):
             raise TypeError(
@@ -296,8 +320,17 @@ class CalculatedMetric:
     computed_at: datetime = field(
         default_factory=lambda: datetime.now(timezone.utc)
     )
+    metadata: Mapping[str, Any] = field(
+        default_factory=lambda: MappingProxyType({})
+    )
 
     def __post_init__(self):
+
+        object.__setattr__(
+            self,
+            "metadata",
+            MappingProxyType(dict(self.metadata)),
+        )
 
         for name in (
             "metric_id",
@@ -400,3 +433,43 @@ class MetricDelta:
             value = getattr(self, name)
             if value is not None:
                 _require_decimal(value, name)
+
+
+@dataclass(frozen=True)
+class PeerEntry:
+    """Single industry peer entry for R-9 list-based peer median P/E."""
+
+    name: str
+    pe: Decimal | None
+    period: Period | str
+    include: bool = True
+    rationale: str = ""
+
+    def __post_init__(self) -> None:
+        _require_non_empty_string(self.name, "peer name")
+        if self.pe is not None:
+            _require_decimal(self.pe, "peer pe")
+        if not isinstance(self.include, bool):
+            raise TypeError("include must be a boolean")
+        if not isinstance(self.rationale, str):
+            raise TypeError("rationale must be a string")
+
+
+@dataclass(frozen=True)
+class PeerMedianResult:
+    """Result of list-based peer median calculation (R-9)."""
+
+    metric: CalculatedMetric
+    included_peers: tuple[PeerEntry, ...]
+    excluded_peers: tuple[PeerEntry, ...]
+
+
+@dataclass(frozen=True)
+class MarketCapBand:
+    """Post-offer market capitalisation at floor and cap issue prices (R-12)."""
+
+    floor: CalculatedMetric
+    cap: CalculatedMetric
+    floor_price: Decimal
+    cap_price: Decimal
+    unit: str = "INR crore"

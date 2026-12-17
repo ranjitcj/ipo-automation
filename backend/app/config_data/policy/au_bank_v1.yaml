@@ -1,0 +1,885 @@
+schema_version: 1
+policy_id: AU_SFB_INVESTMENT_POLICY_V1
+bank: AU Small Finance Bank
+version_label: v1-extract-2026
+version_date: '2026-12-14'
+status: transcribed
+transcribed_by: policy_transcriber_1
+verified_by: null
+source_document_id: au_investment_policy_extract_13pp
+rating_scale:
+- AAA
+- AA+
+- AA
+- AA-
+- A+
+- A
+- A-
+- BBB+
+- BBB
+- BBB-
+- BB+
+- BB
+- BB-
+- B+
+- B
+- B-
+- C
+- D
+approval_routes:
+  MAINBOARD:
+    committee_name: IPO Committee
+    committee_composition:
+    - Head of Treasury and Financial Markets
+    - Head of DCM
+    - Chief Dealer Fixed Income
+    - National Credit Manager - Emerging Enterprises and Financial Institutions
+    recommending_body: IPO Committee
+    approving_authority: CFO
+    fallback_authority: Any two IC members in the absence of the CFO
+    delegated_authority_summary: Equity primary is approved by IC case by case, subject
+      to a maximum of 15 percent of net worth
+    max_limit_percent_of_net_worth: '15'
+    clause_ref: Delegated Authority - Equity Primary, p.45
+    policy_page: 45
+    workflow_text: IPO Committee (Head of Treasury and Financial Markets, Head of
+      DCM, Chief Dealer Fixed Income, National Credit Manager - Emerging Enterprises
+      and Financial Institutions) deliberates and recommends to the CFO, who may approve
+      with deviations; in the absence of the CFO, any two IC members.
+  SME:
+    committee_name: SME IPO Committee
+    committee_composition:
+    - Head of Treasury and Financial Markets
+    - Head of DCM
+    - Chief Dealer Fixed Income
+    - National Credit Manager - Emerging Enterprises and Financial Institutions
+    recommending_body: SME IPO Committee
+    approving_authority: CFO
+    fallback_authority: Any two IC members in the absence of the CFO
+    delegated_authority_summary: Equity primary is approved by IC case by case, subject
+      to a maximum of 15 percent of net worth
+    max_limit_percent_of_net_worth: '15'
+    clause_ref: Equity - SME IPO, Delegated Authority, pp.41-45
+    policy_page: 45
+    workflow_text: SME IPO Committee (Head of Treasury and Financial Markets, Head
+      of DCM, Chief Dealer Fixed Income, National Credit Manager - Emerging Enterprises
+      and Financial Institutions) deliberates and recommends to the CFO, who may approve
+      with deviations; in the absence of the CFO, any two IC members.
+rule_sets:
+  MAINBOARD:
+  - rule_id: mainboard_issuer_rating
+    rule_name: Minimum Issuer Long-Term Rating
+    clause_ref: Equity - IPO/FPO/OFS/QIB, Credit Rating, p.38
+    policy_page: 38
+    operator: '>='
+    threshold: BBB-
+    unit: rating
+    required_inputs:
+    - issuer_rating
+    - issuer_rating_outlook
+    definition_status: confirmed
+    description: Issuer long-term rating must be BBB- or better with Stable outlook.
+  - rule_id: mainboard_market_cap
+    rule_name: Minimum Post-Issue Market Capitalisation
+    clause_ref: Equity - IPO/FPO/OFS/QIB, Market Capitalisation, p.38
+    policy_page: 38
+    operator: '>='
+    threshold: '2000'
+    unit: INR crore
+    required_inputs:
+    - post_offer_market_cap_floor
+    - post_offer_market_cap_cap
+    definition_status: confirmed
+    description: Post-issue market capitalisation must be at least INR 2,000 crore
+      at floor and cap price.
+  - rule_id: mainboard_profitability
+    rule_name: Profitability Track Record
+    clause_ref: Equity - IPO/FPO/OFS/QIB, Profitability, p.38
+    policy_page: 38
+    operator: '>'
+    threshold: '0'
+    unit: INR crore
+    required_inputs:
+    - profit_after_tax
+    parameters:
+      required_years: 3
+      tech_led_years: 2
+    definition_status: confirmed
+    description: Positive PAT for each of the last 3 completed financial years (2 years if tech_led=true).
+  - rule_id: mainboard_free_float
+    rule_name: Minimum Post-IPO Free Float
+    clause_ref: Equity - IPO/FPO/OFS/QIB, Free Float, p.38
+    policy_page: 38
+    operator: '>='
+    threshold: '10'
+    unit: percent
+    required_inputs:
+    - free_float_policy_basis
+    definition_status: confirmed
+    description: Post-IPO free float excluding promoter holding and lock-in shares
+      must be at least 10 percent.
+  - rule_id: mainboard_bank_holding
+    rule_name: Maximum Post-IPO Bank Holding
+    clause_ref: Equity - IPO/FPO/OFS/QIB, Holding Limit, p.39
+    policy_page: 39
+    operator: <
+    threshold: '1'
+    unit: percent
+    required_inputs:
+    - proposed_amount
+    - oversubscription_multiples
+    - issue_price
+    - lot_size
+    - post_issue_equity_shares
+    definition_status: confirmed
+    description: Bank post-IPO holding on expected allotment must be strictly less
+      than 1 percent.
+  - rule_id: mainboard_allotment_concentration
+    rule_name: Industry or Group Allotment Concentration
+    clause_ref: Equity - IPO/FPO/OFS/QIB, Other limits, p.40
+    policy_page: 40
+    operator: <=
+    threshold: '50'
+    unit: INR crore
+    required_inputs:
+    - proposed_amount
+    - oversubscription_multiples
+    definition_status: confirmed
+    description: Allotment concentration to any industry or group must not exceed
+      INR 50 crore.
+  - rule_id: mainboard_stop_loss
+    rule_name: Equity IPO Stop-Loss Reference
+    clause_ref: Stop-Loss Policy - Equity-IPO Mainline / SME, p.46
+    policy_page: 46
+    operator: CONDITIONAL
+    threshold: '5'
+    unit: percent
+    required_inputs:
+    - price_band_lower
+    - price_band_upper
+    definition_status: confirmed
+    conditional_outcome: CONDITIONAL
+    description: Stop-loss set at 5 percent below acquisition price.
+  - rule_id: mainboard_internal_single_ipo_limit
+    rule_name: Internal Single IPO Exposure Limit
+    clause_ref: Equity - IPO/FPO/OFS/QIB, Other limits, p.40
+    policy_page: 40
+    operator: <=
+    threshold: '10'
+    unit: percent
+    required_inputs:
+    - proposed_amount
+    - net_worth
+    definition_status: confirmed
+    description: Single IPO exposure must not exceed 10 percent of net worth.
+  - rule_id: mainboard_internal_aggregate_limit
+    rule_name: Internal Aggregate Equity Exposure Limit
+    clause_ref: Equity - IPO/FPO/OFS/QIB, Other limits, p.40
+    policy_page: 40
+    operator: <=
+    threshold: '15'
+    unit: percent
+    required_inputs:
+    - proposed_amount
+    - current_exposure
+    - net_worth
+    definition_status: confirmed
+    description: Aggregate equity exposure must not exceed 15 percent of net worth.
+  - rule_id: mainboard_regulatory_single_entity_limit
+    rule_name: Regulatory Single Entity Exposure Limit
+    clause_ref: Equity - IPO/FPO/OFS/QIB, Regulatory Limits, p.39
+    policy_page: 39
+    operator: <=
+    threshold: '10'
+    unit: percent
+    required_inputs:
+    - proposed_amount
+    - paid_up_capital_and_reserves
+    definition_status: confirmed
+    description: Regulatory single entity exposure must not exceed 10 percent of paid-up
+      capital and reserves.
+  - rule_id: mainboard_regulatory_aggregate_limit
+    rule_name: Regulatory Aggregate Equity Exposure Limit
+    clause_ref: Equity - IPO/FPO/OFS/QIB, Regulatory Limits, p.39
+    policy_page: 39
+    operator: <=
+    threshold: '20'
+    unit: percent
+    required_inputs:
+    - proposed_amount
+    - current_exposure
+    - paid_up_capital_and_reserves
+    definition_status: confirmed
+    description: Regulatory aggregate equity exposure must not exceed 20 percent of
+      paid-up capital and reserves.
+  - rule_id: mainboard_regulatory_cme_limit
+    rule_name: Regulatory Capital Market Exposure Limit
+    clause_ref: Capital Market Exposure Ceiling, RBI Prudential Limits, p.25
+    policy_page: 25
+    operator: <=
+    threshold: '40'
+    unit: percent
+    required_inputs:
+    - proposed_amount
+    - current_exposure
+    - net_worth
+    definition_status: confirmed
+    description: Capital market exposure must not exceed 40 percent of net worth.
+  - rule_id: mainboard_annual_ipo_limit
+    rule_name: Annual IPO Investment Envelope Limit
+    clause_ref: Data Document 4.5 / Equity - IPO/FPO/OFS/QIB, Other limits, p.40
+    policy_page: 40
+    operator: <=
+    threshold: '0'
+    unit: INR crore
+    required_inputs:
+    - annual_ipo_envelope
+    - annual_utilised
+    - proposed_amount
+    definition_status: confirmed
+    description: Annual utilised plus proposed IPO amount must not exceed reviewer-confirmed annual IPO envelope.
+  - rule_id: mainboard_manual_track_record
+    rule_name: Investee Track Record
+    clause_ref: Equity - IPO/FPO/OFS/QIB, Eligibility Criteria, p.38
+    policy_page: 38
+    operator: MANUAL
+    threshold: '5'
+    unit: years
+    required_inputs: []
+    definition_status: confirmed
+    prompt: Verify in RHP Business / History section that investee has an operating
+      track record of at least 5 years.
+  - rule_id: mainboard_manual_legal_cases
+    rule_name: No Material Legal Cases or Economic Offences
+    clause_ref: Equity - IPO/FPO/OFS/QIB, Litigation & Governance, p.39
+    policy_page: 39
+    operator: MANUAL
+    required_inputs: []
+    definition_status: confirmed
+    prompt: Review RHP Outstanding Litigation and Material Developments section for
+      material legal, civil, or economic offences.
+  - rule_id: mainboard_manual_no_default
+    rule_name: No Default on Obligations in Last 5 Years
+    clause_ref: Equity - IPO/FPO/OFS/QIB, Default History, p.39
+    policy_page: 39
+    operator: MANUAL
+    threshold: '5'
+    unit: years
+    required_inputs: []
+    definition_status: confirmed
+    prompt: Verify in RHP Risk Factors / Financial Indebtedness that issuer has no
+      default on obligations in the last 5 years.
+  - rule_id: mainboard_manual_registered_exchange
+    rule_name: Listed on a Registered Indian Exchange
+    clause_ref: Equity - IPO/FPO/OFS/QIB, Listing Eligibility, p.38
+    policy_page: 38
+    operator: MANUAL
+    required_inputs: []
+    definition_status: confirmed
+    prompt: Confirm in RHP Cover Page / General Information that proposed listing
+      is on a registered Indian stock exchange (NSE/BSE).
+  - rule_id: mainboard_manual_no_conflict_of_interest
+    rule_name: No Conflict of Interest with the Bank
+    clause_ref: Equity - IPO/FPO/OFS/QIB, Conflict of Interest, p.40
+    policy_page: 40
+    operator: MANUAL
+    required_inputs: []
+    definition_status: confirmed
+    prompt: Confirm via internal compliance check that there is no conflict of interest
+      between the bank and the issuer/promoters.
+  - rule_id: mainboard_manual_sebi_takeover
+    rule_name: Not Attracting SEBI Takeover Regulations
+    clause_ref: Equity - IPO/FPO/OFS/QIB, Regulatory Compliance, p.39
+    policy_page: 39
+    operator: MANUAL
+    required_inputs: []
+    definition_status: confirmed
+    prompt: Confirm that the proposed subscription does not attract SEBI (SAST) takeover
+      regulations.
+  - rule_id: mainboard_manual_br_act_19_2
+    rule_name: Banking Regulation Act Section 19(2) and RBI Limits
+    clause_ref: Equity - IPO/FPO/OFS/QIB, Statutory Ceilings, p.25
+    policy_page: 25
+    operator: MANUAL
+    required_inputs: []
+    definition_status: confirmed
+    prompt: Confirm compliance with Banking Regulation Act Section 19(2) (30 percent
+      paid-up capital holding cap) and RBI guidelines.
+  - rule_id: mainboard_manual_bank_crar
+    rule_name: Bank CRAR Not Below Minimum Post-Investment
+    clause_ref: Capital Adequacy and Prudential Checks, p.25
+    policy_page: 25
+    operator: MANUAL
+    required_inputs: []
+    definition_status: confirmed
+    prompt: Confirm from Treasury / Finance that bank CRAR remains above regulatory
+      minimum post-investment.
+  - rule_id: mainboard_manual_bank_net_profit
+    rule_name: Bank Reported Net Profit in Preceding Two Financial Years
+    clause_ref: Prudential Eligibility for Equity Investment, p.25
+    policy_page: 25
+    operator: MANUAL
+    required_inputs: []
+    definition_status: confirmed
+    prompt: Confirm from Bank audited financials that AU SFB reported net profit in
+      each of the preceding two financial years.
+  - rule_id: mainboard_manual_rbi_defaulter_list
+    rule_name: Not in RBI Defaulter List
+    clause_ref: Equity - IPO/FPO/OFS/QIB, Credit Hygiene, p.40
+    policy_page: 40
+    operator: MANUAL
+    required_inputs: []
+    definition_status: confirmed
+    prompt: Independently verify RBI wilful defaulter / CIBIL defaulter list (reference
+      note asserts clean, but package contains no primary source).
+  - rule_id: mainboard_manual_ic_approval
+    rule_name: IC Approval Obtained
+    clause_ref: Delegated Authority and Governance, p.45
+    policy_page: 45
+    operator: MANUAL
+    required_inputs: []
+    definition_status: confirmed
+    prompt: Verify formal Investment Committee approval sign-off before execution.
+  SME:
+  - rule_id: sme_issuer_rating
+    rule_name: Minimum Issuer Long-Term Rating
+    clause_ref: Equity - SME IPO, Credit Rating, p.41
+    policy_page: 41
+    operator: '>='
+    threshold: BBB-
+    unit: rating
+    required_inputs:
+    - issuer_rating
+    - issuer_rating_outlook
+    definition_status: confirmed
+    description: Issuer long-term rating must be BBB- or better with Stable outlook.
+  - rule_id: sme_profitability
+    rule_name: SME Profitability Track Record
+    clause_ref: Equity - SME IPO, Profitability, p.41
+    policy_page: 41
+    operator: '>'
+    threshold: '0'
+    unit: INR crore
+    required_inputs:
+    - profit_after_tax
+    parameters:
+      required_years: 2
+      tech_led_years: 2
+    definition_status: confirmed
+    description: Positive PAT for each of the last 2 completed financial years.
+  - rule_id: sme_free_float
+    rule_name: Minimum SME Post-IPO Free Float
+    clause_ref: Equity - SME IPO, Free Float, p.41
+    policy_page: 41
+    operator: '>='
+    threshold: '20'
+    unit: percent
+    required_inputs:
+    - free_float_policy_basis
+    definition_status: confirmed
+    description: Post-IPO free float excluding promoter holding and lock-in shares
+      must be at least 20 percent.
+  - rule_id: sme_bank_holding
+    rule_name: Maximum SME Post-IPO Bank Holding
+    clause_ref: Equity - SME IPO, Holding Limit, p.42
+    policy_page: 42
+    operator: <
+    threshold: '5'
+    unit: percent
+    required_inputs:
+    - proposed_amount
+    - oversubscription_multiples
+    - issue_price
+    - lot_size
+    - post_issue_equity_shares
+    definition_status: confirmed
+    description: Bank post-IPO holding on expected allotment must be strictly less
+      than 5 percent.
+  - rule_id: sme_allotment_concentration
+    rule_name: SME Industry or Group Allotment Concentration
+    clause_ref: Equity - SME IPO, Other limits, p.43
+    policy_page: 43
+    operator: <=
+    threshold: '50'
+    unit: INR crore
+    required_inputs:
+    - proposed_amount
+    - oversubscription_multiples
+    definition_status: confirmed
+    description: Allotment concentration to any industry or group must not exceed
+      INR 50 crore.
+  - rule_id: sme_stop_loss
+    rule_name: Equity SME IPO Stop-Loss Reference
+    clause_ref: Stop-Loss Policy - Equity-IPO Mainline / SME, p.46
+    policy_page: 46
+    operator: CONDITIONAL
+    threshold: '5'
+    unit: percent
+    required_inputs:
+    - price_band_lower
+    - price_band_upper
+    definition_status: confirmed
+    conditional_outcome: CONDITIONAL
+    description: Stop-loss set at 5 percent below acquisition price.
+  - rule_id: sme_internal_single_ipo_limit
+    rule_name: SME Internal Single Issue Limit
+    clause_ref: Equity - SME IPO, Internal Limits, p.42
+    policy_page: 42
+    operator: <=
+    threshold: '1.5'
+    unit: percent
+    required_inputs:
+    - proposed_amount
+    - net_worth
+    definition_status: confirmed
+    description: Single SME IPO exposure must not exceed 1.5 percent of net worth.
+  - rule_id: sme_internal_aggregate_limit
+    rule_name: SME Internal Aggregate Exposure Limit
+    clause_ref: Equity - SME IPO, Internal Limits, p.42
+    policy_page: 42
+    operator: <=
+    threshold: '1.5'
+    unit: percent
+    required_inputs:
+    - proposed_amount
+    - current_exposure
+    - net_worth
+    definition_status: confirmed
+    description: Aggregate SME equity exposure must not exceed 1.5 percent of net
+      worth.
+  - rule_id: sme_regulatory_single_entity_limit
+    rule_name: Regulatory Single Entity Exposure Limit
+    clause_ref: Equity - SME IPO, Regulatory Limits, p.42
+    policy_page: 42
+    operator: <=
+    threshold: '10'
+    unit: percent
+    required_inputs:
+    - proposed_amount
+    - paid_up_capital_and_reserves
+    definition_status: confirmed
+    description: Regulatory single entity exposure must not exceed 10 percent of paid-up
+      capital and reserves.
+  - rule_id: sme_regulatory_aggregate_limit
+    rule_name: Regulatory Aggregate Equity Exposure Limit
+    clause_ref: Equity - SME IPO, Regulatory Limits, p.42
+    policy_page: 42
+    operator: <=
+    threshold: '20'
+    unit: percent
+    required_inputs:
+    - proposed_amount
+    - current_exposure
+    - paid_up_capital_and_reserves
+    definition_status: confirmed
+    description: Regulatory aggregate equity exposure must not exceed 20 percent of
+      paid-up capital and reserves.
+  - rule_id: sme_regulatory_cme_limit
+    rule_name: Regulatory Capital Market Exposure Limit
+    clause_ref: Capital Market Exposure Ceiling, RBI Prudential Limits, p.25
+    policy_page: 25
+    operator: <=
+    threshold: '40'
+    unit: percent
+    required_inputs:
+    - proposed_amount
+    - current_exposure
+    - net_worth
+    definition_status: confirmed
+    description: Capital market exposure must not exceed 40 percent of net worth.
+  - rule_id: sme_annual_ipo_limit
+    rule_name: SME Annual IPO Investment Envelope Limit
+    clause_ref: Data Document 4.5 / Equity - SME IPO, Internal Limits, p.42
+    policy_page: 42
+    operator: <=
+    threshold: '0'
+    unit: INR crore
+    required_inputs:
+    - annual_ipo_envelope
+    - annual_utilised
+    - proposed_amount
+    definition_status: confirmed
+    description: Annual utilised plus proposed SME IPO amount must not exceed reviewer-confirmed annual IPO envelope.
+  - rule_id: sme_manual_track_record
+    rule_name: SME Investee Track Record
+    clause_ref: Equity - SME IPO, Eligibility Criteria, p.41
+    policy_page: 41
+    operator: MANUAL
+    threshold: '2'
+    unit: years
+    required_inputs: []
+    definition_status: confirmed
+    prompt: Verify in RHP Business / History section that SME investee has an operating
+      track record of at least 2 years.
+  - rule_id: sme_manual_legal_cases
+    rule_name: No Material Legal Cases or Economic Offences
+    clause_ref: Equity - SME IPO, Litigation & Governance, p.42
+    policy_page: 42
+    operator: MANUAL
+    required_inputs: []
+    definition_status: confirmed
+    prompt: Review RHP Outstanding Litigation section for material legal, civil, or
+      economic offences.
+  - rule_id: sme_manual_no_default
+    rule_name: No Default on Obligations in Last 2 Years
+    clause_ref: Equity - SME IPO, Default History, p.42
+    policy_page: 42
+    operator: MANUAL
+    threshold: '2'
+    unit: years
+    required_inputs: []
+    definition_status: confirmed
+    prompt: Verify in RHP Risk Factors / Financial Indebtedness that SME issuer has
+      no default on obligations in the last 2 years.
+  - rule_id: sme_manual_registered_exchange
+    rule_name: Listed on a Registered Indian SME Exchange
+    clause_ref: Equity - SME IPO, Listing Eligibility, p.41
+    policy_page: 41
+    operator: MANUAL
+    required_inputs: []
+    definition_status: confirmed
+    prompt: Confirm in RHP Cover Page that proposed listing is on a registered Indian
+      SME platform (NSE Emerge / BSE SME).
+  - rule_id: sme_manual_no_conflict_of_interest
+    rule_name: No Conflict of Interest with the Bank
+    clause_ref: Equity - SME IPO, Conflict of Interest, p.43
+    policy_page: 43
+    operator: MANUAL
+    required_inputs: []
+    definition_status: confirmed
+    prompt: Confirm via internal compliance check that there is no conflict of interest
+      between the bank and the issuer/promoters.
+  - rule_id: sme_manual_sebi_takeover
+    rule_name: Not Attracting SEBI Takeover Regulations
+    clause_ref: Equity - SME IPO, Regulatory Compliance, p.42
+    policy_page: 42
+    operator: MANUAL
+    required_inputs: []
+    definition_status: confirmed
+    prompt: Confirm that the proposed subscription does not attract SEBI (SAST) takeover
+      regulations.
+  - rule_id: sme_manual_br_act_19_2
+    rule_name: Banking Regulation Act Section 19(2) and RBI Limits
+    clause_ref: Equity - SME IPO, Statutory Ceilings, p.25
+    policy_page: 25
+    operator: MANUAL
+    required_inputs: []
+    definition_status: confirmed
+    prompt: Confirm compliance with Banking Regulation Act Section 19(2) and RBI guidelines.
+  - rule_id: sme_manual_bank_crar
+    rule_name: Bank CRAR Not Below Minimum Post-Investment
+    clause_ref: Capital Adequacy and Prudential Checks, p.25
+    policy_page: 25
+    operator: MANUAL
+    required_inputs: []
+    definition_status: confirmed
+    prompt: Confirm from Treasury / Finance that bank CRAR remains above regulatory
+      minimum post-investment.
+  - rule_id: sme_manual_bank_net_profit
+    rule_name: Bank Reported Net Profit in Preceding Two Financial Years
+    clause_ref: Prudential Eligibility for Equity Investment, p.25
+    policy_page: 25
+    operator: MANUAL
+    required_inputs: []
+    definition_status: confirmed
+    prompt: Confirm from Bank audited financials that AU SFB reported net profit in
+      each of the preceding two financial years.
+  - rule_id: sme_manual_rbi_defaulter_list
+    rule_name: Not in RBI Defaulter List
+    clause_ref: Equity - SME IPO, Credit Hygiene, p.43
+    policy_page: 43
+    operator: MANUAL
+    required_inputs: []
+    definition_status: confirmed
+    prompt: Independently verify RBI wilful defaulter / CIBIL defaulter list.
+  - rule_id: sme_manual_ic_approval
+    rule_name: IC Approval Obtained
+    clause_ref: Delegated Authority and Governance, p.45
+    policy_page: 45
+    operator: MANUAL
+    required_inputs: []
+    definition_status: confirmed
+    prompt: Verify formal Investment Committee approval sign-off before execution.
+verification_checklist:
+- rule_id: mainboard_issuer_rating
+  regime: MAINBOARD
+  clause_ref: Equity - IPO/FPO/OFS/QIB, Credit Rating, p.38
+  policy_page: 38
+  verified: false
+  notes: ''
+- rule_id: mainboard_market_cap
+  regime: MAINBOARD
+  clause_ref: Equity - IPO/FPO/OFS/QIB, Market Capitalisation, p.38
+  policy_page: 38
+  verified: false
+  notes: ''
+- rule_id: mainboard_profitability
+  regime: MAINBOARD
+  clause_ref: Equity - IPO/FPO/OFS/QIB, Profitability, p.38
+  policy_page: 38
+  verified: false
+  notes: ''
+- rule_id: mainboard_free_float
+  regime: MAINBOARD
+  clause_ref: Equity - IPO/FPO/OFS/QIB, Free Float, p.38
+  policy_page: 38
+  verified: false
+  notes: ''
+- rule_id: mainboard_bank_holding
+  regime: MAINBOARD
+  clause_ref: Equity - IPO/FPO/OFS/QIB, Holding Limit, p.39
+  policy_page: 39
+  verified: false
+  notes: ''
+- rule_id: mainboard_allotment_concentration
+  regime: MAINBOARD
+  clause_ref: Equity - IPO/FPO/OFS/QIB, Other limits, p.40
+  policy_page: 40
+  verified: false
+  notes: ''
+- rule_id: mainboard_stop_loss
+  regime: MAINBOARD
+  clause_ref: Stop-Loss Policy - Equity-IPO Mainline / SME, p.46
+  policy_page: 46
+  verified: false
+  notes: ''
+- rule_id: mainboard_internal_single_ipo_limit
+  regime: MAINBOARD
+  clause_ref: Equity - IPO/FPO/OFS/QIB, Other limits, p.40
+  policy_page: 40
+  verified: false
+  notes: ''
+- rule_id: mainboard_internal_aggregate_limit
+  regime: MAINBOARD
+  clause_ref: Equity - IPO/FPO/OFS/QIB, Other limits, p.40
+  policy_page: 40
+  verified: false
+  notes: ''
+- rule_id: mainboard_regulatory_single_entity_limit
+  regime: MAINBOARD
+  clause_ref: Equity - IPO/FPO/OFS/QIB, Regulatory Limits, p.39
+  policy_page: 39
+  verified: false
+  notes: ''
+- rule_id: mainboard_regulatory_aggregate_limit
+  regime: MAINBOARD
+  clause_ref: Equity - IPO/FPO/OFS/QIB, Regulatory Limits, p.39
+  policy_page: 39
+  verified: false
+  notes: ''
+- rule_id: mainboard_regulatory_cme_limit
+  regime: MAINBOARD
+  clause_ref: Capital Market Exposure Ceiling, RBI Prudential Limits, p.25
+  policy_page: 25
+  verified: false
+  notes: ''
+- rule_id: mainboard_annual_ipo_limit
+  regime: MAINBOARD
+  clause_ref: Data Document 4.5 / Equity - IPO/FPO/OFS/QIB, Other limits, p.40
+  policy_page: 40
+  verified: false
+  notes: ''
+- rule_id: mainboard_manual_track_record
+  regime: MAINBOARD
+  clause_ref: Equity - IPO/FPO/OFS/QIB, Eligibility Criteria, p.38
+  policy_page: 38
+  verified: false
+  notes: ''
+- rule_id: mainboard_manual_legal_cases
+  regime: MAINBOARD
+  clause_ref: Equity - IPO/FPO/OFS/QIB, Litigation & Governance, p.39
+  policy_page: 39
+  verified: false
+  notes: ''
+- rule_id: mainboard_manual_no_default
+  regime: MAINBOARD
+  clause_ref: Equity - IPO/FPO/OFS/QIB, Default History, p.39
+  policy_page: 39
+  verified: false
+  notes: ''
+- rule_id: mainboard_manual_registered_exchange
+  regime: MAINBOARD
+  clause_ref: Equity - IPO/FPO/OFS/QIB, Listing Eligibility, p.38
+  policy_page: 38
+  verified: false
+  notes: ''
+- rule_id: mainboard_manual_no_conflict_of_interest
+  regime: MAINBOARD
+  clause_ref: Equity - IPO/FPO/OFS/QIB, Conflict of Interest, p.40
+  policy_page: 40
+  verified: false
+  notes: ''
+- rule_id: mainboard_manual_sebi_takeover
+  regime: MAINBOARD
+  clause_ref: Equity - IPO/FPO/OFS/QIB, Regulatory Compliance, p.39
+  policy_page: 39
+  verified: false
+  notes: ''
+- rule_id: mainboard_manual_br_act_19_2
+  regime: MAINBOARD
+  clause_ref: Equity - IPO/FPO/OFS/QIB, Statutory Ceilings, p.25
+  policy_page: 25
+  verified: false
+  notes: ''
+- rule_id: mainboard_manual_bank_crar
+  regime: MAINBOARD
+  clause_ref: Capital Adequacy and Prudential Checks, p.25
+  policy_page: 25
+  verified: false
+  notes: ''
+- rule_id: mainboard_manual_bank_net_profit
+  regime: MAINBOARD
+  clause_ref: Prudential Eligibility for Equity Investment, p.25
+  policy_page: 25
+  verified: false
+  notes: ''
+- rule_id: mainboard_manual_rbi_defaulter_list
+  regime: MAINBOARD
+  clause_ref: Equity - IPO/FPO/OFS/QIB, Credit Hygiene, p.40
+  policy_page: 40
+  verified: false
+  notes: ''
+- rule_id: mainboard_manual_ic_approval
+  regime: MAINBOARD
+  clause_ref: Delegated Authority and Governance, p.45
+  policy_page: 45
+  verified: false
+  notes: ''
+- rule_id: sme_issuer_rating
+  regime: SME
+  clause_ref: Equity - SME IPO, Credit Rating, p.41
+  policy_page: 41
+  verified: false
+  notes: ''
+- rule_id: sme_profitability
+  regime: SME
+  clause_ref: Equity - SME IPO, Profitability, p.41
+  policy_page: 41
+  verified: false
+  notes: ''
+- rule_id: sme_free_float
+  regime: SME
+  clause_ref: Equity - SME IPO, Free Float, p.41
+  policy_page: 41
+  verified: false
+  notes: ''
+- rule_id: sme_bank_holding
+  regime: SME
+  clause_ref: Equity - SME IPO, Holding Limit, p.42
+  policy_page: 42
+  verified: false
+  notes: ''
+- rule_id: sme_allotment_concentration
+  regime: SME
+  clause_ref: Equity - SME IPO, Other limits, p.43
+  policy_page: 43
+  verified: false
+  notes: ''
+- rule_id: sme_stop_loss
+  regime: SME
+  clause_ref: Stop-Loss Policy - Equity-IPO Mainline / SME, p.46
+  policy_page: 46
+  verified: false
+  notes: ''
+- rule_id: sme_internal_single_ipo_limit
+  regime: SME
+  clause_ref: Equity - SME IPO, Internal Limits, p.42
+  policy_page: 42
+  verified: false
+  notes: ''
+- rule_id: sme_internal_aggregate_limit
+  regime: SME
+  clause_ref: Equity - SME IPO, Internal Limits, p.42
+  policy_page: 42
+  verified: false
+  notes: ''
+- rule_id: sme_regulatory_single_entity_limit
+  regime: SME
+  clause_ref: Equity - SME IPO, Regulatory Limits, p.42
+  policy_page: 42
+  verified: false
+  notes: ''
+- rule_id: sme_regulatory_aggregate_limit
+  regime: SME
+  clause_ref: Equity - SME IPO, Regulatory Limits, p.42
+  policy_page: 42
+  verified: false
+  notes: ''
+- rule_id: sme_regulatory_cme_limit
+  regime: SME
+  clause_ref: Capital Market Exposure Ceiling, RBI Prudential Limits, p.25
+  policy_page: 25
+  verified: false
+  notes: ''
+- rule_id: sme_annual_ipo_limit
+  regime: SME
+  clause_ref: Data Document 4.5 / Equity - SME IPO, Internal Limits, p.42
+  policy_page: 42
+  verified: false
+  notes: ''
+- rule_id: sme_manual_track_record
+  regime: SME
+  clause_ref: Equity - SME IPO, Eligibility Criteria, p.41
+  policy_page: 41
+  verified: false
+  notes: ''
+- rule_id: sme_manual_legal_cases
+  regime: SME
+  clause_ref: Equity - SME IPO, Litigation & Governance, p.42
+  policy_page: 42
+  verified: false
+  notes: ''
+- rule_id: sme_manual_no_default
+  regime: SME
+  clause_ref: Equity - SME IPO, Default History, p.42
+  policy_page: 42
+  verified: false
+  notes: ''
+- rule_id: sme_manual_registered_exchange
+  regime: SME
+  clause_ref: Equity - SME IPO, Listing Eligibility, p.41
+  policy_page: 41
+  verified: false
+  notes: ''
+- rule_id: sme_manual_no_conflict_of_interest
+  regime: SME
+  clause_ref: Equity - SME IPO, Conflict of Interest, p.43
+  policy_page: 43
+  verified: false
+  notes: ''
+- rule_id: sme_manual_sebi_takeover
+  regime: SME
+  clause_ref: Equity - SME IPO, Regulatory Compliance, p.42
+  policy_page: 42
+  verified: false
+  notes: ''
+- rule_id: sme_manual_br_act_19_2
+  regime: SME
+  clause_ref: Equity - SME IPO, Statutory Ceilings, p.25
+  policy_page: 25
+  verified: false
+  notes: ''
+- rule_id: sme_manual_bank_crar
+  regime: SME
+  clause_ref: Capital Adequacy and Prudential Checks, p.25
+  policy_page: 25
+  verified: false
+  notes: ''
+- rule_id: sme_manual_bank_net_profit
+  regime: SME
+  clause_ref: Prudential Eligibility for Equity Investment, p.25
+  policy_page: 25
+  verified: false
+  notes: ''
+- rule_id: sme_manual_rbi_defaulter_list
+  regime: SME
+  clause_ref: Equity - SME IPO, Credit Hygiene, p.43
+  policy_page: 43
+  verified: false
+  notes: ''
+- rule_id: sme_manual_ic_approval
+  regime: SME
+  clause_ref: Delegated Authority and Governance, p.45
+  policy_page: 45
+  verified: false
+  notes: ''

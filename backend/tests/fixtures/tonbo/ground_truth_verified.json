@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "case_id": "TONBO-REF-2026",
+  "status": "pending_primary_documents",
+  "notes": "Populate only from verified RHP, anchor intimation letter, and exposure summary slide with exact file and printed/PDF page citations. Expected Working and IC Note are never ground truth.",
+  "fields": []
+}
