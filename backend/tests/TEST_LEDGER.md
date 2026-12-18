@@ -11,7 +11,8 @@ Progress vocabulary: `Designed` / `Implemented` / `Executed` / `Passed` / `Faile
 | Unit 3 | Calculation engine, formula/field catalogues, v4 remediations (`3.1`–`3.13`, `R-7`, `R-9`, `R-10`, `R-11`, `R-12`, `R-15`, `R-16`, Tonbo golden & recompute) | `tests/unit/modules/calculation/test_*.py` | Executed / Passed |
 | Unit 4 | Policy rule engine, context builder, dynamic profitability, limits (`4.1`–`4.14`, `R-4`, `R-5`, `R-6`, `R-8`, `R-13`) | `tests/unit/modules/policy/test_*.py`, `tests/unit/modules/policy/checks/test_*.py` | Executed / Passed |
 | Unit 5 | DB models, Alembic migrations (`0002`–`0004`), immutability triggers, PostgreSQL 16 repositories (`5.1`–`5.7`) | `tests/unit/db/**/*.py`, `tests/integration/test_alembic.py` | Executed / Passed |
-| Units 6–17 | Ingestion, parsing, extraction, validation, exceptions, review, generation, API, E2E, frontend, finalisation | — | Designed (`R-14` / `15.8` ledger sync Executed / Passed) |
+| Unit 6 | Ingestion (`6.1`–`6.6`: validate, storage, register, snapshots, staleness, document kind). `6.7` sheet quarantine deferred | `tests/unit/modules/ingestion/test_*.py` | Executed / Passed |
+| Units 7–17 | Parsing, extraction, validation, exceptions, review, generation, API, E2E, frontend, finalisation | — | Designed (`R-14` / `15.8` ledger sync Executed / Passed) |
 
 ## Units 1–4 v4 Remediations Coverage
 
@@ -36,16 +37,16 @@ Progress vocabulary: `Designed` / `Implemented` / `Executed` / `Passed` / `Faile
 | `R-17` | `REG_UNCERTAINTY`, `REGULATORY_BREACH`, `REG_SOURCE_STALE`, `NOT_APPLICABLE`, `UNVERIFIED` enums | `tests/unit/core/test_enums.py` | Executed / Passed |
 | `R-18` | Dockerfile & Compose LibreOffice config; container runtime checks | `tests/integration/test_docker_libreoffice.py` | Static Passed; 3 container checks Skipped (Docker Desktop not running) |
 
-## Per-Test Execution Ledger (521 collected tests)
+## Per-Test Execution Ledger (549 collected tests)
 
 | Test ID | Unit / Scope | Designed | Implemented | Executed | Passed | Failed | Fixture Status |
 |---|---|---|---|---|---|---|---|
 | `tests/integration/test_alembic.py::test_1_9_T1_upgrade_head_succeeds` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/integration/test_alembic.py::test_1_9_T2_downgrade_and_upgrade_repeatable` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/integration/test_docker_libreoffice.py::test_r18_dockerfile_and_compose_include_libreoffice_and_backend` | Unit 1 / R-18 | Yes | Yes | Yes | Yes | No | unit / isolated |
-| `tests/integration/test_docker_libreoffice.py::test_r18_soffice_version_succeeds_in_container` | Unit 1 / R-18 | Yes | Yes | No | No | No | skipped (host Docker unavailable) |
-| `tests/integration/test_docker_libreoffice.py::test_r18_sample_docx_converts_to_pdf_with_pages` | Unit 1 / R-18 | Yes | Yes | No | No | No | skipped (host Docker unavailable) |
-| `tests/integration/test_docker_libreoffice.py::test_r18_sample_xlsx_recalculates_formula_cell` | Unit 1 / R-18 | Yes | Yes | No | No | No | skipped (host Docker unavailable) |
+| `tests/integration/test_docker_libreoffice.py::test_r18_soffice_version_succeeds_in_container` | Unit 1 / R-18 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/integration/test_docker_libreoffice.py::test_r18_sample_docx_converts_to_pdf_with_pages` | Unit 1 / R-18 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/integration/test_docker_libreoffice.py::test_r18_sample_xlsx_recalculates_formula_cell` | Unit 1 / R-18 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/core/test_clock.py::test_1_6_T1_result_is_timezone_aware_utc` | Unit 1 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/core/test_clock.py::test_1_6_T2_clock_can_be_monkeypatched` | Unit 1 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/core/test_enums.py::test_r17_exception_type_includes_regulatory_members` | Unit 1 / R-17 | Yes | Yes | Yes | Yes | No | unit / isolated |
@@ -455,6 +456,34 @@ Progress vocabulary: `Designed` / `Implemented` / `Executed` / `Passed` / `Faile
 | `tests/unit/modules/calculation/test_v4_remediations.py::test_r15_inr_million_normalises_to_crore_keeping_original_lineage` | Unit 3 / v4 | Yes | Yes | Yes | Yes | No | passed on unverified fixture |
 | `tests/unit/modules/calculation/test_v4_remediations.py::test_r15_incompatible_unit_returns_blocked_input` | Unit 3 / v4 | Yes | Yes | Yes | Yes | No | passed on unverified fixture |
 | `tests/unit/modules/calculation/test_v4_remediations.py::test_r16_nav_per_share_mismatch_raises_reconciliation_item` | Unit 3 / v4 | Yes | Yes | Yes | Yes | No | passed on unverified fixture |
+| `tests/unit/modules/ingestion/test_service.py::test_6_3_t1_upload_rhp_records_checksum_and_audit` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_service.py::test_6_3_t2_same_file_again_is_duplicate` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_service.py::test_6_3_t3_edited_file_same_name_creates_version_2` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_service.py::test_6_3_t4_db_failure_removes_stored_file` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_service.py::test_6_3_t5_ingested_at_is_utc` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_service.py::test_6_6_t1_text_layer_pdf_is_pdf_text` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_service.py::test_6_6_t2_blank_pdf_is_pdf_scanned` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_service.py::test_6_6_t3_truncated_pdf_raises_and_flags_unreadable` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_service.py::test_6_6_t4_xlsx_kind` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_snapshots.py::test_6_4_t1_valid_snapshot_stores_retrieved_at_distinct_from_ingested_at` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_snapshots.py::test_6_4_t2_missing_retrieved_at_rejected` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_snapshots.py::test_6_4_t3_future_retrieved_at_rejected` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_snapshots.py::test_6_4_t4_naive_retrieved_at_rejected` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_snapshots.py::test_6_5_t1_age_equal_to_limit_is_not_stale` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_snapshots.py::test_6_5_t2_one_second_past_limit_is_stale` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_snapshots.py::test_6_5_t3_missing_retrieved_at_rejected` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_storage.py::test_6_2_t1_save_returns_path_and_file_exists` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_storage.py::test_6_2_t2_path_traversal_name_rejected` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_storage.py::test_6_2_t3_saving_same_path_twice_raises` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_storage.py::test_6_2_t4_open_returns_identical_bytes` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_validators.py::test_6_1_t1_valid_rhp_pdf_ok` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_validators.py::test_6_1_t2_pdf_extension_with_png_bytes_rejected` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_validators.py::test_6_1_t3_file_over_limit_rejected` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_validators.py::test_6_1_t4_missing_version_date_and_owner_reports_both` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_validators.py::test_6_1_t5_rating_rationale_without_license_flag_rejected` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_validators.py::test_6_1_t6_expected_working_forces_reference_only` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_validators.py::test_6_1_t7_infected_scan_rejected_and_nothing_stored` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_validators.py::test_6_1_t8_source_owner_not_in_controlled_list_rejected` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/policy/checks/test_bank_holding.py::test_4_7_t1_25x_holding_0_5935_passes` | Unit 4 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/policy/checks/test_bank_holding.py::test_4_7_t2_14x_holding_1_0599_fails` | Unit 4 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/policy/checks/test_bank_holding.py::test_4_7_t3_exactly_1_00_percent_strict_less_than_fails` | Unit 4 | Yes | Yes | Yes | Yes | No | unit / isolated |

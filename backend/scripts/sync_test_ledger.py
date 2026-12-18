@@ -78,6 +78,8 @@ def _infer_scope(node_id: str) -> str:
         if "context" in node_id:
             return "Unit 4 / R-8"
         return "Unit 4"
+    if "modules/ingestion" in node_id:
+        return "Unit 6"
     if "core/test_numeric" in node_id or "core/test_units" in node_id or "core/test_periods" in node_id:
         return "Unit 2"
     if "core/test_enums" in node_id:
@@ -121,7 +123,8 @@ def render_ledger_markdown(
         "| Unit 3 | Calculation engine, formula/field catalogues, v4 remediations (`3.1`–`3.13`, `R-7`, `R-9`, `R-10`, `R-11`, `R-12`, `R-15`, `R-16`, Tonbo golden & recompute) | `tests/unit/modules/calculation/test_*.py` | Executed / Passed |",
         "| Unit 4 | Policy rule engine, context builder, dynamic profitability, limits (`4.1`–`4.14`, `R-4`, `R-5`, `R-6`, `R-8`, `R-13`) | `tests/unit/modules/policy/test_*.py`, `tests/unit/modules/policy/checks/test_*.py` | Executed / Passed |",
         "| Unit 5 | DB models, Alembic migrations (`0002`–`0004`), immutability triggers, PostgreSQL 16 repositories (`5.1`–`5.7`) | `tests/unit/db/**/*.py`, `tests/integration/test_alembic.py` | Executed / Passed |",
-        "| Units 6–17 | Ingestion, parsing, extraction, validation, exceptions, review, generation, API, E2E, frontend, finalisation | — | Designed (`R-14` / `15.8` ledger sync Executed / Passed) |",
+        "| Unit 6 | Ingestion (`6.1`–`6.6`: validate, storage, register, snapshots, staleness, document kind). `6.7` sheet quarantine deferred | `tests/unit/modules/ingestion/test_*.py` | Executed / Passed |",
+        "| Units 7–17 | Parsing, extraction, validation, exceptions, review, generation, API, E2E, frontend, finalisation | — | Designed (`R-14` / `15.8` ledger sync Executed / Passed) |",
         "",
         "## Units 1–4 v4 Remediations Coverage",
         "",
