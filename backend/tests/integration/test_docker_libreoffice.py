@@ -21,7 +21,8 @@ def _docker_daemon_available() -> bool:
         proc = subprocess.run(
             ["docker", "info"],
             capture_output=True,
-            text=True,
+            encoding="utf-8",
+            errors="replace",
             timeout=10,
         )
         return proc.returncode == 0
@@ -34,7 +35,8 @@ def _ensure_backend_image() -> str:
         ["docker", "compose", "-f", str(COMPOSE_FILE), "build", "backend"],
         cwd=str(REPO_ROOT),
         capture_output=True,
-        text=True,
+        encoding="utf-8",
+        errors="replace",
         timeout=300,
     )
     if build.returncode != 0:
@@ -80,7 +82,8 @@ def test_r18_soffice_version_succeeds_in_container(built_backend_container: str)
         ],
         cwd=str(REPO_ROOT),
         capture_output=True,
-        text=True,
+        encoding="utf-8",
+        errors="replace",
         timeout=60,
     )
     assert proc.returncode == 0, proc.stderr
@@ -118,7 +121,8 @@ def test_r18_sample_docx_converts_to_pdf_with_pages(built_backend_container: str
         ],
         cwd=str(REPO_ROOT),
         capture_output=True,
-        text=True,
+        encoding="utf-8",
+        errors="replace",
         timeout=120,
     )
     assert proc.returncode == 0, f"{proc.stdout}\n{proc.stderr}"
@@ -159,7 +163,8 @@ def test_r18_sample_xlsx_recalculates_formula_cell(built_backend_container: str)
         ],
         cwd=str(REPO_ROOT),
         capture_output=True,
-        text=True,
+        encoding="utf-8",
+        errors="replace",
         timeout=120,
     )
     assert proc.returncode == 0, f"{proc.stdout}\n{proc.stderr}"

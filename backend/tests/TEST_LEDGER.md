@@ -38,7 +38,7 @@ Progress vocabulary: `Designed` / `Implemented` / `Executed` / `Passed` / `Faile
 | `R-17` | `REG_UNCERTAINTY`, `REGULATORY_BREACH`, `REG_SOURCE_STALE`, `NOT_APPLICABLE`, `UNVERIFIED` enums | `tests/unit/core/test_enums.py` | Executed / Passed |
 | `R-18` | Dockerfile & Compose LibreOffice config; container runtime checks | `tests/integration/test_docker_libreoffice.py` | Static Passed; 3 container checks Skipped (Docker Desktop not running) |
 
-## Per-Test Execution Ledger (576 collected tests)
+## Per-Test Execution Ledger (592 collected tests)
 
 | Test ID | Unit / Scope | Designed | Implemented | Executed | Passed | Failed | Fixture Status |
 |---|---|---|---|---|---|---|---|
@@ -618,3 +618,19 @@ Progress vocabulary: `Designed` / `Implemented` / `Executed` / `Passed` / `Faile
 | `tests/unit/test_main.py::test_r1_health_endpoint_db_down_returns_503_naming_check` | Unit 1 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/test_main.py::test_r1_frontend_app_calls_api_v1_health` | Unit 1 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/test_main.py::test_r2_all_app_modules_and_document_libraries_importable` | Unit 1 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_extraction_catalogue.py::test_catalogue_metadata_and_hash` | Unit 8 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_extraction_catalogue.py::test_invalid_catalogue[duplicate]` | Unit 8 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_extraction_catalogue.py::test_invalid_catalogue[unit]` | Unit 8 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_extraction_catalogue.py::test_invalid_catalogue[category]` | Unit 8 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_extraction_catalogue.py::test_invalid_catalogue[source]` | Unit 8 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_extraction_catalogue.py::test_printed_units_are_preserved` | Unit 8 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_extraction_fallback.py::test_wrapped_text_and_ambiguous_header` | Unit 8 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_extraction_fallback.py::test_no_ground_truth_means_no_accuracy_claim` | Unit 8 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_extraction_service.py::test_empty_case_attempts_fields_and_preserves_runs` | Unit 8 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_llm_route.py::test_llm_guard_and_retry` | Unit 8 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_unit8.py::test_routes_agree` | Unit 8 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_unit8.py::test_reconciliation` | Unit 8 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_unit8.py::test_ambiguous_and_invalid` | Unit 8 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_unit8.py::test_confidence_and_quotes` | Unit 8 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_unit8.py::test_issue_checks` | Unit 8 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_extraction_service.py::test_pdf_routes_persist_cited_value` | Unit 8 | Yes | Yes | Yes | Yes | No | unit / isolated |

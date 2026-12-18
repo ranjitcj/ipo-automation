@@ -48,6 +48,9 @@ class FieldCatalogEntry:
     preferred_sources: tuple[str, ...] = ()
     aliases: tuple[str, ...] = ()
     data_doc_verified: bool = False
+    section_hint: str = ""
+    route: str = ""
+    plausibility_bounds: tuple[str | None, str | None] = (None, None)
 
 
 @dataclass(frozen=True)
@@ -142,6 +145,17 @@ def load_field_catalogue(path: str | Path) -> FieldCatalogue:
         )
         dimensions = tuple(entry_raw.get("dimensions") or ())
 
+        bounds = entry_raw.get("plausibility_bounds") or [None, None]
+        if not isinstance(bounds, (list, tuple)) or len(bounds) != 2:
+            raise CatalogueError(f"Invalid plausibility bounds for field {key!r}")
+        from decimal import Decimal, InvalidOperation
+        try:
+            lo, hi = (Decimal(str(v)) if v is not None else None for v in bounds)
+            if lo is not None and hi is not None and lo > hi:
+                raise CatalogueError(f"Reversed plausibility bounds for field {key!r}")
+        except InvalidOperation as exc:
+            raise CatalogueError(f"Invalid plausibility bounds for field {key!r}") from exc
+
         fields[key] = FieldCatalogEntry(
             field_key=key,
             label=str(entry_raw.get("label") or key),
@@ -156,6 +170,9 @@ def load_field_catalogue(path: str | Path) -> FieldCatalogue:
             preferred_sources=preferred,
             aliases=aliases,
             data_doc_verified=bool(entry_raw.get("data_doc_verified", False)),
+            section_hint=str(entry_raw.get("section_hint") or ""),
+            route=str(entry_raw.get("route") or ""),
+            plausibility_bounds=tuple(entry_raw.get("plausibility_bounds") or (None, None)),
         )
 
     old_map_raw = raw.get("old_to_new_key_map") or {}
@@ -176,10 +193,10 @@ def load_field_catalogue(path: str | Path) -> FieldCatalogue:
 
     canonical_digest = json.dumps(
         {
-            "fields": sorted(fields.keys()),
+            "catalogue": raw,
             "old_to_new_key_map": {k: dict(v) for k, v in sorted(old_map.items())},
         },
-        sort_keys=True,
+        sort_keys=True, default=str,
     )
     version = hashlib.sha256(canonical_digest.encode("utf-8")).hexdigest()
 

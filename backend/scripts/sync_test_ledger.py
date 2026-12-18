@@ -66,6 +66,8 @@ def parse_junit_outcomes(junit_xml: Path | None) -> dict[str, str]:
 
 
 def _infer_scope(node_id: str) -> str:
+    if "modules/extraction" in node_id:
+        return "Unit 8"
     if "tests/unit/db" in node_id or "test_alembic" in node_id:
         return "Unit 5"
     if "modules/calculation" in node_id:

@@ -1,0 +1,7 @@
+schema_version: 1
+agreement_arithmetic_ok: "0.98"
+agreement: "0.92"
+single_route: "0.60"
+conflict: "0.30"
+ocr_cap: "0.60"
+lower_source_penalty: "0.05"

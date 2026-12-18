@@ -50,6 +50,10 @@ fields:
   # 4.1 Issuer and Issue Details (15 fields)
   # ==========================================================
   - field_key: issuer_name
+    section_hint: "General Information"
+    route: text
+    plausibility_bounds: [null, null]
+    aliases: ['name of issuer', 'company name']
     label: Issuer Name
     category: issuer_and_issue
     section: "4.1"
@@ -62,6 +66,9 @@ fields:
     data_doc_verified: false
 
   - field_key: issue_type
+    section_hint: "General Information"
+    route: text
+    plausibility_bounds: [null, null]
     label: Issue Type (Mainboard / SME / OFS / Fresh)
     category: issuer_and_issue
     section: "4.1"
@@ -74,6 +81,9 @@ fields:
     data_doc_verified: false
 
   - field_key: fresh_issue_amount
+    section_hint: "Capital Structure"
+    route: structured
+    plausibility_bounds: [null, null]
     label: Fresh Issue Amount
     category: issuer_and_issue
     section: "4.1"
@@ -86,6 +96,9 @@ fields:
     data_doc_verified: false
 
   - field_key: ofs_amount
+    section_hint: "Capital Structure"
+    route: structured
+    plausibility_bounds: [null, null]
     label: Offer for Sale Amount
     category: issuer_and_issue
     section: "4.1"
@@ -98,6 +111,9 @@ fields:
     data_doc_verified: false
 
   - field_key: total_issue_size
+    section_hint: "Capital Structure"
+    route: structured
+    plausibility_bounds: [null, null]
     label: Total Issue Size
     category: issuer_and_issue
     section: "4.1"
@@ -110,6 +126,9 @@ fields:
     data_doc_verified: false
 
   - field_key: issue_price
+    section_hint: "Capital Structure"
+    route: structured
+    plausibility_bounds: [null, null]
     label: Issue Price / Price Band
     category: issuer_and_issue
     section: "4.1"
@@ -123,6 +142,9 @@ fields:
     data_doc_verified: false
 
   - field_key: lot_size
+    section_hint: "Capital Structure"
+    route: structured
+    plausibility_bounds: [null, null]
     label: Bid Lot Size
     category: issuer_and_issue
     section: "4.1"
@@ -135,6 +157,9 @@ fields:
     data_doc_verified: false
 
   - field_key: issue_dates
+    section_hint: "Capital Structure"
+    route: text
+    plausibility_bounds: [null, null]
     label: Issue Dates (Open / Close / Allotment / Listing)
     category: issuer_and_issue
     section: "4.1"
@@ -148,6 +173,9 @@ fields:
     data_doc_verified: false
 
   - field_key: lead_managers
+    section_hint: "General Information"
+    route: text
+    plausibility_bounds: [null, null]
     label: Book Running Lead Managers
     category: issuer_and_issue
     section: "4.1"
@@ -160,6 +188,9 @@ fields:
     data_doc_verified: false
 
   - field_key: registrar
+    section_hint: "General Information"
+    route: text
+    plausibility_bounds: [null, null]
     label: Registrar to the Issue
     category: issuer_and_issue
     section: "4.1"
@@ -172,6 +203,9 @@ fields:
     data_doc_verified: false
 
   - field_key: objects_of_the_offer
+    section_hint: "Objects of the Offer"
+    route: text
+    plausibility_bounds: [null, null]
     label: Objects of the Offer
     category: issuer_and_issue
     section: "4.1"
@@ -184,6 +218,10 @@ fields:
     data_doc_verified: false
 
   - field_key: pre_issue_equity_shares
+    section_hint: "Capital Structure"
+    route: numeric
+    plausibility_bounds: [null, null]
+    aliases: ['pre-issue equity share capital', 'pre-offer equity shares']
     label: Pre-Issue Equity Shares
     category: issuer_and_issue
     section: "4.1"
@@ -196,6 +234,10 @@ fields:
     data_doc_verified: false
 
   - field_key: post_issue_equity_shares
+    section_hint: "Capital Structure"
+    route: numeric
+    plausibility_bounds: [null, null]
+    aliases: ['post-issue equity share capital', 'post-offer equity shares']
     label: Post-Issue Equity Shares
     category: issuer_and_issue
     section: "4.1"
@@ -208,6 +250,10 @@ fields:
     data_doc_verified: false
 
   - field_key: public_offer_shares
+    section_hint: "Capital Structure"
+    route: structured
+    plausibility_bounds: [null, null]
+    aliases: ['total offer shares', 'total offer']
     label: Total Public Offer Shares
     category: issuer_and_issue
     section: "4.1"
@@ -220,6 +266,9 @@ fields:
     data_doc_verified: false
 
   - field_key: promoter_holding_shares
+    section_hint: "Capital Structure"
+    route: numeric
+    plausibility_bounds: [null, null]
     label: Promoter Holding Shares
     category: issuer_and_issue
     section: "4.1"
@@ -236,6 +285,10 @@ fields:
   # 4.2 Financial Information (13 fields)
   # ==========================================================
   - field_key: revenue_from_operations
+    section_hint: "Restated Consolidated Financial Information"
+    route: numeric
+    plausibility_bounds: [null, null]
+    aliases: ['revenue from operations', 'revenue', 'revenue from operation']
     label: Revenue from Operations
     category: financial
     section: "4.2"
@@ -249,6 +302,9 @@ fields:
     data_doc_verified: false
 
   - field_key: total_income
+    section_hint: "Restated Consolidated Financial Information"
+    route: numeric
+    plausibility_bounds: [null, null]
     label: Total Income
     category: financial
     section: "4.2"
@@ -262,6 +318,10 @@ fields:
     data_doc_verified: false
 
   - field_key: ebitda
+    section_hint: "Restated Consolidated Financial Information"
+    route: numeric
+    plausibility_bounds: [null, null]
+    aliases: ['earnings before interest tax depreciation and amortisation', 'ebitda']
     label: EBITDA
     category: financial
     section: "4.2"
@@ -275,6 +335,10 @@ fields:
     data_doc_verified: false
 
   - field_key: profit_after_tax
+    section_hint: "Restated Consolidated Financial Information"
+    route: numeric
+    plausibility_bounds: [null, null]
+    aliases: ['profit after tax', 'profit for the year', 'profit for the period', 'pat']
     label: Profit After Tax (PAT)
     category: financial
     section: "4.2"
@@ -288,6 +352,10 @@ fields:
     data_doc_verified: false
 
   - field_key: closing_net_worth
+    section_hint: "Restated Consolidated Financial Information"
+    route: numeric
+    plausibility_bounds: [null, null]
+    aliases: ['net worth', 'total equity', 'equity attributable to owners']
     label: Closing Net Worth / Equity
     category: financial
     section: "4.2"
@@ -301,6 +369,9 @@ fields:
     data_doc_verified: false
 
   - field_key: average_net_worth
+    section_hint: "Restated Consolidated Financial Information"
+    route: numeric
+    plausibility_bounds: [null, null]
     label: Average Net Worth
     category: financial
     section: "4.2"
@@ -314,6 +385,10 @@ fields:
     data_doc_verified: false
 
   - field_key: total_debt
+    section_hint: "Restated Consolidated Financial Information"
+    route: numeric
+    plausibility_bounds: [null, null]
+    aliases: ['total borrowings', 'total debt']
     label: Total Debt / Borrowings
     category: financial
     section: "4.2"
@@ -327,6 +402,9 @@ fields:
     data_doc_verified: false
 
   - field_key: cash_and_cash_equivalents
+    section_hint: "Restated Consolidated Financial Information"
+    route: numeric
+    plausibility_bounds: [null, null]
     label: Cash and Cash Equivalents
     category: financial
     section: "4.2"
@@ -340,6 +418,10 @@ fields:
     data_doc_verified: false
 
   - field_key: cash_flow_from_operations
+    section_hint: "Restated Consolidated Financial Information"
+    route: numeric
+    plausibility_bounds: [null, null]
+    aliases: ['net cash generated from operating activities', 'net cash from operating activities']
     label: Net Cash Flow from Operating Activities
     category: financial
     section: "4.2"
@@ -353,6 +435,10 @@ fields:
     data_doc_verified: false
 
   - field_key: rhp_diluted_eps
+    section_hint: "Restated Consolidated Financial Information"
+    route: numeric
+    plausibility_bounds: [null, null]
+    aliases: ['diluted earnings per share', 'earnings per share diluted']
     label: Restated Diluted EPS
     category: financial
     section: "4.2"
@@ -366,6 +452,9 @@ fields:
     data_doc_verified: false
 
   - field_key: book_value_per_share
+    section_hint: "Restated Consolidated Financial Information"
+    route: numeric
+    plausibility_bounds: [null, null]
     label: Net Asset / Book Value per Share
     category: financial
     section: "4.2"
@@ -379,6 +468,9 @@ fields:
     data_doc_verified: false
 
   - field_key: trade_receivables
+    section_hint: "Restated Consolidated Financial Information"
+    route: numeric
+    plausibility_bounds: [null, null]
     label: Trade Receivables
     category: financial
     section: "4.2"
@@ -392,6 +484,9 @@ fields:
     data_doc_verified: false
 
   - field_key: top10_customer_revenue
+    section_hint: "Restated Consolidated Financial Information"
+    route: numeric
+    plausibility_bounds: [null, null]
     label: Top-10 Customer Revenue
     category: financial
     section: "4.2"
@@ -408,6 +503,9 @@ fields:
   # 4.3 Valuation and Market Metrics (9 fields)
   # ==========================================================
   - field_key: inventories
+    section_hint: "Basis for Offer Price"
+    route: numeric
+    plausibility_bounds: [null, null]
     label: Inventories
     category: valuation_and_market
     section: "4.3"
@@ -421,6 +519,9 @@ fields:
     data_doc_verified: false
 
   - field_key: trade_payables
+    section_hint: "Basis for Offer Price"
+    route: numeric
+    plausibility_bounds: [null, null]
     label: Trade Payables
     category: valuation_and_market
     section: "4.3"
@@ -434,6 +535,9 @@ fields:
     data_doc_verified: false
 
   - field_key: post_offer_market_cap
+    section_hint: "Basis for Offer Price"
+    route: calculated
+    plausibility_bounds: [null, null]
     label: Post-Offer Market Capitalisation
     category: valuation_and_market
     section: "4.3"
@@ -447,6 +551,9 @@ fields:
     data_doc_verified: false
 
   - field_key: enterprise_value
+    section_hint: "Basis for Offer Price"
+    route: calculated
+    plausibility_bounds: [null, null]
     label: Enterprise Value
     category: valuation_and_market
     section: "4.3"
@@ -460,6 +567,9 @@ fields:
     data_doc_verified: false
 
   - field_key: pe_working_basis
+    section_hint: "Basis for Offer Price"
+    route: calculated
+    plausibility_bounds: [null, null]
     label: P/E (Working Post-Issue Shares Basis)
     category: valuation_and_market
     section: "4.3"
@@ -473,6 +583,9 @@ fields:
     data_doc_verified: false
 
   - field_key: peers
+    section_hint: "Basis for Offer Price"
+    route: numeric
+    plausibility_bounds: [null, null]
     label: Listed Industry Peer Multiples
     category: valuation_and_market
     section: "4.3"
@@ -485,6 +598,9 @@ fields:
     data_doc_verified: false
 
   - field_key: peer_median_pe
+    section_hint: "Basis for Offer Price"
+    route: calculated
+    plausibility_bounds: [null, null]
     label: Peer Median P/E
     category: valuation_and_market
     section: "4.3"
@@ -497,6 +613,9 @@ fields:
     data_doc_verified: false
 
   - field_key: gmp_per_share
+    section_hint: "Basis for Offer Price"
+    route: structured
+    plausibility_bounds: [null, null]
     label: Grey Market Premium (Unofficial Snapshot)
     category: valuation_and_market
     section: "4.3"
@@ -509,6 +628,9 @@ fields:
     data_doc_verified: false
 
   - field_key: subscription_multiple
+    section_hint: "Basis for Offer Price"
+    route: structured
+    plausibility_bounds: [null, null]
     label: Category Subscription Multiple
     category: valuation_and_market
     section: "4.3"
@@ -525,6 +647,8 @@ fields:
   # 4.4 Anchor Book Details (9 fields)
   # ==========================================================
   - field_key: anchor_allotted_shares
+    route: structured
+    plausibility_bounds: [null, null]
     label: Anchor Investor Allotted Shares
     category: anchor
     section: "4.4"
@@ -537,6 +661,8 @@ fields:
     data_doc_verified: false
 
   - field_key: anchor_category_allotted_shares
+    route: structured
+    plausibility_bounds: [null, null]
     label: Anchor Category Allotted Shares
     category: anchor
     section: "4.4"
@@ -550,6 +676,8 @@ fields:
     data_doc_verified: false
 
   - field_key: total_anchor_shares
+    route: structured
+    plausibility_bounds: [null, null]
     label: Total Anchor Portion Shares
     category: anchor
     section: "4.4"
@@ -562,6 +690,8 @@ fields:
     data_doc_verified: false
 
   - field_key: top_n_anchor_allocation_value
+    route: structured
+    plausibility_bounds: [null, null]
     label: Top-N Anchor Allocation Value
     category: anchor
     section: "4.4"
@@ -575,6 +705,8 @@ fields:
     data_doc_verified: false
 
   - field_key: total_anchor_allocation_value
+    route: structured
+    plausibility_bounds: [null, null]
     label: Total Anchor Allocation Value
     category: anchor
     section: "4.4"
@@ -587,6 +719,8 @@ fields:
     data_doc_verified: false
 
   - field_key: mf_scheme_count_input
+    route: structured
+    plausibility_bounds: [null, null]
     label: Distinct Mutual Fund Schemes in Anchor Book
     category: anchor
     section: "4.4"
@@ -599,6 +733,8 @@ fields:
     data_doc_verified: false
 
   - field_key: lock_in_shares
+    route: structured
+    plausibility_bounds: [null, null]
     label: Post-Offer Locked-In Shares
     category: anchor
     section: "4.4"
@@ -611,6 +747,8 @@ fields:
     data_doc_verified: false
 
   - field_key: free_float_offer_basis
+    route: calculated
+    plausibility_bounds: [null, null]
     label: Free Float (Offer Basis)
     category: anchor
     section: "4.4"
@@ -623,6 +761,8 @@ fields:
     data_doc_verified: false
 
   - field_key: free_float_policy_basis
+    route: calculated
+    plausibility_bounds: [null, null]
     label: Free Float (Policy Basis Excluding Promoter and Lock-In)
     category: anchor
     section: "4.4"
@@ -638,6 +778,8 @@ fields:
   # 4.5 Policy and Compliance Inputs & Outputs (10 fields)
   # ==========================================================
   - field_key: issuer_rating
+    route: text
+    plausibility_bounds: [null, null]
     label: Issuer Long-Term Credit Rating
     category: policy_and_compliance
     section: "4.5"
@@ -650,6 +792,8 @@ fields:
     data_doc_verified: false
 
   - field_key: issuer_rating_outlook
+    route: text
+    plausibility_bounds: [null, null]
     label: Issuer Rating Outlook
     category: policy_and_compliance
     section: "4.5"
@@ -662,6 +806,8 @@ fields:
     data_doc_verified: false
 
   - field_key: proposed_amount
+    route: reviewer_input
+    plausibility_bounds: [null, null]
     label: Proposed Application Amount
     category: policy_and_compliance
     section: "4.5"
@@ -674,6 +820,8 @@ fields:
     data_doc_verified: false
 
   - field_key: oversubscription_multiples
+    route: reviewer_input
+    plausibility_bounds: [null, null]
     label: Expected QIB Oversubscription Multiples
     category: policy_and_compliance
     section: "4.5"
@@ -686,6 +834,8 @@ fields:
     data_doc_verified: false
 
   - field_key: net_worth
+    route: reviewer_input
+    plausibility_bounds: [null, null]
     label: Bank Net Worth
     category: policy_and_compliance
     section: "4.5"
@@ -698,6 +848,8 @@ fields:
     data_doc_verified: false
 
   - field_key: paid_up_capital_and_reserves
+    route: reviewer_input
+    plausibility_bounds: [null, null]
     label: Bank Paid-Up Capital and Reserves
     category: policy_and_compliance
     section: "4.5"
@@ -710,6 +862,8 @@ fields:
     data_doc_verified: false
 
   - field_key: current_exposure
+    route: structured
+    plausibility_bounds: [null, null]
     label: Current Capital Market Exposure
     category: policy_and_compliance
     section: "4.5"
@@ -722,6 +876,8 @@ fields:
     data_doc_verified: false
 
   - field_key: annual_ipo_envelope
+    route: reviewer_input
+    plausibility_bounds: [null, null]
     label: Annual IPO Investment Envelope
     category: policy_and_compliance
     section: "4.5"
@@ -734,6 +890,8 @@ fields:
     data_doc_verified: false
 
   - field_key: annual_utilised
+    route: reviewer_input
+    plausibility_bounds: [null, null]
     label: Annual IPO Limit Utilised Before Issue
     category: policy_and_compliance
     section: "4.5"
@@ -746,6 +904,8 @@ fields:
     data_doc_verified: false
 
   - field_key: eps_pat_over_post_issue_shares
+    route: calculated
+    plausibility_bounds: [null, null]
     label: EPS (PAT / Post-Issue Shares Working Basis)
     category: policy_and_compliance
     section: "4.5"
