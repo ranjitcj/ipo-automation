@@ -1,5 +1,11 @@
 """Document ingestion and snapshot intake (Unit 6)."""
 
+from app.modules.ingestion.quarantine import (
+    confirm_quarantined_sheet,
+    list_quarantined_sheets,
+    quarantine_sheet,
+    quarantined_sheet_names,
+)
 from app.modules.ingestion.service import (
     DocumentKind,
     IngestionResult,
@@ -24,9 +30,13 @@ __all__ = [
     "IngestionResult",
     "ScanStatus",
     "ValidatedUpload",
+    "confirm_quarantined_sheet",
     "detect_document_kind",
     "is_stale",
+    "list_quarantined_sheets",
     "market_data_age",
+    "quarantine_sheet",
+    "quarantined_sheet_names",
     "register_document",
     "register_snapshot",
     "validate_upload",

@@ -141,6 +141,32 @@ def _coerce_office_document(raw_doc: Any, document_id: str) -> OfficeDocument:
     if isinstance(raw_doc, OfficeDocument):
         return raw_doc
 
+    if hasattr(raw_doc, "slides") and not isinstance(raw_doc, dict):
+        slides: list[OfficeSlide] = []
+        for raw_slide in getattr(raw_doc, "slides", ()):
+            tables = tuple(
+                OfficeTable(
+                    headers=tuple(str(h) for h in getattr(t, "headers", ())),
+                    rows=tuple(
+                        tuple(str(c) for c in row) for row in getattr(t, "rows", ())
+                    ),
+                )
+                for t in getattr(raw_slide, "tables", ())
+            )
+            text_blocks = tuple(str(x) for x in getattr(raw_slide, "text_blocks", ()))
+            footnotes = tuple(str(x) for x in getattr(raw_slide, "footnotes", ()))
+            slides.append(
+                OfficeSlide(
+                    tables=tables,
+                    text_blocks=text_blocks,
+                    footnotes=footnotes,
+                )
+            )
+        return OfficeDocument(
+            document_id=str(getattr(raw_doc, "document_id", document_id)),
+            slides=tuple(slides),
+        )
+
     if isinstance(raw_doc, dict):
         slides: list[OfficeSlide] = []
         for raw_slide in raw_doc.get("slides", ()):

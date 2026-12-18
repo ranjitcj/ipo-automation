@@ -45,20 +45,27 @@ def extract_tables(document: Any, page_no: int) -> list[RawTable]:
 
     import pdfplumber
 
-    with pdfplumber.open(str(path)) as pdf:
+    try:
+        pdf_ctx = pdfplumber.open(str(path))
+    except Exception as exc:
+        raise ExtractionError(
+            message="PDF is unreadable",
+            details={"unreadable": True},
+        ) from exc
+
+    with pdf_ctx as pdf:
         if page_no > len(pdf.pages):
             raise NotFound(f"Page {page_no} out of range")
         page = pdf.pages[page_no - 1]
-        found = page.find_tables(_LINE_SETTINGS)
-        strategy = "lines"
-        if not found:
-            found = page.find_tables(_TEXT_SETTINGS)
-            strategy = "text"
         tables: list[RawTable] = []
-        for table in found:
-            parsed = _parse_table(table, page_no, strategy)
-            if parsed is not None:
-                tables.append(parsed)
+        for strategy, settings in (("lines", _LINE_SETTINGS), ("text", _TEXT_SETTINGS)):
+            found = page.find_tables(settings)
+            for table in found:
+                parsed = _parse_table(table, page_no, strategy)
+                if parsed is not None:
+                    tables.append(parsed)
+            if tables:
+                break
         return tables
 
 
@@ -92,24 +99,30 @@ def quality_score(rows: list[list[str]]) -> Decimal:
 
 def _parse_table(table: Any, page_no: int, strategy: str) -> RawTable | None:
     extracted = table.extract() or []
-    rows = [[(cell or "").strip() for cell in (row or [])] for row in extracted]
-    rows = [row for row in rows if any(row)]
+    raw_rows = [[(cell or "").strip() for cell in (row or [])] for row in extracted]
+    kept_indices = [idx for idx, row in enumerate(raw_rows) if any(row)]
+    rows = [raw_rows[idx] for idx in kept_indices]
     if not rows:
         return None
     cells: list[dict[str, Any]] = []
-    for row_index, row in enumerate(getattr(table, "rows", []) or []):
-        bboxes = list(getattr(row, "cells", []) or [])
-        texts = rows[row_index] if row_index < len(rows) else []
-        for col_index, bbox in enumerate(bboxes):
-            text = texts[col_index] if col_index < len(texts) else ""
-            cells.append(
-                {
-                    "text": text,
-                    "bbox": bbox,
-                    "row": row_index,
-                    "col": col_index,
-                }
-            )
+    table_rows = list(getattr(table, "rows", []) or [])
+    if table_rows:
+        for out_row_idx, src_idx in enumerate(kept_indices):
+            row_obj = table_rows[src_idx] if src_idx < len(table_rows) else None
+            bboxes = list(getattr(row_obj, "cells", []) or []) if row_obj is not None else []
+            texts = rows[out_row_idx]
+            col_count = max(len(bboxes), len(texts))
+            for col_index in range(col_count):
+                text = texts[col_index] if col_index < len(texts) else ""
+                bbox = bboxes[col_index] if col_index < len(bboxes) else None
+                cells.append(
+                    {
+                        "text": text,
+                        "bbox": bbox,
+                        "row": out_row_idx,
+                        "col": col_index,
+                    }
+                )
     if not cells:
         for row_index, row in enumerate(rows):
             for col_index, text in enumerate(row):

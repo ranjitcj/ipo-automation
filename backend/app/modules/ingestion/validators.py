@@ -32,7 +32,7 @@ class DocumentType(str, Enum):
     PREVIOUS_NOTE = "PREVIOUS_NOTE"
 
 
-ALLOWED_EXTENSIONS = frozenset({"pdf", "xlsx", "docx", "pptx", "png", "jpg", "csv"})
+ALLOWED_EXTENSIONS = frozenset({"pdf", "xlsx", "docx", "pptx", "png", "jpg", "jpeg", "csv"})
 
 SOURCE_OWNERS = frozenset(
     {
@@ -236,7 +236,7 @@ def _matches_magic(extension: str, content: bytes) -> bool:
         return content.startswith(b"%PDF")
     if extension == "png":
         return content.startswith(b"\x89PNG\r\n\x1a\n")
-    if extension == "jpg":
+    if extension in {"jpg", "jpeg"}:
         return content.startswith(b"\xff\xd8\xff")
     if extension in _OFFICE_EXTENSIONS:
         return content.startswith(b"PK\x03\x04")

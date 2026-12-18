@@ -182,6 +182,11 @@ def detect_document_kind(document: Any) -> DocumentKind:
 
         pdf = pymupdf.open(str(storage_path))
         try:
+            if pdf.is_encrypted and not pdf.authenticate(""):
+                raise ExtractionError(
+                    message="PDF is encrypted",
+                    details={"unreadable": True, "encrypted": True, "file_name": file_name},
+                )
             if pdf.page_count < 1:
                 raise ExtractionError(
                     message="PDF has no pages",

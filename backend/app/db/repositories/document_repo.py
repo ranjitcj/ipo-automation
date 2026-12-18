@@ -151,3 +151,44 @@ class DocumentRepository:
         self._session.add(rec)
         self._session.flush()
         return rec
+
+    def get_quarantined_sheet(
+        self,
+        document_id: str,
+        sheet_name: str,
+    ) -> QuarantinedSheetModel | None:
+        stmt = (
+            select(QuarantinedSheetModel)
+            .where(
+                QuarantinedSheetModel.document_id == document_id,
+                QuarantinedSheetModel.sheet_name == sheet_name,
+            )
+            .order_by(QuarantinedSheetModel.created_at.desc())
+            .limit(1)
+        )
+        return self._session.scalars(stmt).first()
+
+    def list_quarantined_sheets(self, document_id: str) -> list[QuarantinedSheetModel]:
+        self.get(document_id)
+        stmt = (
+            select(QuarantinedSheetModel)
+            .where(QuarantinedSheetModel.document_id == document_id)
+            .order_by(QuarantinedSheetModel.created_at.asc())
+        )
+        return list(self._session.scalars(stmt).all())
+
+    def confirm_quarantined_sheet(
+        self,
+        document_id: str,
+        sheet_name: str,
+        reviewer: str,
+    ) -> QuarantinedSheetModel:
+        rec = self.get_quarantined_sheet(document_id, sheet_name)
+        if rec is None:
+            raise NotFound(
+                f"Quarantined sheet {sheet_name!r} not found for document {document_id}"
+            )
+        rec.confirmed = True
+        rec.reviewer = reviewer
+        self._session.flush()
+        return rec

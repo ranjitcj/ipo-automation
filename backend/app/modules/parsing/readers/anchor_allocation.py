@@ -84,7 +84,10 @@ def _stated_total(text: str) -> Decimal:
     match = _STATED_TOTAL.search(text)
     if match is None:
         raise ExtractionError(message="Stated anchor share total is missing")
-    return _decimal(match.group(1))
+    total = _decimal(match.group(1))
+    if total <= Decimal("0"):
+        raise ExtractionError(message="Stated anchor share total must be positive")
+    return total
 
 
 def _parse_row(line: str, rules: tuple[tuple[str, str], ...]) -> AnchorAllocationRow | None:
@@ -92,6 +95,8 @@ def _parse_row(line: str, rules: tuple[tuple[str, str], ...]) -> AnchorAllocatio
     if match is None:
         return None
     name = match.group("name").strip()
+    if name.casefold() in {"total", "grand total", "sub total", "sub-total"}:
+        return None
     category, low_confidence = _category(name, rules)
     return AnchorAllocationRow(
         investor_name=name,

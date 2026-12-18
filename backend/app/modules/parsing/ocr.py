@@ -7,7 +7,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from app.core.exceptions import ExtractionError, NotFound
+from app.core.exceptions import ExtractionError, NotFound, ValidationFailed
 
 
 @dataclass(frozen=True)
@@ -35,6 +35,11 @@ def render_page_image(
     """Render one PDF page, or a clipped region, to a PNG under storage_root/images."""
     if page_no < 1:
         raise NotFound(f"Page {page_no} out of range")
+    if isinstance(dpi, bool) or dpi <= 0:
+        raise ValidationFailed(
+            message="dpi must be a positive integer",
+            details={"errors": [{"field": "dpi", "message": "dpi must be positive"}]},
+        )
     path = getattr(document, "storage_path", None)
     if not path:
         raise ExtractionError(message="Stored file path is missing")

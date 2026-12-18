@@ -11,8 +11,9 @@ Progress vocabulary: `Designed` / `Implemented` / `Executed` / `Passed` / `Faile
 | Unit 3 | Calculation engine, formula/field catalogues, v4 remediations (`3.1`–`3.13`, `R-7`, `R-9`, `R-10`, `R-11`, `R-12`, `R-15`, `R-16`, Tonbo golden & recompute) | `tests/unit/modules/calculation/test_*.py` | Executed / Passed |
 | Unit 4 | Policy rule engine, context builder, dynamic profitability, limits (`4.1`–`4.14`, `R-4`, `R-5`, `R-6`, `R-8`, `R-13`) | `tests/unit/modules/policy/test_*.py`, `tests/unit/modules/policy/checks/test_*.py` | Executed / Passed |
 | Unit 5 | DB models, Alembic migrations (`0002`–`0004`), immutability triggers, PostgreSQL 16 repositories (`5.1`–`5.7`) | `tests/unit/db/**/*.py`, `tests/integration/test_alembic.py` | Executed / Passed |
-| Unit 6 | Ingestion (`6.1`–`6.6`: validate, storage, register, snapshots, staleness, document kind). `6.7` sheet quarantine deferred | `tests/unit/modules/ingestion/test_*.py` | Executed / Passed |
-| Units 7–17 | Parsing, extraction, validation, exceptions, review, generation, API, E2E, frontend, finalisation | — | Designed (`R-14` / `15.8` ledger sync Executed / Passed) |
+| Unit 6 | Ingestion (`6.1`–`6.7`: validate, storage, register, snapshots, staleness, document kind, sheet quarantine) | `tests/unit/modules/ingestion/test_*.py` | Executed / Passed |
+| Unit 7 | Parsing & Document Readers (`7.1`–`7.12`: PDF text, scanned detection, page render, OCR hook, table extraction, page index, RHP sections, anchor allocation, NSE issue info & post-anchor, price band ad, rating rationale, Office PPTX/DOCX/XLSX reader) | `tests/unit/modules/parsing/test_*.py` | Executed / Passed |
+| Units 8–17 | Extraction, validation, exceptions, review, generation, API, E2E, frontend, finalisation | — | Designed (`R-14` / `15.8` ledger sync Executed / Passed) |
 
 ## Units 1–4 v4 Remediations Coverage
 
@@ -37,16 +38,16 @@ Progress vocabulary: `Designed` / `Implemented` / `Executed` / `Passed` / `Faile
 | `R-17` | `REG_UNCERTAINTY`, `REGULATORY_BREACH`, `REG_SOURCE_STALE`, `NOT_APPLICABLE`, `UNVERIFIED` enums | `tests/unit/core/test_enums.py` | Executed / Passed |
 | `R-18` | Dockerfile & Compose LibreOffice config; container runtime checks | `tests/integration/test_docker_libreoffice.py` | Static Passed; 3 container checks Skipped (Docker Desktop not running) |
 
-## Per-Test Execution Ledger (549 collected tests)
+## Per-Test Execution Ledger (576 collected tests)
 
 | Test ID | Unit / Scope | Designed | Implemented | Executed | Passed | Failed | Fixture Status |
 |---|---|---|---|---|---|---|---|
 | `tests/integration/test_alembic.py::test_1_9_T1_upgrade_head_succeeds` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/integration/test_alembic.py::test_1_9_T2_downgrade_and_upgrade_repeatable` | Unit 5 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/integration/test_docker_libreoffice.py::test_r18_dockerfile_and_compose_include_libreoffice_and_backend` | Unit 1 / R-18 | Yes | Yes | Yes | Yes | No | unit / isolated |
-| `tests/integration/test_docker_libreoffice.py::test_r18_soffice_version_succeeds_in_container` | Unit 1 / R-18 | Yes | Yes | Yes | Yes | No | unit / isolated |
-| `tests/integration/test_docker_libreoffice.py::test_r18_sample_docx_converts_to_pdf_with_pages` | Unit 1 / R-18 | Yes | Yes | Yes | Yes | No | unit / isolated |
-| `tests/integration/test_docker_libreoffice.py::test_r18_sample_xlsx_recalculates_formula_cell` | Unit 1 / R-18 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/integration/test_docker_libreoffice.py::test_r18_soffice_version_succeeds_in_container` | Unit 1 / R-18 | Yes | Yes | No | No | No | skipped (host Docker unavailable) |
+| `tests/integration/test_docker_libreoffice.py::test_r18_sample_docx_converts_to_pdf_with_pages` | Unit 1 / R-18 | Yes | Yes | No | No | No | skipped (host Docker unavailable) |
+| `tests/integration/test_docker_libreoffice.py::test_r18_sample_xlsx_recalculates_formula_cell` | Unit 1 / R-18 | Yes | Yes | No | No | No | skipped (host Docker unavailable) |
 | `tests/unit/core/test_clock.py::test_1_6_T1_result_is_timezone_aware_utc` | Unit 1 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/core/test_clock.py::test_1_6_T2_clock_can_be_monkeypatched` | Unit 1 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/core/test_enums.py::test_r17_exception_type_includes_regulatory_members` | Unit 1 / R-17 | Yes | Yes | Yes | Yes | No | unit / isolated |
@@ -456,6 +457,11 @@ Progress vocabulary: `Designed` / `Implemented` / `Executed` / `Passed` / `Faile
 | `tests/unit/modules/calculation/test_v4_remediations.py::test_r15_inr_million_normalises_to_crore_keeping_original_lineage` | Unit 3 / v4 | Yes | Yes | Yes | Yes | No | passed on unverified fixture |
 | `tests/unit/modules/calculation/test_v4_remediations.py::test_r15_incompatible_unit_returns_blocked_input` | Unit 3 / v4 | Yes | Yes | Yes | Yes | No | passed on unverified fixture |
 | `tests/unit/modules/calculation/test_v4_remediations.py::test_r16_nav_per_share_mismatch_raises_reconciliation_item` | Unit 3 / v4 | Yes | Yes | Yes | Yes | No | passed on unverified fixture |
+| `tests/unit/modules/ingestion/test_quarantine.py::test_6_7_t1_quarantine_sheet_persists_and_audits` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_quarantine.py::test_6_7_t2_quarantine_sheet_is_idempotent_and_confirmable` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_quarantine.py::test_6_7_t3_rejects_blank_inputs` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_quarantine.py::test_6_7_t4_rejects_non_excel_and_missing_document` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/ingestion/test_quarantine.py::test_6_7_t5_read_office_document_skips_quarantined_sheet` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/ingestion/test_service.py::test_6_3_t1_upload_rhp_records_checksum_and_audit` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/ingestion/test_service.py::test_6_3_t2_same_file_again_is_duplicate` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/ingestion/test_service.py::test_6_3_t3_edited_file_same_name_creates_version_2` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
@@ -484,6 +490,28 @@ Progress vocabulary: `Designed` / `Implemented` / `Executed` / `Passed` / `Faile
 | `tests/unit/modules/ingestion/test_validators.py::test_6_1_t6_expected_working_forces_reference_only` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/ingestion/test_validators.py::test_6_1_t7_infected_scan_rejected_and_nothing_stored` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/ingestion/test_validators.py::test_6_1_t8_source_owner_not_in_controlled_list_rejected` | Unit 6 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/parsing/test_office_reader.py::test_7_12_t1_read_office_document_pptx_extracts_tables_and_footnotes` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/parsing/test_office_reader.py::test_7_12_t2_read_office_document_wires_directly_into_parse_exposure_summary` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/parsing/test_office_reader.py::test_7_12_t3_read_office_document_docx` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/parsing/test_office_reader.py::test_7_12_t4_read_office_document_xlsx_avoids_sci_notation_and_flags_uncached_formulas` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/parsing/test_office_reader.py::test_7_12_t5_read_office_document_rejects_non_office_document` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/parsing/test_pdf_and_ocr.py::test_7_1_t1_extract_page_texts_and_printed_labels` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/parsing/test_pdf_and_ocr.py::test_7_1_t2_missing_corrupt_and_encrypted_pdfs_raise_extraction_error` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/parsing/test_pdf_and_ocr.py::test_7_2_t1_find_scanned_pages_detects_short_and_non_word_pages` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/parsing/test_pdf_and_ocr.py::test_7_3_t1_render_page_image_full_and_clipped` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/parsing/test_pdf_and_ocr.py::test_7_4_t1_ocr_page_is_deferred_stub` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/parsing/test_readers_document_types.py::test_7_8_t1_parse_anchor_allocation_recomputes_percentages` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/parsing/test_readers_document_types.py::test_7_8_t2_parse_anchor_allocation_mismatch_raises_conflict` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/parsing/test_readers_document_types.py::test_7_9_t1_parse_nse_issue_info_extracts_fields_and_staleness` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/parsing/test_readers_document_types.py::test_7_9_t2_parse_nse_issue_info_errors` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/parsing/test_readers_document_types.py::test_7_9_t3_parse_post_anchor_reconciles_and_detects_conflict` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/parsing/test_readers_document_types.py::test_7_10_t1_parse_price_band_ad_verified_and_placeholder` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/parsing/test_readers_document_types.py::test_7_11_t1_parse_rating_rationale_respects_license_guard` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/parsing/test_tables_index_sections.py::test_7_5_t1_extract_tables_line_strategy_and_empty_narrative` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/parsing/test_tables_index_sections.py::test_7_5_t2_quality_score_penalizes_ragged_and_mixed_columns` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/parsing/test_tables_index_sections.py::test_7_6_t1_build_page_index_persists_partial_and_is_idempotent` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/parsing/test_tables_index_sections.py::test_7_6_t2_build_page_index_with_custom_ocr_completes` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/parsing/test_tables_index_sections.py::test_7_7_t1_locate_sections_toc_keyword_and_missing` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/policy/checks/test_bank_holding.py::test_4_7_t1_25x_holding_0_5935_passes` | Unit 4 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/policy/checks/test_bank_holding.py::test_4_7_t2_14x_holding_1_0599_fails` | Unit 4 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/policy/checks/test_bank_holding.py::test_4_7_t3_exactly_1_00_percent_strict_less_than_fails` | Unit 4 | Yes | Yes | Yes | Yes | No | unit / isolated |

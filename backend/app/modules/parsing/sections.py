@@ -12,7 +12,7 @@ from app.db.repositories.document_repo import DocumentRepository
 from app.db.repositories.page_repo import PageRepository
 
 
-_TOC_LINE = re.compile(r"^(?P<title>.+?)(?:\.{2,}|\s{2,})(?P<page>\d{1,4})\s*$")
+_TOC_LINE = re.compile(r"^(?P<title>.+?)(?:\s*\.{2,}\s*|\s{2,})(?P<page>\d{1,4})\s*$")
 _TOC_CONFIDENCE = Decimal("0.90")
 _KEYWORD_CONFIDENCE = Decimal("0.40")
 
