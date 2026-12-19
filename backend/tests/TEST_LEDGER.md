@@ -38,7 +38,7 @@ Progress vocabulary: `Designed` / `Implemented` / `Executed` / `Passed` / `Faile
 | `R-17` | `REG_UNCERTAINTY`, `REGULATORY_BREACH`, `REG_SOURCE_STALE`, `NOT_APPLICABLE`, `UNVERIFIED` enums | `tests/unit/core/test_enums.py` | Executed / Passed |
 | `R-18` | Dockerfile & Compose LibreOffice config; container runtime checks | `tests/integration/test_docker_libreoffice.py` | Static Passed; 3 container checks Skipped (Docker Desktop not running) |
 
-## Per-Test Execution Ledger (592 collected tests)
+## Per-Test Execution Ledger (612 collected tests)
 
 | Test ID | Unit / Scope | Designed | Implemented | Executed | Passed | Failed | Fixture Status |
 |---|---|---|---|---|---|---|---|
@@ -634,3 +634,23 @@ Progress vocabulary: `Designed` / `Implemented` / `Executed` / `Passed` / `Faile
 | `tests/unit/modules/extraction/test_unit8.py::test_confidence_and_quotes` | Unit 8 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/extraction/test_unit8.py::test_issue_checks` | Unit 8 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/extraction/test_extraction_service.py::test_pdf_routes_persist_cited_value` | Unit 8 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/validation/test_unit9_checks.py::test_hierarchy_and_override` | Unit 9 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/validation/test_unit9_checks.py::test_conflict_keeps_sources_and_suggestion` | Unit 9 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/validation/test_unit9_checks.py::test_same_document_conflicting_values_are_not_selected` | Unit 9 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/validation/test_unit9_checks.py::test_rounding_and_unit_equivalence` | Unit 9 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/validation/test_unit9_checks.py::test_materiality_thresholds` | Unit 9 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/validation/test_unit9_checks.py::test_arithmetic_and_missing_components` | Unit 9 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/validation/test_unit9_checks.py::test_interim_and_basis_flags_do_not_conflict` | Unit 9 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/validation/test_unit9_checks.py::test_plausibility_does_not_correct_values` | Unit 9 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/validation/test_unit9_checks.py::test_price_band_and_share_relations` | Unit 9 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/validation/test_unit9_checks.py::test_snapshot_staleness_boundary_and_filing_exemption` | Unit 9 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/validation/test_unit9_checks.py::test_pat_margin_definition_uses_revenue` | Unit 9 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/validation/test_unit9_checks.py::test_placeholder_is_not_a_numeric_value` | Unit 9 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/validation/test_unit9_service.py::test_validation_preserves_evidence_and_blocks_conflicts` | Unit 9 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/validation/test_reference.py::test_ref_errors_and_clean_reference` | Unit 9 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/validation/test_reference.py::test_stale_price_caption_and_band` | Unit 9 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/validation/test_reference.py::test_duplicate_peer_columns_and_pe_disagreement` | Unit 9 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/validation/test_reference.py::test_director_designation_disagreement` | Unit 9 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/validation/test_reference.py::test_comparison_tolerance_and_units` | Unit 9 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/validation/test_reference.py::test_no_reference_uploaded_returns_no_items` | Unit 9 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/validation/test_reference.py::test_tonbo_style_reference_differences_are_persisted_without_changing_facts` | Unit 9 | Yes | Yes | Yes | Yes | No | unit / isolated |

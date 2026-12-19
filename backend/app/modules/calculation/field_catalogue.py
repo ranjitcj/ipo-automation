@@ -51,6 +51,7 @@ class FieldCatalogEntry:
     section_hint: str = ""
     route: str = ""
     plausibility_bounds: tuple[str | None, str | None] = (None, None)
+    source_ranks: tuple[tuple[str, int], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -173,6 +174,7 @@ def load_field_catalogue(path: str | Path) -> FieldCatalogue:
             section_hint=str(entry_raw.get("section_hint") or ""),
             route=str(entry_raw.get("route") or ""),
             plausibility_bounds=tuple(entry_raw.get("plausibility_bounds") or (None, None)),
+            source_ranks=tuple((str(k), int(v)) for k, v in (entry_raw.get("source_ranks") or {}).items()),
         )
 
     old_map_raw = raw.get("old_to_new_key_map") or {}

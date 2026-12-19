@@ -11,6 +11,7 @@ from app.db.models.override import CaseInputModel, FieldOverrideModel
 from app.db.models.page import DocumentPageModel
 from app.db.models.policy import ComplianceTestModel, PolicyVersionModel
 from app.db.models.redflag import RedFlagModel
+from app.db.models.reference import ReferenceReconciliationModel
 from app.db.models.review import (
     AppraisalSnapshotModel,
     CaseVersionModel,
@@ -38,5 +39,6 @@ __all__ = [
     "PolicyVersionModel",
     "QuarantinedSheetModel",
     "RedFlagModel",
+    "ReferenceReconciliationModel",
     "UserModel",
 ]

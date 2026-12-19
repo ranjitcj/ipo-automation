@@ -628,6 +628,7 @@ fields:
     data_doc_verified: false
 
   - field_key: subscription_multiple
+    source_ranks: {NSE_ISSUE_INFO: 1, RHP: 2, SNAPSHOT: 3}
     section_hint: "Basis for Offer Price"
     route: structured
     plausibility_bounds: [null, null]

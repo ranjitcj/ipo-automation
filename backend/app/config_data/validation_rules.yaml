@@ -1,0 +1,49 @@
+schema_version: 1
+source_ranks:
+  RHP: 1
+  NSE_ISSUE_INFO: 2
+  EXCHANGE: 2
+  ISSUER: 2
+  LEAD_MANAGER: 2
+  PRICE_BAND_AD: 2
+  ANCHOR_LETTER: 3
+  NSE_POST_ANCHOR: 3
+  POLICY: 4
+  POLICY_EXTRACT: 4
+  RATING_RATIONALE: 2
+  EXPOSURE_SUMMARY: 4
+  SNAPSHOT: 5
+  PREVIOUS_NOTE: 6
+field_source_ranks:
+  subscription_multiple:
+    NSE_ISSUE_INFO: 1
+    RHP: 2
+    SNAPSHOT: 3
+relative_tolerance: "0.005"
+precision_tolerance: "1"
+arithmetic_tolerance: "0.01"
+high_gap: "0.05"
+low_gap: "0.01"
+magnitude_ratio: "10"
+unit_scaled_ratio: "2"
+headline_fields:
+  - revenue_from_operations
+  - ebitda
+  - profit_after_tax
+  - closing_net_worth
+  - total_debt
+  - finance_costs
+  - post_offer_market_cap
+  - enterprise_value
+  - pe_working_basis
+  - book_value_per_share
+arithmetic:
+  - name: total_income
+    total: total_income
+    components: [revenue_from_operations, other_income]
+  - name: balance_sheet
+    total: total_assets
+    components: [total_liabilities, closing_net_worth]
+  - name: share_capital
+    total: post_issue_equity_shares
+    components: [pre_issue_equity_shares, fresh_issue_shares]
