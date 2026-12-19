@@ -38,7 +38,7 @@ Progress vocabulary: `Designed` / `Implemented` / `Executed` / `Passed` / `Faile
 | `R-17` | `REG_UNCERTAINTY`, `REGULATORY_BREACH`, `REG_SOURCE_STALE`, `NOT_APPLICABLE`, `UNVERIFIED` enums | `tests/unit/core/test_enums.py` | Executed / Passed |
 | `R-18` | Dockerfile & Compose LibreOffice config; container runtime checks | `tests/integration/test_docker_libreoffice.py` | Static Passed; 3 container checks Skipped (Docker Desktop not running) |
 
-## Per-Test Execution Ledger (623 collected tests)
+## Per-Test Execution Ledger (631 collected tests)
 
 | Test ID | Unit / Scope | Designed | Implemented | Executed | Passed | Failed | Fixture Status |
 |---|---|---|---|---|---|---|---|
@@ -665,3 +665,11 @@ Progress vocabulary: `Designed` / `Implemented` / `Executed` / `Passed` / `Faile
 | `tests/unit/modules/exception_report/test_exception_report_service.py::test_unknown_type` | Unit 10 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/exception_report/test_red_flags.py::test_cash_flow_and_missing_inputs` | Unit 10 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/exception_report/test_red_flags.py::test_questions_are_cited_deduplicated_and_capped` | Unit 10 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/generation/excel/test_excel_workbook_unit12.py::test_verifier_missing_executable` | Unit 12 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/generation/excel/test_excel_workbook_unit12.py::test_workbook_sheets_and_hash` | Unit 12 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/review/test_reviewer_workflow.py::test_approval_and_regeneration` | Unit 11 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/review/test_reviewer_workflow.py::test_correction_preserves_original` | Unit 11 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/review/test_reviewer_workflow.py::test_input_validation_and_comment` | Unit 11 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/review/test_reviewer_workflow.py::test_short_reason_and_locked_case` | Unit 11 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/generation/excel/test_excel_workbook_unit12.py::test_tonbo_synthetic_market_cap_formula` | Unit 12 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/review/test_reviewer_workflow.py::test_real_regeneration_creates_new_workbook` | Unit 11 | Yes | Yes | Yes | Yes | No | unit / isolated |
