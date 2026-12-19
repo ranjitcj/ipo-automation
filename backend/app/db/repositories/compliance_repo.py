@@ -73,6 +73,8 @@ class ComplianceRepository:
             )
         self._session.add_all(rows)
         self._session.flush()
+        from app.modules.exception_report.service import record_policy_exceptions
+        record_policy_exceptions(case_id, results, session=self._session)
         return version
 
     def list_by_run(self, case_id: str, run_id: str) -> list[ComplianceTestModel]:

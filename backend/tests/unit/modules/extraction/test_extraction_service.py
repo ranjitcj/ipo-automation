@@ -24,8 +24,10 @@ def test_empty_case_attempts_fields_and_preserves_runs():
         assert {r.run_id for r in rows} == {first.run_id, second.run_id}
         assert all(r.value_numeric is None for r in rows)
         events = session.scalars(select(AuditEventModel)).all()
-        assert len(events) == 2
-        assert events[0].after["catalogue_version"] == first.catalogue_version
+        completed = [e for e in events if e.action == "EXTRACTION_COMPLETED"]
+        assert len(completed) == 2
+        assert completed[0].after["catalogue_version"] == first.catalogue_version
+        assert any(e.action == "EXCEPTION_RAISED" for e in events)
     engine.dispose()
 
 def test_pdf_routes_persist_cited_value(tmp_path, monkeypatch):

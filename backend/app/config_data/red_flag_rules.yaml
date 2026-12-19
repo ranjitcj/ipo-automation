@@ -1,0 +1,40 @@
+rules:
+  - id: cash_flow_pat
+    title: Operating cash flow and profit
+    kind: negative_ocf
+    inputs: [cash_flow_from_operations, profit_after_tax]
+    question: What explains the difference between operating cash flow and profit in this period?
+  - id: warranty
+    title: Warranty write-back
+    kind: margin_points
+    inputs: [warranty_write_back, revenue_from_operations]
+    minimum: 0.5
+    question: What was the effect of the warranty write-back on EBITDA in this period?
+  - id: working_capital
+    title: Working-capital days trend
+    kind: trend
+    inputs: [working_capital_days]
+    minimum: 10
+    question: What drove the change in working-capital days between these periods?
+  - id: bad_debts
+    title: Bad debts written off
+    kind: positive
+    inputs: [bad_debts_written_off]
+    question: What explains the bad debts written off in this period?
+  - id: customer_share
+    title: Top-ten customer share
+    kind: customer_share
+    inputs: [top10_customer_share]
+    minimum: 75
+    question: How has the order-book margin profile changed for the largest customers?
+  - id: export_share
+    title: Export share swing
+    kind: trend
+    inputs: [export_share]
+    minimum: 10
+    question: What explains the change in export share between these periods?
+  - id: source_quality
+    title: Source quality
+    kind: source_quality
+    inputs: []
+    question: Can the underlying source quality observations and any related customs notice exposure be clarified?

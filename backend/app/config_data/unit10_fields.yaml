@@ -1,0 +1,45 @@
+schema_version: 1
+source_status: pending_source_verification
+fields:
+  - field_key: warranty_write_back
+    label: Warranty Write-back
+    section_hint: Restated Consolidated Financial Information
+    section: "4.2"
+    route: numeric
+    category: financial
+    unit: INR crore
+    dimensions: [period, basis]
+    period_required: true
+    basis_required: true
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+  - field_key: bad_debts_written_off
+    label: Bad Debts Written Off
+    section_hint: Restated Consolidated Financial Information
+    section: "4.2"
+    route: numeric
+    category: financial
+    unit: INR crore
+    dimensions: [period, basis]
+    period_required: true
+    basis_required: true
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false
+  - field_key: export_share
+    label: Export Revenue Share
+    section_hint: Restated Consolidated Financial Information
+    section: "4.2"
+    route: numeric
+    category: financial
+    unit: percent
+    dimensions: [period, basis]
+    period_required: true
+    basis_required: true
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [RHP]
+    data_doc_verified: false

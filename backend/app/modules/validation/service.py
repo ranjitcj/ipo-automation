@@ -12,9 +12,9 @@ from app.db.models.document import DocumentModel
 from app.db.models.metric import CalculatedMetricModel
 from app.db.models.field import ExtractedFieldModel
 from app.db.repositories.audit_repo import AuditRepository
-from app.db.repositories.exception_repo import ExceptionRepository
+from app.modules.exception_report.service import ExceptionWriter
+from app.modules.exception_report.catalogue import load_reporting_catalogue
 from app.db.repositories.field_repo import FieldRepository
-from app.modules.calculation.field_catalogue import load_field_catalogue
 from app.modules.extraction.planner import DEFAULT_CATALOGUE
 from app.modules.validation.arithmetic import arithmetic_findings, period_flags
 from app.modules.validation.config import load_rules
@@ -87,7 +87,7 @@ def validate_case(case_id, *, session, now=None, catalogue=None, rules=None, pol
                   validated_document_ids=()):
     now = now or utc_now()
     rules = rules or load_rules()
-    catalogue = catalogue or load_field_catalogue(DEFAULT_CATALOGUE)
+    catalogue = catalogue or load_reporting_catalogue(DEFAULT_CATALOGUE)
     policy_inputs = _policy_inputs() if policy_inputs is None else set(policy_inputs)
     policy_inputs = {catalogue.resolve_key(k) or k for k in policy_inputs}
     evidence = load_evidence(session, case_id)
@@ -138,7 +138,7 @@ def validate_case(case_id, *, session, now=None, catalogue=None, rules=None, pol
     ordered = sorted(merged.values(), key=lambda f: ({"HIGH": 0, "MEDIUM": 1, "LOW": 2}[f.tier],
                                                       f.type, f.field_key, f.period))
     run_id = str(uuid4())
-    exceptions = ExceptionRepository(session)
+    exceptions = ExceptionWriter(session)
     for f in ordered:
         exceptions.upsert(case_id=case_id, type=f.type, field_key=f.field_key,
             period_label=f.period, message=f.message, materiality=f.tier,
@@ -187,10 +187,12 @@ def validate_case(case_id, *, session, now=None, catalogue=None, rules=None, pol
     counts = dict(Counter(f.type for f in ordered))
     if reference_defects:
         counts["SOURCE_QUALITY"] = counts.get("SOURCE_QUALITY", 0) + len(reference_defects)
+    from app.modules.exception_report.service import auto_close_if_cleared
+    closed = auto_close_if_cleared(case_id, session=session, now=now)
     AuditRepository(session).append(case_id=case_id, actor="validation", action="VALIDATION_COMPLETED",
         entity="validation_run", entity_id=run_id,
         after={"counts": counts, "verified_field_ids": verified, "verified_lineage": lineage,
-               "stale_metric_ids": stale_metrics,
+               "stale_metric_ids": stale_metrics, "auto_closed_ids": [e.id for e in closed],
                "reference_defect_count": len(reference_defects),
                "reconciliation_statuses": dict(Counter(r.status for r in reconciliations)),
                "period_flags": [{"field_key": p.field_key, "periods": list(p.periods), "flag": p.flag}

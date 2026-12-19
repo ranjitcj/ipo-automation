@@ -38,7 +38,7 @@ Progress vocabulary: `Designed` / `Implemented` / `Executed` / `Passed` / `Faile
 | `R-17` | `REG_UNCERTAINTY`, `REGULATORY_BREACH`, `REG_SOURCE_STALE`, `NOT_APPLICABLE`, `UNVERIFIED` enums | `tests/unit/core/test_enums.py` | Executed / Passed |
 | `R-18` | Dockerfile & Compose LibreOffice config; container runtime checks | `tests/integration/test_docker_libreoffice.py` | Static Passed; 3 container checks Skipped (Docker Desktop not running) |
 
-## Per-Test Execution Ledger (612 collected tests)
+## Per-Test Execution Ledger (623 collected tests)
 
 | Test ID | Unit / Scope | Designed | Implemented | Executed | Passed | Failed | Fixture Status |
 |---|---|---|---|---|---|---|---|
@@ -654,3 +654,14 @@ Progress vocabulary: `Designed` / `Implemented` / `Executed` / `Passed` / `Faile
 | `tests/unit/modules/validation/test_reference.py::test_comparison_tolerance_and_units` | Unit 9 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/validation/test_reference.py::test_no_reference_uploaded_returns_no_items` | Unit 9 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/validation/test_reference.py::test_tonbo_style_reference_differences_are_persisted_without_changing_facts` | Unit 9 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/exception_report/test_anchor_panel.py::test_category_and_expiry` | Unit 10 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/exception_report/test_anchor_panel.py::test_mismatched_total` | Unit 10 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/exception_report/test_exception_report_report.py::test_report_groups_and_orders` | Unit 10 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/exception_report/test_exception_report_service.py::test_conflict_remains_open_with_matching_evidence` | Unit 10 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/exception_report/test_exception_report_service.py::test_conflicts_are_never_auto_closed` | Unit 10 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/exception_report/test_exception_report_service.py::test_dedupe_and_audit` | Unit 10 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/exception_report/test_exception_report_service.py::test_missing_field_closes_when_evidence_arrives` | Unit 10 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/exception_report/test_exception_report_service.py::test_resolved_reopens_only_when_inputs_change` | Unit 10 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/exception_report/test_exception_report_service.py::test_unknown_type` | Unit 10 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/exception_report/test_red_flags.py::test_cash_flow_and_missing_inputs` | Unit 10 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/exception_report/test_red_flags.py::test_questions_are_cited_deduplicated_and_capped` | Unit 10 | Yes | Yes | Yes | Yes | No | unit / isolated |

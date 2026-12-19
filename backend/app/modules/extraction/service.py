@@ -8,12 +8,12 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.db.repositories.audit_repo import AuditRepository
 from app.db.repositories.document_repo import DocumentRepository
-from app.db.repositories.exception_repo import ExceptionRepository
+from app.modules.exception_report.service import ExceptionWriter
+from app.modules.exception_report.catalogue import load_reporting_catalogue
 from app.db.repositories.field_repo import FieldRepository
 from app.db.repositories.page_repo import PageRepository
 from app.modules.extraction.evidence import page_task
 from app.modules.extraction.planner import DEFAULT_CATALOGUE, STATEMENT_PERIODS, plan_extraction
-from app.modules.extraction.catalogue import load_field_catalogue
 from app.modules.extraction.readers import read_structured
 from app.modules.extraction.text_fields import extract_text_field
 from app.modules.extraction.statements import validate_issue_structure
@@ -33,7 +33,7 @@ class ExtractionSummary:
 
 
 def run_extraction(case_id, *, session, catalogue=None, periods=STATEMENT_PERIODS, max_pages=8, field_keys=None):
-    catalogue = catalogue or load_field_catalogue(DEFAULT_CATALOGUE)
+    catalogue = catalogue or load_reporting_catalogue(DEFAULT_CATALOGUE)
     tasks = plan_extraction(case_id, session=session, catalogue=catalogue, periods=periods,
                             max_pages=max_pages)
     if field_keys is not None:
@@ -41,7 +41,7 @@ def run_extraction(case_id, *, session, catalogue=None, periods=STATEMENT_PERIOD
     fields = FieldRepository(session, catalogue)
     docs = DocumentRepository(session)
     pages = PageRepository(session)
-    exceptions = ExceptionRepository(session)
+    exceptions = ExceptionWriter(session)
     run_id = str(uuid4())
     counts = Counter()
     missing = []
@@ -148,4 +148,7 @@ def _store(fields, exceptions, case_id, run_id, record, reasons):
         exceptions.upsert(case_id=case_id, type=flag, field_key=task.field.field_key,
                           period_label=task.period or "N/A", message=f"Extraction: {flag}",
                           severity=task.field.criticality,
-                          details={"run_id": run_id, "reasons": reasons})
+                          details={"run_id": run_id, "reasons": reasons},
+                          source_refs=[{"document_id": c.document_id, "page": c.page_no,
+                                        "excerpt": c.excerpt, "value": str(c.value)}
+                                       for c in record.candidates])

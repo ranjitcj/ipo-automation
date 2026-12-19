@@ -14,7 +14,7 @@ from app.core.units import normalize_unit
 from app.db.models.document import DocumentModel
 from app.db.models.metric import CalculatedMetricModel
 from app.db.models.reference import ReferenceReconciliationModel
-from app.db.repositories.exception_repo import ExceptionRepository
+from app.modules.exception_report.service import ExceptionWriter
 from app.modules.validation.reference_reader import (
     ReferenceBlock, ReferenceCell, ReferenceLocation, read_reference,
 )
@@ -328,7 +328,7 @@ def detect_reference_defects(case_id, *, session, persist=True):
     for _, blocks in data.values():
         defects.extend(scan_reference(blocks, known_prices=prices))
     if persist:
-        repo = ExceptionRepository(session)
+        repo = ExceptionWriter(session)
         for d in defects:
             identity = sha256((d.code + "|" + d.location.location).encode()).hexdigest()[:20]
             repo.upsert(case_id=case_id, type="SOURCE_QUALITY",

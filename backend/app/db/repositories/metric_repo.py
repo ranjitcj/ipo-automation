@@ -91,6 +91,8 @@ class MetricRepository:
         effective_run = run_id or f"run-{version}"
         for metric in metrics:
             self.save(metric, run_id=effective_run, version=version)
+        from app.modules.exception_report.service import record_calculation_exceptions
+        record_calculation_exceptions(case_id, metrics, session=self._session)
         return version
 
     def list_by_run(self, case_id: str, run_id: str) -> list[CalculatedMetricModel]:
