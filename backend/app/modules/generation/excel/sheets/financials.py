@@ -6,7 +6,8 @@ def write_financials(ws, fields):
     ws.cell(1,5).comment = __import__("openpyxl").comments.Comment("Interim period is non-comparable", "Source")
     values={(get(f,"field_key"),get(f,"period")):f for f in fields}
     for key in ("revenue_from_operations","total_income","ebitda","profit_after_tax","closing_net_worth",
-                "trade_receivables","inventories","trade_payables","cash_flow_from_operations"):
+                "trade_receivables","inventories","trade_payables","cash_flow_from_operations",
+                "bad_debts_written_off","warranty_write_back","export_share"):
         ws.append([key])
         for col,p in enumerate(periods,2):
             f=values.get((key,p))

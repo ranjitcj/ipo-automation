@@ -50,7 +50,9 @@ def recalculate(case_id, changed_key, *, session, include_metrics=False):
     if not periods:
         return ([], []) if include_metrics else []
     metrics = compute_all(case_id, load_formula_catalogue(CATALOGUE), reader, periods)
-    MetricRepository(session).save_run(case_id, metrics)
+    version = MetricRepository(session).save_run(case_id, metrics)
+    from app.modules.calculation.offer_scenarios import store_offer_scenarios
+    store_offer_scenarios(case_id, session=session, version=version)
     deltas = [MetricDelta(m.metric_id, m.formula_id, old.get((m.formula_id, m.period.label)),
                         m.result, changed_key) for m in metrics
             if old.get((m.formula_id, m.period.label)) != m.result]
@@ -61,6 +63,7 @@ def generate_case(case_id, version, *, session, output_root="outputs"):
     from app.modules.generation.excel.workbook import build_workbook
     from app.db.models.case import CaseModel
     from app.db.repositories.compliance_repo import ComplianceRepository
+    from app.modules.workflow.policy_confirmation import policy_is_confirmed, transaction_needs_review, load_rating_record
     from app.modules.policy.context import build_evaluation_context
     from app.modules.policy.rule_engine import evaluate_all
     from app.modules.calculation.field_catalogue import load_field_catalogue
@@ -74,11 +77,14 @@ def generate_case(case_id, version, *, session, output_root="outputs"):
     periods = list({m.period for m in metrics})
     context = build_evaluation_context(case_id, regime=case.regime,
         field_reader=ReviewReader(session, fields), field_keys=tuple(fields.fields),
-        periods=periods, metrics=metrics, case_inputs=inputs,
-        policy_version_confirmed=False)
+        periods=periods, metrics=metrics, case_inputs=inputs, reference_date=case.reference_date,
+        policy_version_confirmed=policy_is_confirmed(inputs),
+        rating=load_rating_record(session, case_id),
+        flags={"transaction_review_required": transaction_needs_review(session, case_id, inputs)})
     summary = evaluate_all(case_id, context=context,
                  allow_demo_unverified=True)
     ComplianceRepository(session).save_batch(case_id, summary.results)
-    output = build_workbook(case_id, version, "default", session=session, output_root=output_root)
+    from app.modules.workflow.outputs import build_outputs
+    outputs, messages = build_outputs(case_id, version, session=session, output_root=output_root)
     diff = [{"metric": d.formula_id, "before": str(d.before), "after": str(d.after)} for d in deltas]
-    return [output.id], diff
+    return outputs, diff + [{"message": m} for m in messages]

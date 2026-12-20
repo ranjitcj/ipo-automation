@@ -1,0 +1,79 @@
+{
+  "indexed_pages": 554,
+  "stages": [
+    {
+      "stage": "INGEST",
+      "seconds": 0.005,
+      "status": "DONE",
+      "counts": {
+        "documents": 1
+      }
+    },
+    {
+      "stage": "PARSE",
+      "seconds": 5.688,
+      "status": "DONE_WITH_EXCEPTIONS",
+      "counts": {
+        "indexed": 1
+      }
+    },
+    {
+      "stage": "EXTRACT",
+      "seconds": 58.372,
+      "status": "DONE_WITH_EXCEPTIONS",
+      "counts": {
+        "deferred": 13,
+        "not_available": 70,
+        "extracted_unverified": 24
+      }
+    },
+    {
+      "stage": "VALIDATE",
+      "seconds": 0.318,
+      "status": "DONE",
+      "counts": {}
+    },
+    {
+      "stage": "CALCULATE",
+      "seconds": 1.148,
+      "status": "DONE_WITH_EXCEPTIONS",
+      "counts": {
+        "metrics": 108,
+        "blocked": 93,
+        "changed": 15
+      }
+    },
+    {
+      "stage": "POLICY",
+      "seconds": 1.028,
+      "status": "DONE_WITH_EXCEPTIONS",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "CONDITIONAL": 0,
+        "MANUAL_REVIEW": 0,
+        "BLOCKED": 24,
+        "NOT_APPLICABLE": 0,
+        "UNVERIFIED": 0
+      }
+    },
+    {
+      "stage": "REG_CHECK",
+      "seconds": 0.014,
+      "status": "DONE_WITH_EXCEPTIONS",
+      "counts": {
+        "regulatory_status": "UNVERIFIED"
+      }
+    },
+    {
+      "stage": "GENERATE",
+      "seconds": 1.739,
+      "status": "DONE_WITH_EXCEPTIONS",
+      "counts": {
+        "outputs": 3
+      }
+    }
+  ],
+  "total_seconds": 68.312,
+  "manual_baseline": "Not measured"
+}

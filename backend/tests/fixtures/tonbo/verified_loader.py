@@ -22,7 +22,7 @@ class GroundTruthCitationError(ValueError):
 @dataclass(frozen=True)
 class VerifiedFieldTruth:
     field_key: str
-    value: Decimal
+    value: Decimal | str
     unit: str
     period: str
     file: str
@@ -72,7 +72,14 @@ def validate_verified_payload(payload: dict[str, Any]) -> list[VerifiedFieldTrut
             raise GroundTruthCitationError(
                 f"Verified fixture entry {field_key!r} value must be string/Decimal, not null or float"
             )
-        val = Decimal(str(raw_val))
+        if item.get("value_type", "number") == "text":
+            if not isinstance(raw_val, str) or not raw_val.strip():
+                raise GroundTruthCitationError(f"Invalid text value for {field_key!r}")
+            val = raw_val.strip()
+        elif item.get("value_type", "number") == "number":
+            val = Decimal(str(raw_val))
+        else:
+            raise GroundTruthCitationError(f"Unknown value_type for {field_key!r}")
 
         unit = item.get("unit")
         if not isinstance(unit, str) or not unit.strip():

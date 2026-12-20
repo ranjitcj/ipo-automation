@@ -56,7 +56,7 @@ def _resolve_reference_basis(
         return metric.result, InputLineage(
             key="free_float_offer_basis",
             value=metric.result,
-            source="calculated",
+            source="reference_calculation",
             unit="percent",
         )
 
@@ -72,7 +72,7 @@ def _resolve_reference_basis(
         return pct, InputLineage(
             key="free_float_offer_basis",
             value=pct,
-            source="calculated",
+            source="reference_calculation",
             unit="percent",
         )
     return None, None

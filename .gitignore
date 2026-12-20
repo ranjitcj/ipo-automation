@@ -4,7 +4,7 @@ __pycache__/
 .venv/
 .pytest_cache/
 .mypy_cache/
-
+usecase_IPO_Working_Note/
 # Secrets and local config
 .env
 .env.*
@@ -23,3 +23,5 @@ Thumbs.db
 
 # Local data
 storage/
+
+.venv-unit15/

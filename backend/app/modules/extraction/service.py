@@ -3,6 +3,8 @@ from collections import Counter
 from dataclasses import dataclass
 from decimal import Decimal
 from uuid import uuid4
+from time import monotonic
+from app.core.logging import get_logger
 
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -22,6 +24,8 @@ from app.modules.extraction.route_a import route_a_extract
 from app.modules.extraction.route_b_text import route_b_independent_extract
 from app.modules.parsing.tables import extract_tables
 
+
+logger = get_logger(__name__)
 
 @dataclass(frozen=True)
 class ExtractionSummary:
@@ -48,7 +52,14 @@ def run_extraction(case_id, *, session, catalogue=None, periods=STATEMENT_PERIOD
     table_cache = {}
     page_cache = {}
     results = []
-    for task in tasks:
+    started = last_progress = monotonic()
+    logger.info("Case %s extraction planned tasks=%s", case_id, len(tasks))
+    for index, task in enumerate(tasks, 1):
+        now = monotonic()
+        if now - last_progress >= 30:
+            logger.info("Case %s extraction progress tasks=%s/%s elapsed_seconds=%.1f",
+                        case_id, index-1, len(tasks), now-started)
+            last_progress = now
         reasons = []
         if task.route in {"CALCULATED", "REVIEWER_INPUT", "POLICY"}:
             counts["deferred"] += 1
@@ -93,12 +104,36 @@ def run_extraction(case_id, *, session, catalogue=None, periods=STATEMENT_PERIOD
                     b = bb[0] if len(bb) == 1 else None
                     if len(aa) > 1 or len(bb) > 1:
                         reasons.append("ambiguous_label")
+                from app.modules.extraction.summary_text import (LABELS, summary_candidate, kpi_candidate, offer_shares_candidate, additional_rhp_candidate, fresh_issue_candidate, financial_note_candidate, offer_contacts_candidate)
+                if doc and a is None and b is None and task.field.field_key in LABELS:
+                    b = summary_candidate(task, indexed.values())
+                if doc and a is None and b is None and task.field.field_key == "ebitda":
+                    b = kpi_candidate(task, indexed.values())
+                if doc and a is None and b is None and doc.doc_type == "RHP":
+                    b = offer_contacts_candidate(task, indexed.values())
+                    if b is None:
+                        b = financial_note_candidate(task, indexed.values())
+                    if b is None:
+                        b = offer_shares_candidate(task, indexed.values())
+                    if b is None:
+                        b = additional_rhp_candidate(task, indexed.values())
+                    if b is None:
+                        b = fresh_issue_candidate(task, indexed.values())
+                if (doc and task.route == "rhp_disclosure" and a is None and b is None
+                    and task.field.unit == "text" and 1 in indexed):
+                    a = extract_text_field(task, [indexed[1]])
+                if (doc and doc.doc_type == "RATING_RATIONALE" and
+                    task.field.field_key in {"issuer_rating", "issuer_rating_outlook"} and b is None):
+                    reasons.append("Issuer-specific rating requires manual review; facility ratings do not qualify")
                 from app.modules.extraction.route_a import normalise_label
                 names = [normalise_label(v) for v in (task.field.label, task.field.field_key, *task.field.aliases)]
                 field_text = "\n".join(line for line in text.splitlines()
                     if any(n and n in normalise_label(line) for n in names))
                 record = reconcile_routes(task, a, b, page_text=field_text,
                                           ocr_used=any(p.ocr_used for p in texts))
+                if any("Issuer-specific rating requires manual review" in reason for reason in reasons):
+                    from dataclasses import replace
+                    record = replace(record, status="manual_review")
         except SQLAlchemyError:
             raise
         except Exception as exc:
@@ -120,6 +155,8 @@ def run_extraction(case_id, *, session, catalogue=None, periods=STATEMENT_PERIOD
         action="EXTRACTION_COMPLETED", entity="extraction_run", entity_id=run_id,
         after={"catalogue_version": catalogue.version, "counts": dict(counts),
                "critical_missing": missing})
+    logger.info("Case %s extraction complete tasks=%s elapsed_seconds=%.1f",
+                case_id, len(tasks), monotonic()-started)
     return ExtractionSummary(run_id, catalogue.version, dict(counts), tuple(missing), len(tasks))
 
 
@@ -152,3 +189,8 @@ def _store(fields, exceptions, case_id, run_id, record, reasons):
                           source_refs=[{"document_id": c.document_id, "page": c.page_no,
                                         "excerpt": c.excerpt, "value": str(c.value)}
                                        for c in record.candidates])
+    from app.modules.extraction.gaps import evidence_gap_warnings
+    for kind, message, details in evidence_gap_warnings(task.field.field_key, value, record.status):
+        exceptions.upsert(case_id=case_id, type=kind, field_key=task.field.field_key,
+            period_label=task.period or "N/A", message=message, severity=task.field.criticality,
+            details={**details, "run_id": run_id}, source_refs=[])

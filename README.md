@@ -1,6 +1,10 @@
-# IPO Automation — Milestone 1
+# IPO Automation
 
-Local development foundation for Windows, React, FastAPI and PostgreSQL.
+Local IPO review workspace with React, FastAPI and PostgreSQL.
+
+See [project readiness](docs/PROJECT_READINESS.md) for current acceptance status, human approvals and remaining work. The workspace is a conditional preview. The full Unit 15 acceptance gate remains open.
+
+For current setup, review steps and tests, see the [runbook](docs/RUNBOOK.md).
 
 ## Prerequisites
 
@@ -81,4 +85,24 @@ Do not run the volume deletion command if you need to preserve local data.
 
 - The credentials in docker-compose.yml are for local development only.
 - Do not commit `.env` files or real API keys.
-- This foundation intentionally does not yet include document ingestion, OpenAI calls, policy rules or production AWS resources.
+- Production deployment requires separate infrastructure and operational review.
+
+
+### Versioned notes and optional AI narrative
+
+Processing a case that already has generated outputs creates the next draft
+version. Existing files remain available in Downloads under the version selector.
+The Review tab also offers Regenerate new version.
+
+To use optional AI drafting, set OPENAI_API_KEY in the project .env and optionally
+set OPENAI_MODEL (default gpt-6.1-terra). Rebuild the backend with
+`docker compose up -d --build backend`. For a locally run backend, set the same
+variables in backend/.env and restart it.
+
+In Review, open AI narrative settings, choose the option for the case, confirm
+the public RHP facts may be sent to OpenAI, and save. Regenerate a new version
+to apply the preference. API usage may incur charges. Only eligible public
+source facts and general corporate themes are submitted. AI text is labelled
+for review and checked for source references and unsupported numbers. Missing
+evidence or a failed API request leaves the deterministic draft available.
+Policy calculations and investment decisions remain reviewer controlled.

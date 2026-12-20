@@ -31,5 +31,7 @@ def check_staleness(case_id, now, *, session):
     from sqlalchemy import select
     from app.db.models.document import DocumentModel
     from app.modules.validation.repository import load_evidence
-    docs = {d.id: d for d in session.scalars(select(DocumentModel).where(DocumentModel.case_id == case_id))}
+    from app.modules.workflow.document_details import effective_document
+    docs = {d.id: effective_document(d, session) for d in session.scalars(
+        select(DocumentModel).where(DocumentModel.case_id == case_id))}
     return stale_findings(load_evidence(session, case_id), docs, now)

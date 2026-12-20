@@ -148,7 +148,14 @@ class FieldRepository:
             stmt = stmt.where(ExtractedFieldModel.basis == basis)
         stmt = stmt.order_by(ExtractedFieldModel.created_at.desc())
 
-        rows = list(self._session.scalars(stmt).all())
+        from app.modules.workflow.document_lifecycle import removed_document_ids
+        removed = removed_document_ids(self._session, case_id)
+        rows = [r for r in self._session.scalars(stmt).all() if r.document_id not in removed]
+        from app.modules.review.field_verification import current_confirmations, signature
+        if any(r.route == "VALIDATION" and r.run_id.startswith("review-") for r in rows):
+            confirmations = current_confirmations(self._session, case_id, field_key)
+            rows = [r for r in rows if not (r.route == "VALIDATION" and r.run_id.startswith("review-")
+                    and signature(r) not in confirmations)]
         if not rows:
             return EffectiveFieldValue(
                 field_key=field_key,

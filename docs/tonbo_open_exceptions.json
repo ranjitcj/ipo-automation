@@ -1,0 +1,131 @@
+{
+  "scope": "Tonbo Unit 15.1 evaluation exceptions",
+  "exceptions": [
+    {
+      "field_key": "issue_price",
+      "status": "PENDING",
+      "severity": "CRITICAL",
+      "type": "MISSING_FIELD",
+      "reason": "Band ₹665–₹700; anchor ₹700. Final price unconfirmed.",
+      "source_refs": [
+        {
+          "file": "POSTANCHOR_PARAMETERS_TONBO.pdf",
+          "page": 1
+        },
+        {
+          "file": "Anchor Intimation Letter.pdf",
+          "page": 1
+        }
+      ],
+      "action": "Obtain final Prospectus or official pricing filing."
+    },
+    {
+      "field_key": "ofs_amount",
+      "status": "PENDING",
+      "severity": "CRITICAL",
+      "type": "MISSING_FIELD",
+      "reason": "Indicative OFS ₹809.483059–₹852.092220 crore, assuming full subscription and employee discount.",
+      "source_refs": [
+        {
+          "file": "POSTANCHOR_PARAMETERS_TONBO.pdf",
+          "page": 1
+        },
+        {
+          "file": "Tonbo imaging India limited RHP.pdf",
+          "page": 1
+        }
+      ],
+      "action": "Verify final OFS from the Prospectus."
+    },
+    {
+      "field_key": "total_issue_size",
+      "status": "PENDING",
+      "severity": "CRITICAL",
+      "type": "MISSING_FIELD",
+      "reason": "Indicative total equals OFS for this pure OFS offer.",
+      "source_refs": [
+        {
+          "file": "POSTANCHOR_PARAMETERS_TONBO.pdf",
+          "page": 1
+        },
+        {
+          "file": "Tonbo imaging India limited RHP.pdf",
+          "page": 1
+        }
+      ],
+      "action": "Verify final issue size from the Prospectus."
+    },
+    {
+      "field_key": "lock_in_shares",
+      "status": "PENDING",
+      "severity": "CRITICAL",
+      "type": "MISSING_FIELD",
+      "reason": "3,648,013 anchor shares allocated; total post-offer lock-in unconfirmed.",
+      "source_refs": [
+        {
+          "file": "Anchor Intimation Letter.pdf",
+          "page": 1
+        },
+        {
+          "file": "Tonbo imaging India limited RHP.pdf",
+          "page": 125
+        },
+        {
+          "file": "Tonbo imaging India limited RHP.pdf",
+          "page": 126
+        }
+      ],
+      "action": "Obtain final post-offer lock-in table."
+    },
+    {
+      "field_key": "gmp_per_share",
+      "status": "PENDING",
+      "severity": "NON_CRITICAL",
+      "type": "STALE_DATA",
+      "reason": "No approved timestamped GMP snapshot. Internal estimate is unverified.",
+      "source_refs": [],
+      "action": "Provide approved source, retrieval timestamp and non-reliance caveat."
+    },
+    {
+      "field_key": "subscription_multiple",
+      "status": "PENDING",
+      "severity": "NON_CRITICAL",
+      "type": "STALE_DATA",
+      "reason": "No approved timestamped category-wise subscription data.",
+      "source_refs": [],
+      "action": "Provide approved NSE/BSE or permitted market snapshot with timestamp."
+    },
+    {
+      "field_key": "issuer_rating",
+      "status": "MANUAL_REVIEW",
+      "severity": "CRITICAL",
+      "type": "LOW_CONFIDENCE",
+      "reason": "CRISIL BBB+ applies to bank loan facilities; standalone issuer rating unverified.",
+      "source_refs": [
+        {
+          "file": "Rating Rationale.pdf",
+          "page": 1
+        },
+        {
+          "file": "Tonbo imaging India limited RHP.pdf",
+          "page": 75
+        }
+      ],
+      "action": "Provide issuer evidence or record a reviewer decision on policy applicability."
+    },
+    {
+      "field_key": "issuer_rating_outlook",
+      "status": "MANUAL_REVIEW",
+      "severity": "CRITICAL",
+      "type": "LOW_CONFIDENCE",
+      "reason": "Stable outlook applies to bank loan facilities; issuer outlook unverified.",
+      "source_refs": [
+        {
+          "file": "Rating Rationale.pdf",
+          "page": 1
+        }
+      ],
+      "action": "Record reviewer decision with rationale and policy clause."
+    }
+  ]
+}

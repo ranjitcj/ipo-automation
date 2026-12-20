@@ -199,6 +199,12 @@ def evaluate_limits(
             results.append(evaluate_rule(rule, context, actual_override=None))
             continue
 
+        # Each aggregate has a different population. A capital-market total cannot
+        # substitute for Mainboard or regulatory equity exposure.
+        exposure_key = {"internal_aggregate_limit": "internal_mainboard_exposure" if context.regime == "MAINBOARD" else "internal_sme_exposure",
+                        "regulatory_aggregate_limit": "regulatory_equity_exposure",
+                        "regulatory_cme_limit": "current_exposure"}.get(suffix, "current_exposure")
+        exposure_res = context.resolve_input(exposure_key)
         base_res = net_worth_res if base_key == "net_worth" else puc_res
         missing: list[str] = []
         if proposed_amount is None:
@@ -208,7 +214,7 @@ def evaluate_limits(
         if is_aggregate and (
             exposure_res.status != "OK" or exposure_res.value is None
         ):
-            missing.append("current_exposure")
+            missing.append(exposure_key)
 
         if missing:
             results.append(
@@ -299,6 +305,7 @@ def evaluate_limits(
 
         details: dict[str, Any] = {
             "basis": "application_amount",
+            "exposure_scope": exposure_key if is_aggregate else "single issue",
             "limit_percent": limit_pct,
             "base_key": base_key,
             "base_amount": base_amount,
@@ -309,9 +316,11 @@ def evaluate_limits(
             "utilisation_percent": utilisation_pct,
             "headroom": headroom,
             "post_allotment_view": tuple(post_allotment_view),
-            "exposure_as_on_date": context.exposure.as_on_date.isoformat()
-            if (is_aggregate and context.exposure is not None)
-            else None,
+            "exposure_as_on_date": (
+                (context.get_reviewer_input("input_evidence", {}).get(exposure_key, {}).get("as_of")
+                 if exposure_res.lineage and exposure_res.lineage.source == "reviewer" else None)
+                or (context.exposure.as_on_date.isoformat() if exposure_key == "current_exposure" and context.exposure else None)
+            ) if is_aggregate else None,
             "reconciliation_reference_exposure": context.reference_exposure
             if is_aggregate
             else None,

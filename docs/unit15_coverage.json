@@ -1,0 +1,14 @@
+{
+  "scope": "Financial calculation and numeric tests only",
+  "numeric": {
+    "statements": 115,
+    "covered": 115,
+    "percent": 100.0
+  },
+  "calculation": {
+    "statements": 2119,
+    "covered": 1846,
+    "percent": 87.12
+  },
+  "modules_target_measured": false
+}

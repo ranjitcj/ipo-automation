@@ -27,7 +27,9 @@ def approve_case(case_id, reviewer, version, *, session, formula_version, policy
         raise Conflict("Approval requires individual acknowledgements", {"exceptions": blockers})
     if not all([formula_version, policy_hash, template_version, model_versions]):
         raise ValidationFailed("Snapshot version metadata required")
-    docs = {d.id: d.sha256 for d in session.scalars(select(DocumentModel).where(DocumentModel.case_id == case_id))}
+    from app.modules.workflow.document_lifecycle import active_documents
+    docs = {d.id: d.sha256 for d in active_documents(session, case_id, session.scalars(
+        select(DocumentModel).where(DocumentModel.case_id == case_id)))}
     fields = {f.id: {"run_id": f.run_id, "status": f.validation_status} for f in session.scalars(
         select(ExtractedFieldModel).where(ExtractedFieldModel.case_id == case_id))}
     outputs = {o.id: o.sha256 for o in session.scalars(select(GeneratedOutputModel).where(

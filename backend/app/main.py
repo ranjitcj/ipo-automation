@@ -166,3 +166,9 @@ def health_ready():
     """
 
     return _readiness_response()
+
+from app.api.routers.cases import router as cases_router
+app.include_router(cases_router, prefix=settings.api_prefix)
+
+from app.api.routers.workspace import router as workspace_router
+app.include_router(workspace_router, prefix=settings.api_prefix)

@@ -36,7 +36,7 @@ def build_page_index(
 ) -> PageIndexSummary:
     """Index every page. A second call returns the stored pages and does not insert again.
 
-    OCR is deferred, so a scanned page is stored with ocr_failed and the summary is PARTIAL.
+    Scanned pages use OCR when available. Failures are recorded as partial results.
     Counts are logged; page text is not.
     """
     pages = PageRepository(session)

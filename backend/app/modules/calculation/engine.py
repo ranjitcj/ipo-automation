@@ -423,7 +423,7 @@ def calculate_metric(
     # -----------------------------------------------------
 
     has_low_confidence = any(
-        item.validation_status == "low_confidence"
+        item.validation_status not in {"verified", "overridden"}
         for item in resolved
     )
     metric_status = (

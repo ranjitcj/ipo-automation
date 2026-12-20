@@ -1,0 +1,9 @@
+{
+  "mainboard_issuer_rating": "MANUAL_REVIEW",
+  "mainboard_market_cap": "PASS",
+  "mainboard_profitability": "PASS",
+  "mainboard_free_float": "MANUAL_REVIEW",
+  "mainboard_bank_holding": "PASS",
+  "mainboard_allotment_concentration": "PASS",
+  "mainboard_stop_loss": "CONDITIONAL"
+}

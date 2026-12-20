@@ -1,0 +1,50 @@
+{
+  "issue_price": {
+    "status": "PENDING",
+    "reason": "Price band and anchor price verified separately; final offer price requires prospectus."
+  },
+  "ofs_amount": {
+    "status": "PENDING",
+    "reason": "Indicative scenarios calculated separately; final amount unconfirmed."
+  },
+  "total_issue_size": {
+    "status": "PENDING",
+    "reason": "Indicative OFS scenarios available; final amount unconfirmed."
+  },
+  "lock_in_shares": {
+    "status": "PENDING",
+    "reason": "RHP physical pages 125-126 defer exact total; anchor allocation recorded separately."
+  },
+  "issuer_rating": {
+    "status": "MANUAL_REVIEW",
+    "reason": "Rating Rationale p.1 rates bank facilities only."
+  },
+  "issuer_rating_outlook": {
+    "status": "MANUAL_REVIEW",
+    "reason": "Rating Rationale p.1 gives facility outlook only."
+  },
+  "objects_of_the_offer": {
+    "status": "NOT_APPLICABLE",
+    "reason": "RHP cover identifies OFS only; no company fresh-issue proceeds."
+  },
+  "gmp_per_share": {
+    "status": "PENDING",
+    "reason": "No approved timestamped GMP snapshot."
+  },
+  "subscription_multiple": {
+    "status": "PENDING",
+    "reason": "No approved timestamped subscription snapshot."
+  },
+  "anchor_category_allotted_shares": {
+    "status": "MANUAL_REVIEW",
+    "reason": "Category totals require reconciliation with the cited anchor tables."
+  },
+  "top_n_anchor_allocation_value": {
+    "status": "MANUAL_REVIEW",
+    "reason": "Ranked allocation totals require reconciliation with the cited anchor table."
+  },
+  "peers": {
+    "status": "MANUAL_REVIEW",
+    "reason": "Listed peer figures require verification against the dated RHP comparison."
+  }
+}

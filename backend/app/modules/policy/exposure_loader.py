@@ -58,6 +58,8 @@ _AMOUNT_CR_RE = re.compile(
     re.IGNORECASE,
 )
 _DATE_PATTERNS = (
+    (re.compile(r"\b([A-Za-z]{3,9}\s+\d{1,2},\s+\d{4})\b", re.IGNORECASE),
+     ("%B %d, %Y", "%b %d, %Y")),
     (re.compile(r"\b(\d{4}-\d{2}-\d{2})\b"), ("%Y-%m-%d",)),
     (
         re.compile(

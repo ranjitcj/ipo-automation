@@ -87,3 +87,9 @@ def test_r8_missing_or_blocked_metric_stays_missing_in_context_not_zero():
     assert ff_res.value is None
     assert mcap_res.status == "MISSING"
     assert mcap_res.value is None
+    from dataclasses import replace
+    from datetime import timedelta
+    older = replace(blocked_metric, metric_id="older", period=FY25,
+                    computed_at=blocked_metric.computed_at + timedelta(days=1))
+    ctx = build_evaluation_context("CASE-1", metrics=[blocked_metric, older])
+    assert ctx.metrics["free_float_policy_basis"].period == FY26

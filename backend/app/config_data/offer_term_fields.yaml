@@ -1,0 +1,85 @@
+schema_version: 1
+fields:
+  - field_key: price_band_floor
+    route: structured
+    plausibility_bounds: [null, null]
+    label: Price Band Floor
+    category: issuer_and_issue
+    section: "4.1"
+    unit: INR
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [NSE_POST_ANCHOR, NSE_ISSUE_INFO, PRICE_BAND_AD]
+    data_doc_verified: false
+
+  - field_key: price_band_cap
+    route: structured
+    plausibility_bounds: [null, null]
+    label: Price Band Cap
+    category: issuer_and_issue
+    section: "4.1"
+    unit: INR
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [NSE_POST_ANCHOR, NSE_ISSUE_INFO, PRICE_BAND_AD]
+    data_doc_verified: false
+
+  - field_key: employee_discount
+    route: structured
+    plausibility_bounds: [null, null]
+    label: Employee Discount per Share
+    category: issuer_and_issue
+    section: "4.1"
+    unit: INR
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [NSE_POST_ANCHOR, NSE_ISSUE_INFO, PRICE_BAND_AD]
+    data_doc_verified: false
+
+  - field_key: employee_reservation_shares
+    route: structured
+    plausibility_bounds: [null, null]
+    label: Maximum Employee Reservation Shares
+    category: issuer_and_issue
+    section: "4.1"
+    unit: shares
+    period_required: false
+    basis_required: false
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [NSE_POST_ANCHOR, NSE_ISSUE_INFO, PRICE_BAND_AD]
+    data_doc_verified: false
+
+  - field_key: anchor_allocation_price
+    label: Anchor Allocation Price
+    category: anchor
+    section: "4.4"
+    unit: INR
+    route: structured
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [ANCHOR_LETTER]
+  - field_key: bank_facility_rating
+    label: Bank Facility Long-Term Rating
+    category: policy_and_compliance
+    section: "4.5"
+    unit: rating
+    route: structured
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [RATING_RATIONALE]
+  - field_key: bank_facility_rating_outlook
+    label: Bank Facility Rating Outlook
+    category: policy_and_compliance
+    section: "4.5"
+    unit: text
+    route: structured
+    origin: EXTRACTED
+    criticality: NON_CRITICAL
+    preferred_sources: [RATING_RATIONALE]

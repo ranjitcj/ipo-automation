@@ -1396,6 +1396,13 @@ def test_3_5_low_confidence_input_sets_calculated_low_confidence_status(
     )
     assert metric.status == "CALCULATED_LOW_CONFIDENCE"
     assert metric.display_result == Decimal("25.00")
+    # Extracted values remain provisional until validation or reviewer approval.
+    reader.records[("profit_after_tax", 0)] = EffectiveFieldValue(
+        field_key="profit_after_tax", value=Decimal("50"), unit="INR crore",
+        period=period, field_id="field_profit", validation_status="extracted_unverified")
+    provisional = calculate_metric(catalogue, "profit_margin", "TONBO-001", period, reader)
+    assert provisional.status == "CALCULATED_LOW_CONFIDENCE"
+    assert provisional.display_result == Decimal("25.00")
 
 
 def test_3_5_t5_metric_persisted_with_inputs_and_field_ids(

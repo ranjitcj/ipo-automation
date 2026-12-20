@@ -38,7 +38,7 @@ Progress vocabulary: `Designed` / `Implemented` / `Executed` / `Passed` / `Faile
 | `R-17` | `REG_UNCERTAINTY`, `REGULATORY_BREACH`, `REG_SOURCE_STALE`, `NOT_APPLICABLE`, `UNVERIFIED` enums | `tests/unit/core/test_enums.py` | Executed / Passed |
 | `R-18` | Dockerfile & Compose LibreOffice config; container runtime checks | `tests/integration/test_docker_libreoffice.py` | Static Passed; 3 container checks Skipped (Docker Desktop not running) |
 
-## Per-Test Execution Ledger (631 collected tests)
+## Per-Test Execution Ledger (704 collected tests)
 
 | Test ID | Unit / Scope | Designed | Implemented | Executed | Passed | Failed | Fixture Status |
 |---|---|---|---|---|---|---|---|
@@ -499,7 +499,7 @@ Progress vocabulary: `Designed` / `Implemented` / `Executed` / `Passed` / `Faile
 | `tests/unit/modules/parsing/test_pdf_and_ocr.py::test_7_1_t2_missing_corrupt_and_encrypted_pdfs_raise_extraction_error` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/parsing/test_pdf_and_ocr.py::test_7_2_t1_find_scanned_pages_detects_short_and_non_word_pages` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/parsing/test_pdf_and_ocr.py::test_7_3_t1_render_page_image_full_and_clipped` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
-| `tests/unit/modules/parsing/test_pdf_and_ocr.py::test_7_4_t1_ocr_page_is_deferred_stub` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/parsing/test_pdf_and_ocr.py::test_7_4_t1_ocr_page_handles_missing_and_available_engine` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/parsing/test_readers_document_types.py::test_7_8_t1_parse_anchor_allocation_recomputes_percentages` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/parsing/test_readers_document_types.py::test_7_8_t2_parse_anchor_allocation_mismatch_raises_conflict` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/parsing/test_readers_document_types.py::test_7_9_t1_parse_nse_issue_info_extracts_fields_and_staleness` | Unit 7 | Yes | Yes | Yes | Yes | No | unit / isolated |
@@ -673,3 +673,86 @@ Progress vocabulary: `Designed` / `Implemented` / `Executed` / `Passed` / `Faile
 | `tests/unit/modules/review/test_reviewer_workflow.py::test_short_reason_and_locked_case` | Unit 11 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/generation/excel/test_excel_workbook_unit12.py::test_tonbo_synthetic_market_cap_formula` | Unit 12 | Yes | Yes | Yes | Yes | No | unit / isolated |
 | `tests/unit/modules/review/test_reviewer_workflow.py::test_real_regeneration_creates_new_workbook` | Unit 11 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/generation/note/test_ic_note_unit13.py::test_build_note_registers_outputs` | Unit 13 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/generation/note/test_ic_note_unit13.py::test_document_and_completeness` | Unit 13 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/generation/note/test_ic_note_unit13.py::test_number_guard_and_narrative` | Unit 13 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/generation/note/test_ic_note_unit13.py::test_ofs_payload` | Unit 13 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/generation/note/test_ic_note_unit13.py::test_proposal_reference_arithmetic` | Unit 13 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/generation/note/test_ic_note_unit13.py::test_template_regime_and_order` | Unit 13 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/api/test_case_workflow_api.py::test_case_create_and_read` | Unit 14 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/workflow/test_workflow_pipeline.py::test_active_run_conflict` | Unit 14 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/workflow/test_workflow_pipeline.py::test_failure_blocks_dependents_but_runs_independent` | Unit 14 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/workflow/test_workflow_pipeline.py::test_resume_and_preserve_runs` | Unit 14 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/e2e/test_review_loop.py::test_correction_approval_and_regeneration_preserve_original` | Unit 15 | Yes | Yes | Yes | Yes | No | synthetic / isolated |
+| `tests/e2e/test_rubric_gates.py::test_accuracy_reports_altered_value_and_critical_separately` | Unit 15 | Yes | Yes | Yes | Yes | No | synthetic / isolated |
+| `tests/e2e/test_rubric_gates.py::test_primary_tonbo_gate_requires_verified_evidence` | Unit 15 | Yes | Yes | Yes | Yes | No | passed on local sources, 80 values; full catalogue incomplete |
+| `tests/e2e/test_rubric_gates.py::test_traceability_and_numeric_gate_detect_misses` | Unit 15 | Yes | Yes | Yes | Yes | No | synthetic / isolated |
+| `tests/e2e/test_synthetic_sme_outputs.py::test_synthetic_sme_policy_and_outputs` | Unit 15 | Yes | Yes | Yes | Yes | No | synthetic / isolated |
+| `tests/integration/test_tonbo_numeric_rubric.py::test_synthetic_tonbo_engine_matches_independent_decimal_recomputation` | Unit 15 | Yes | Yes | Yes | Yes | No | synthetic / isolated |
+
+| `tests/e2e/test_workspace_review_api.py::test_review_api_evidence_resolution_approval_and_regeneration` | Unit 14 / 15 / R / 17 | Yes | Yes | Yes | Yes | No | synthetic / isolated |
+| `tests/unit/api/test_workspace_api.py::test_document_upload_duplicate_and_snapshot_timestamp` | Unit 14 / 15 / R / 17 | Yes | Yes | Yes | Yes | No | synthetic / isolated |
+| `tests/unit/api/test_workspace_api.py::test_field_evidence_filters_and_correction` | Unit 14 / 15 / R / 17 | Yes | Yes | Yes | Yes | No | synthetic / isolated |
+| `tests/unit/api/test_workspace_api.py::test_generate_outputs_and_download` | Unit 14 / 15 / R / 17 | Yes | Yes | Yes | Yes | No | synthetic / isolated |
+| `tests/unit/api/test_workspace_api.py::test_inputs_and_approval_lock` | Unit 14 / 15 / R / 17 | Yes | Yes | Yes | Yes | No | synthetic / isolated |
+| `tests/unit/api/test_workspace_api.py::test_workspace_empty_and_missing` | Unit 14 / 15 / R / 17 | Yes | Yes | Yes | Yes | No | synthetic / isolated |
+| `tests/unit/modules/workflow/test_load_check.py::test_timing_report_records_failure_and_stops` | Unit 14 / 15 / R / 17 | Yes | Yes | Yes | Yes | No | synthetic / isolated |
+| `tests/unit/modules/workflow/test_regulatory_stub.py::test_regulatory_check_is_unverified_and_deduplicated` | Unit 14 / 15 / R / 17 | Yes | Yes | Yes | Yes | No | synthetic / isolated |
+| `tests/unit/test_tonbo_coverage.py::test_coverage_distinguishes_sample_from_complete_catalogue` | Unit 14 / 15 / R / 17 | Yes | Yes | Yes | Yes | No | synthetic / isolated |
+
+| `tests/unit/test_deliverable_docs.py::test_evaluation_report_matches_cited_sample` | Unit 17 | Yes | Yes | Yes | Yes | No | documentation / isolated |
+| `tests/unit/test_deliverable_docs.py::test_third_party_register_covers_direct_dependencies` | Unit 17 | Yes | Yes | Yes | Yes | No | documentation / isolated |
+
+| `tests/unit/modules/extraction/test_extraction_service.py::test_fresh_issue_requires_explicit_cover_disclosure` | Unit 8 / 15 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/test_tonbo_coverage.py::test_approved_findings_preserve_scope_and_calculation` | Unit 15 | Yes | Yes | Yes | Yes | No | documentation / isolated |
+
+| `tests/unit/test_tonbo_coverage.py::test_15_1_matching_value_and_citation` | Unit 15.1 | Yes | Yes | Yes | Yes | No | synthetic / isolated |
+| `tests/unit/test_tonbo_coverage.py::test_15_1_equivalent_monetary_units_match` | Unit 15.1 | Yes | Yes | Yes | Yes | No | synthetic / isolated |
+| `tests/unit/test_tonbo_coverage.py::test_15_1_wrong_value_period_or_source_is_reported` | Unit 15.1 | Yes | Yes | Yes | Yes | No | synthetic / isolated |
+| `tests/unit/test_tonbo_coverage.py::test_15_1_missing_extraction_counts_as_miss` | Unit 15.1 | Yes | Yes | Yes | Yes | No | synthetic / isolated |
+
+| `tests/unit/modules/extraction/test_offer_terms.py::test_price_band_and_employee_terms_are_separate` | Unit 15.1 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_offer_terms.py::test_ofs_scenarios_use_full_employee_discount` | Unit 15.1 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_offer_terms.py::test_scenarios_block_missing_or_invalid_inputs` | Unit 15.1 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_offer_terms.py::test_facility_rating_is_not_an_issuer_rating` | Unit 15.1 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_offer_terms.py::test_anchor_allocation_does_not_fill_total_lock_in` | Unit 15.1 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_offer_terms.py::test_offer_scenarios_persist_cited_inputs` | Unit 15.1 | Yes | Yes | Yes | Yes | No | unit / isolated |
+
+| `tests/unit/test_tonbo_coverage.py::test_applicability_reports_unverified_periods_without_inventing_values` | Unit 15.1 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/test_tonbo_coverage.py::test_applicability_rejects_unknown_or_unexplained_decisions` | Unit 15.1 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/test_tonbo_coverage.py::test_anchor_allocation_rows_reject_inconsistent_amounts` | Unit 15.1 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/test_tonbo_coverage.py::test_structured_accuracy_requires_values_and_citations` | Unit 15.1 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/test_tonbo_coverage.py::test_mandatory_measurement_distinguishes_pending_slots` | Unit 15.1 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_offer_terms.py::test_missing_market_evidence_flags_snapshot_without_inventing_value` | Unit 15.1 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_offer_terms.py::test_issuer_scope_warning_requires_manual_review` | Unit 15.1 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/test_deliverable_docs.py::test_open_exceptions_match_applicability_register` | Unit 15.1 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/extraction/test_offer_terms.py::test_scoped_rating_and_anchor_price_do_not_become_issuer_rating` | Unit 15.1 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/e2e/test_review_loop.py::test_correction_recalculates_dependent_financial_metrics` | Unit 15 | Yes | Yes | Yes | Yes | No | focused run / passed |
+| `tests/e2e/test_rubric_gates.py::test_excel_recalculation_gate` | Unit 15 | Yes | Yes | Yes | No | No | skipped: LibreOffice unavailable |
+| `tests/e2e/test_rubric_gates.py::test_numerical_accuracy_gate_all_catalogued_formulas` | Unit 15 | Yes | Yes | Yes | Yes | No | focused run / passed |
+| `tests/e2e/test_rubric_gates.py::test_numerical_accuracy_gate_verified_rhp_values` | Unit 15 | Yes | Yes | Yes | Yes | No | focused run / passed |
+| `tests/e2e/test_rubric_gates.py::test_numerical_unit_normalisation_gate` | Unit 15 | Yes | Yes | Yes | Yes | No | focused run / passed |
+| `tests/e2e/test_rubric_gates.py::test_traceability_gate_generated_outputs` | Unit 15 | Yes | Yes | Yes | Yes | No | focused run / passed |
+| `tests/e2e/test_synthetic_sme_outputs.py::test_synthetic_fixture_has_no_issuer_specific_logic` | Unit 15 | Yes | Yes | Yes | Yes | No | focused run / passed |
+| `tests/integration/test_failures.py::test_missing_snapshot_remains_unavailable` | Unit 15 | Yes | Yes | Yes | Yes | No | focused run / passed |
+| `tests/integration/test_failures.py::test_narrative_outage_preserves_sourced_facts` | Unit 15 | Yes | Yes | Yes | Yes | No | focused run / passed |
+| `tests/integration/test_failures.py::test_unreadable_pdf_reports_unreadable` | Unit 15 | Yes | Yes | Yes | Yes | No | focused run / passed |
+| `tests/integration/test_pipeline_tonbo.py::test_concentration_and_holding_boundaries` | Unit 15 | Yes | Yes | Yes | Yes | No | focused run / passed |
+| `tests/integration/test_pipeline_tonbo.py::test_financial_traps_do_not_silently_become_facts` | Unit 15 | Yes | Yes | Yes | Yes | No | focused run / passed |
+| `tests/integration/test_pipeline_tonbo.py::test_missing_reviewer_inputs_are_blocked` | Unit 15 | Yes | Yes | Yes | Yes | No | focused run / passed |
+| `tests/integration/test_pipeline_tonbo.py::test_policy_expected_statuses` | Unit 15 | Yes | Yes | Yes | Yes | No | focused run / passed |
+| `tests/unit/core/test_numeric.py::test_numeric_invalid_inputs_and_nil_representation` | Unit 15 | Yes | Yes | Yes | Yes | No | focused run / passed |
+| `tests/unit/modules/workflow/test_workflow_pipeline.py::test_policy_uses_case_periods_and_reference_date` | Unit 14 / 15 | Yes | Yes | Yes | Yes | No | unit / isolated |
+| `tests/unit/modules/generation/note/test_memo_review_sections.py::test_profile_uses_real_headings_and_preserves_draft_context` | Unit 13 / review | Yes | Yes | Yes | Yes | No | focused run / passed |
+| `tests/unit/modules/generation/note/test_memo_review_sections.py::test_unconfirmed_policy_never_displays_final_pass` | Unit 13 / review | Yes | Yes | Yes | Yes | No | focused run / passed |
+| `tests/unit/modules/generation/note/test_memo_review_sections.py::test_coverage_requires_profile_evidence_and_distinct_exposures` | Unit 13 / review | Yes | Yes | Yes | Yes | No | focused run / passed |
+| `tests/unit/api/test_workspace_api.py::test_verify_unchanged_field_records_review_and_preserves_source` | Unit 11 / review | Yes | Yes | Yes | Yes | No | focused run / passed |
+
+| `tests/unit/modules/generation/note/test_memo_review_sections.py::test_governance_disclosures_keep_roles_and_source_pages` | Unit 13 / review | Yes | Yes | Yes | Yes | No | focused run / passed |
+| `tests/unit/modules/generation/note/test_memo_review_sections.py::test_application_funding_and_listing_scenarios_require_evidence` | Unit 13 / review | Yes | Yes | Yes | Yes | No | focused run / passed |
+
+| `tests/unit/api/test_workspace_api.py::test_queued_regeneration_reports_completion_and_failure` | Unit 14 / review | Yes | Yes | Yes | Yes | No | focused run / passed |
+
+| `tests/unit/modules/policy/test_limit_preview.py::test_limit_preview_keeps_scopes_and_missing_inputs_separate` | Unit 4 / review | Yes | Yes | Yes | Yes | No | focused run / passed |
+
+| `tests/unit/api/test_workspace_api.py::test_review_acknowledgements_persist_per_version` | Unit 11 / review | Yes | Yes | Yes | Yes | No | focused run / passed |

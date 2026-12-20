@@ -99,6 +99,8 @@ def compute_anchor_panel(case_id, *, session, allotment_date=None):
     docs = list(session.scalars(select(DocumentModel).where(DocumentModel.case_id == case_id,
         DocumentModel.doc_type == "ANCHOR_LETTER", DocumentModel.reference_only.is_(False))
         .order_by(DocumentModel.version_no.desc(), DocumentModel.ingested_at.desc())))
+    from app.modules.workflow.document_lifecycle import active_documents
+    docs = active_documents(session, case_id, docs)
     if not docs:
         return AnchorPanel("NOT_EVALUATED")
     doc = docs[0]

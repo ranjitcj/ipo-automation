@@ -73,6 +73,8 @@ def _resolve_mcap(
             field_id=price_rec.field_id,
             source_file_id=price_rec.source_file_id,
             source_page=price_rec.source_page,
+            validation_status="verified" if all(r.validation_status in {"verified", "overridden"}
+                for r in (price_rec, shares_rec)) else "extracted_unverified",
         )
 
     return None, None

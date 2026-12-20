@@ -1,7 +1,815 @@
 {
   "schema_version": 1,
   "case_id": "TONBO-REF-2026",
-  "status": "pending_primary_documents",
-  "notes": "Populate only from verified RHP, anchor intimation letter, and exposure summary slide with exact file and printed/PDF page citations. Expected Working and IC Note are never ground truth.",
-  "fields": []
+  "status": "partial_primary_source_transcription",
+  "notes": "Cited primary-source sample. Page numbers are physical PDF pages or 1-based slides as indicated. Full mandatory catalogue review remains pending.",
+  "fields": [
+    {
+      "field_key": "revenue_from_operations",
+      "value": "360.08",
+      "unit": "INR million",
+      "period": "3M Jun-26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 94,
+      "excerpt": "Revenue from Operations",
+      "printed_page": 89
+    },
+    {
+      "field_key": "revenue_from_operations",
+      "value": "3626.48",
+      "unit": "INR million",
+      "period": "FY26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 94,
+      "excerpt": "Revenue from Operations",
+      "printed_page": 89
+    },
+    {
+      "field_key": "revenue_from_operations",
+      "value": "4690.80",
+      "unit": "INR million",
+      "period": "FY25",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 94,
+      "excerpt": "Revenue from Operations",
+      "printed_page": 89
+    },
+    {
+      "field_key": "revenue_from_operations",
+      "value": "4281.89",
+      "unit": "INR million",
+      "period": "FY24",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 94,
+      "excerpt": "Revenue from Operations",
+      "printed_page": 89
+    },
+    {
+      "field_key": "total_income",
+      "value": "373.24",
+      "unit": "INR million",
+      "period": "3M Jun-26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 94,
+      "excerpt": "Total Income",
+      "printed_page": 89
+    },
+    {
+      "field_key": "total_income",
+      "value": "3699.39",
+      "unit": "INR million",
+      "period": "FY26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 94,
+      "excerpt": "Total Income",
+      "printed_page": 89
+    },
+    {
+      "field_key": "total_income",
+      "value": "4743.90",
+      "unit": "INR million",
+      "period": "FY25",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 94,
+      "excerpt": "Total Income",
+      "printed_page": 89
+    },
+    {
+      "field_key": "total_income",
+      "value": "4318.96",
+      "unit": "INR million",
+      "period": "FY24",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 94,
+      "excerpt": "Total Income",
+      "printed_page": 89
+    },
+    {
+      "field_key": "profit_after_tax",
+      "value": "-177.37",
+      "unit": "INR million",
+      "period": "3M Jun-26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 94,
+      "excerpt": "Restated Profit for the year, net of Tax",
+      "printed_page": 89
+    },
+    {
+      "field_key": "profit_after_tax",
+      "value": "508.80",
+      "unit": "INR million",
+      "period": "FY26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 94,
+      "excerpt": "Restated Profit for the year, net of Tax",
+      "printed_page": 89
+    },
+    {
+      "field_key": "profit_after_tax",
+      "value": "727.57",
+      "unit": "INR million",
+      "period": "FY25",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 94,
+      "excerpt": "Restated Profit for the year, net of Tax",
+      "printed_page": 89
+    },
+    {
+      "field_key": "profit_after_tax",
+      "value": "685.43",
+      "unit": "INR million",
+      "period": "FY24",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 94,
+      "excerpt": "Restated Profit for the year, net of Tax",
+      "printed_page": 89
+    },
+    {
+      "field_key": "cash_flow_from_operations",
+      "value": "-146.83",
+      "unit": "INR million",
+      "period": "3M Jun-26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 95,
+      "excerpt": "Net Cash from Operating Activities (A)",
+      "printed_page": 90
+    },
+    {
+      "field_key": "cash_flow_from_operations",
+      "value": "-632.16",
+      "unit": "INR million",
+      "period": "FY26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 95,
+      "excerpt": "Net Cash from Operating Activities (A)",
+      "printed_page": 90
+    },
+    {
+      "field_key": "cash_flow_from_operations",
+      "value": "-1361.19",
+      "unit": "INR million",
+      "period": "FY25",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 95,
+      "excerpt": "Net Cash from Operating Activities (A)",
+      "printed_page": 90
+    },
+    {
+      "field_key": "cash_flow_from_operations",
+      "value": "783.33",
+      "unit": "INR million",
+      "period": "FY24",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 95,
+      "excerpt": "Net Cash from Operating Activities (A)",
+      "printed_page": 90
+    },
+    {
+      "field_key": "closing_net_worth",
+      "value": "5385.37",
+      "unit": "INR million",
+      "period": "3M Jun-26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 92,
+      "excerpt": "Total Equity",
+      "printed_page": 87
+    },
+    {
+      "field_key": "closing_net_worth",
+      "value": "5531.59",
+      "unit": "INR million",
+      "period": "FY26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 92,
+      "excerpt": "Total Equity",
+      "printed_page": 87
+    },
+    {
+      "field_key": "closing_net_worth",
+      "value": "4901.38",
+      "unit": "INR million",
+      "period": "FY25",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 92,
+      "excerpt": "Total Equity",
+      "printed_page": 87
+    },
+    {
+      "field_key": "closing_net_worth",
+      "value": "2301.30",
+      "unit": "INR million",
+      "period": "FY24",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 92,
+      "excerpt": "Total Equity",
+      "printed_page": 87
+    },
+    {
+      "field_key": "rhp_diluted_eps",
+      "value": "-3.20",
+      "unit": "rupees_per_share",
+      "period": "3M Jun-26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 94,
+      "excerpt": "Diluted earnings per share",
+      "printed_page": 89
+    },
+    {
+      "field_key": "rhp_diluted_eps",
+      "value": "8.88",
+      "unit": "rupees_per_share",
+      "period": "FY26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 94,
+      "excerpt": "Diluted earnings per share",
+      "printed_page": 89
+    },
+    {
+      "field_key": "rhp_diluted_eps",
+      "value": "12.70",
+      "unit": "rupees_per_share",
+      "period": "FY25",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 94,
+      "excerpt": "Diluted earnings per share",
+      "printed_page": 89
+    },
+    {
+      "field_key": "rhp_diluted_eps",
+      "value": "13.63",
+      "unit": "rupees_per_share",
+      "period": "FY24",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 94,
+      "excerpt": "Diluted earnings per share",
+      "printed_page": 89
+    },
+    {
+      "field_key": "lot_size",
+      "value": "21",
+      "unit": "shares",
+      "period": "N/A",
+      "file": "Issue Information - NSE India.pdf",
+      "page": 2,
+      "excerpt": "Bid Lot: 21 Equity Shares and in multiples thereof",
+      "location_type": "page"
+    },
+    {
+      "field_key": "total_anchor_shares",
+      "value": "3648013",
+      "unit": "shares",
+      "period": "N/A",
+      "file": "POSTANCHOR_PARAMETERS_TONBO.pdf",
+      "page": 1,
+      "excerpt": "Anchor reservation portion of 36,48,013 Equity Shares",
+      "location_type": "page"
+    },
+    {
+      "field_key": "current_exposure",
+      "value": "902.71",
+      "unit": "INR crore",
+      "period": "2026-09-30",
+      "file": "Capital Market Exposure as on Sep 2026.pptx",
+      "page": 1,
+      "excerpt": "Exposure as on September 30, 2026 902.71 Crore",
+      "location_type": "slide"
+    },
+    {
+      "field_key": "ebitda",
+      "value": "-130.37",
+      "unit": "INR million",
+      "period": "3M Jun-26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 150,
+      "printed_page": 145,
+      "excerpt": "EBITDA | Our Company",
+      "location_type": "page"
+    },
+    {
+      "field_key": "ebitda",
+      "value": "1046.18",
+      "unit": "INR million",
+      "period": "FY26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 151,
+      "printed_page": 146,
+      "excerpt": "EBITDA | Our Company",
+      "location_type": "page"
+    },
+    {
+      "field_key": "ebitda",
+      "value": "1390.64",
+      "unit": "INR million",
+      "period": "FY25",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 152,
+      "printed_page": 147,
+      "excerpt": "EBITDA | Our Company",
+      "location_type": "page"
+    },
+    {
+      "field_key": "ebitda",
+      "value": "1123.24",
+      "unit": "INR million",
+      "period": "FY24",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 153,
+      "printed_page": 148,
+      "excerpt": "EBITDA | Our Company",
+      "location_type": "page"
+    },
+    {
+      "field_key": "pre_issue_equity_shares",
+      "value": "57282100",
+      "unit": "shares",
+      "period": "N/A",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 89,
+      "printed_page": 84,
+      "excerpt": "Equity Shares outstanding prior to and after the Offer",
+      "location_type": "page"
+    },
+    {
+      "field_key": "post_issue_equity_shares",
+      "value": "57282100",
+      "unit": "shares",
+      "period": "N/A",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 89,
+      "printed_page": 84,
+      "excerpt": "Equity Shares outstanding prior to and after the Offer",
+      "location_type": "page"
+    },
+    {
+      "field_key": "issuer_name",
+      "value": "Tonbo Imaging India Limited",
+      "unit": "text",
+      "period": "N/A",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 1,
+      "excerpt": "TONBO IMAGING INDIA LIMITED",
+      "value_type": "text"
+    },
+    {
+      "field_key": "issue_type",
+      "value": "OFS",
+      "unit": "text",
+      "period": "N/A",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 1,
+      "excerpt": "Offer for Sale; Fresh Issue Size: Not applicable",
+      "value_type": "text"
+    },
+    {
+      "field_key": "public_offer_shares",
+      "value": "12174046",
+      "unit": "shares",
+      "period": "N/A",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 89,
+      "excerpt": "Offer for Sale (2) | Up to 12,174,046 Equity Shares",
+      "qualifier": "upper_limit"
+    },
+    {
+      "field_key": "promoter_holding_shares",
+      "value": "9982600",
+      "unit": "shares",
+      "period": "N/A",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 120,
+      "excerpt": "Promoters (A) | Total (A)",
+      "stage": "pre_offer"
+    },
+    {
+      "field_key": "book_value_per_share",
+      "value": "94.01",
+      "unit": "rupees_per_share",
+      "period": "3M Jun-26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 409,
+      "printed_page": 404,
+      "excerpt": "Net Asset Value per Equity Share (in INR)",
+      "qualifier": "RHP adjusted NAV"
+    },
+    {
+      "field_key": "book_value_per_share",
+      "value": "96.57",
+      "unit": "rupees_per_share",
+      "period": "FY26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 409,
+      "printed_page": 404,
+      "excerpt": "Net Asset Value per Equity Share (in INR)",
+      "qualifier": "RHP adjusted NAV"
+    },
+    {
+      "field_key": "book_value_per_share",
+      "value": "85.57",
+      "unit": "rupees_per_share",
+      "period": "FY25",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 409,
+      "printed_page": 404,
+      "excerpt": "Net Asset Value per Equity Share (in INR)",
+      "qualifier": "RHP adjusted NAV"
+    },
+    {
+      "field_key": "book_value_per_share",
+      "value": "45.77",
+      "unit": "rupees_per_share",
+      "period": "FY24",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 409,
+      "printed_page": 404,
+      "excerpt": "Net Asset Value per Equity Share (in INR)",
+      "qualifier": "RHP adjusted NAV"
+    },
+    {
+      "field_key": "total_debt",
+      "value": "1297.16",
+      "unit": "INR million",
+      "period": "3M Jun-26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 92,
+      "printed_page": 87,
+      "excerpt": "Long Term Borrowings + Short Term Borrowings, excluding lease liabilities",
+      "qualifier": "sum of reported borrowings"
+    },
+    {
+      "field_key": "total_debt",
+      "value": "1160.64",
+      "unit": "INR million",
+      "period": "FY26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 92,
+      "printed_page": 87,
+      "excerpt": "Long Term Borrowings + Short Term Borrowings, excluding lease liabilities",
+      "qualifier": "sum of reported borrowings"
+    },
+    {
+      "field_key": "total_debt",
+      "value": "781.35",
+      "unit": "INR million",
+      "period": "FY25",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 92,
+      "printed_page": 87,
+      "excerpt": "Long Term Borrowings + Short Term Borrowings, excluding lease liabilities",
+      "qualifier": "sum of reported borrowings"
+    },
+    {
+      "field_key": "total_debt",
+      "value": "963.58",
+      "unit": "INR million",
+      "period": "FY24",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 92,
+      "printed_page": 87,
+      "excerpt": "Long Term Borrowings + Short Term Borrowings, excluding lease liabilities",
+      "qualifier": "sum of reported borrowings"
+    },
+    {
+      "field_key": "cash_and_cash_equivalents",
+      "value": "71.40",
+      "unit": "INR million",
+      "period": "3M Jun-26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 394,
+      "excerpt": "Cash and cash equivalents; Note 44, excluding other bank balances",
+      "qualifier": "restated consolidated"
+    },
+    {
+      "field_key": "cash_and_cash_equivalents",
+      "value": "161.79",
+      "unit": "INR million",
+      "period": "FY26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 394,
+      "excerpt": "Cash and cash equivalents; Note 44, excluding other bank balances",
+      "qualifier": "restated consolidated"
+    },
+    {
+      "field_key": "cash_and_cash_equivalents",
+      "value": "1009.72",
+      "unit": "INR million",
+      "period": "FY25",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 394,
+      "excerpt": "Cash and cash equivalents; Note 44, excluding other bank balances",
+      "qualifier": "restated consolidated"
+    },
+    {
+      "field_key": "cash_and_cash_equivalents",
+      "value": "856.74",
+      "unit": "INR million",
+      "period": "FY24",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 394,
+      "excerpt": "Cash and cash equivalents; Note 44, excluding other bank balances",
+      "qualifier": "restated consolidated"
+    },
+    {
+      "field_key": "issue_dates",
+      "value": "2026-10-15/2026-10-19",
+      "value_type": "text",
+      "unit": "date",
+      "period": "N/A",
+      "file": "Issue Information - NSE India.pdf",
+      "page": 1,
+      "excerpt": "Issue Period: 15-Oct-2026 to 19-Oct-2026",
+      "qualifier": "open/close only"
+    },
+    {
+      "field_key": "fresh_issue_amount",
+      "value": "0",
+      "unit": "INR crore",
+      "period": "N/A",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 1,
+      "excerpt": "Fresh issue size: Not applicable; Offer for Sale"
+    },
+    {
+      "field_key": "price_band_floor",
+      "value": "665",
+      "unit": "INR",
+      "period": "N/A",
+      "file": "POSTANCHOR_PARAMETERS_TONBO.pdf",
+      "page": 1,
+      "excerpt": "Price Range"
+    },
+    {
+      "field_key": "price_band_cap",
+      "value": "700",
+      "unit": "INR",
+      "period": "N/A",
+      "file": "POSTANCHOR_PARAMETERS_TONBO.pdf",
+      "page": 1,
+      "excerpt": "Price Range"
+    },
+    {
+      "field_key": "employee_discount",
+      "value": "65",
+      "unit": "INR",
+      "period": "N/A",
+      "file": "POSTANCHOR_PARAMETERS_TONBO.pdf",
+      "page": 1,
+      "excerpt": "Discount"
+    },
+    {
+      "field_key": "employee_reservation_shares",
+      "value": "14000",
+      "unit": "shares",
+      "period": "N/A",
+      "file": "POSTANCHOR_PARAMETERS_TONBO.pdf",
+      "page": 1,
+      "excerpt": "Employee Reservation Portion"
+    },
+    {
+      "field_key": "inventories",
+      "value": "1116.86",
+      "unit": "INR million",
+      "period": "FY24",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 332,
+      "printed_page": 327,
+      "excerpt": "inventories"
+    },
+    {
+      "field_key": "inventories",
+      "value": "1111.44",
+      "unit": "INR million",
+      "period": "FY25",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 332,
+      "printed_page": 327,
+      "excerpt": "inventories"
+    },
+    {
+      "field_key": "inventories",
+      "value": "2194.85",
+      "unit": "INR million",
+      "period": "FY26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 332,
+      "printed_page": 327,
+      "excerpt": "inventories"
+    },
+    {
+      "field_key": "inventories",
+      "value": "3196.33",
+      "unit": "INR million",
+      "period": "3M Jun-26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 332,
+      "printed_page": 327,
+      "excerpt": "inventories"
+    },
+    {
+      "field_key": "trade_receivables",
+      "value": "936.43",
+      "unit": "INR million",
+      "period": "FY24",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 332,
+      "printed_page": 327,
+      "excerpt": "trade receivables"
+    },
+    {
+      "field_key": "trade_receivables",
+      "value": "2103.12",
+      "unit": "INR million",
+      "period": "FY25",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 332,
+      "printed_page": 327,
+      "excerpt": "trade receivables"
+    },
+    {
+      "field_key": "trade_receivables",
+      "value": "2116.63",
+      "unit": "INR million",
+      "period": "FY26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 332,
+      "printed_page": 327,
+      "excerpt": "trade receivables"
+    },
+    {
+      "field_key": "trade_receivables",
+      "value": "968.53",
+      "unit": "INR million",
+      "period": "3M Jun-26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 332,
+      "printed_page": 327,
+      "excerpt": "trade receivables"
+    },
+    {
+      "field_key": "trade_payables",
+      "value": "203.44",
+      "unit": "INR million",
+      "period": "FY24",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 48,
+      "printed_page": 43,
+      "excerpt": "trade payables"
+    },
+    {
+      "field_key": "trade_payables",
+      "value": "211.45",
+      "unit": "INR million",
+      "period": "FY25",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 48,
+      "printed_page": 43,
+      "excerpt": "trade payables"
+    },
+    {
+      "field_key": "trade_payables",
+      "value": "334.43",
+      "unit": "INR million",
+      "period": "FY26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 48,
+      "printed_page": 43,
+      "excerpt": "trade payables"
+    },
+    {
+      "field_key": "trade_payables",
+      "value": "463.11",
+      "unit": "INR million",
+      "period": "3M Jun-26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 48,
+      "printed_page": 43,
+      "excerpt": "trade payables"
+    },
+    {
+      "field_key": "top10_customer_revenue",
+      "value": "3618.10",
+      "unit": "INR million",
+      "period": "FY24",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 29,
+      "printed_page": 24,
+      "excerpt": "top10 customer revenue"
+    },
+    {
+      "field_key": "top10_customer_revenue",
+      "value": "4479.25",
+      "unit": "INR million",
+      "period": "FY25",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 29,
+      "printed_page": 24,
+      "excerpt": "top10 customer revenue"
+    },
+    {
+      "field_key": "top10_customer_revenue",
+      "value": "2822.25",
+      "unit": "INR million",
+      "period": "FY26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 29,
+      "printed_page": 24,
+      "excerpt": "top10 customer revenue"
+    },
+    {
+      "field_key": "top10_customer_revenue",
+      "value": "353.48",
+      "unit": "INR million",
+      "period": "3M Jun-26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 29,
+      "printed_page": 24,
+      "excerpt": "top10 customer revenue"
+    },
+    {
+      "field_key": "average_net_worth",
+      "value": "1300.24",
+      "unit": "INR million",
+      "period": "FY24",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 432,
+      "printed_page": 427,
+      "excerpt": "Average Shareholders’ Fund (I)"
+    },
+    {
+      "field_key": "average_net_worth",
+      "value": "3601.34",
+      "unit": "INR million",
+      "period": "FY25",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 432,
+      "printed_page": 427,
+      "excerpt": "Average Shareholders’ Fund (I)"
+    },
+    {
+      "field_key": "average_net_worth",
+      "value": "5216.49",
+      "unit": "INR million",
+      "period": "FY26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 432,
+      "printed_page": 427,
+      "excerpt": "Average Shareholders’ Fund (I)"
+    },
+    {
+      "field_key": "average_net_worth",
+      "value": "5458.48",
+      "unit": "INR million",
+      "period": "3M Jun-26",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 432,
+      "printed_page": 427,
+      "excerpt": "Average Shareholders’ Fund (I)"
+    },
+    {
+      "field_key": "anchor_allotted_shares",
+      "value": "3648013",
+      "unit": "shares",
+      "period": "N/A",
+      "file": "POSTANCHOR_PARAMETERS_TONBO.pdf",
+      "page": 1,
+      "excerpt": "Anchor reservation portion of 36,48,013 Equity Shares"
+    },
+    {
+      "field_key": "mf_scheme_count_input",
+      "value": "25",
+      "unit": "count",
+      "period": "N/A",
+      "file": "Anchor Intimation Letter.pdf",
+      "page": 4,
+      "excerpt": "Stated anchor allocation summary"
+    },
+    {
+      "field_key": "total_anchor_allocation_value",
+      "value": "255.36091",
+      "unit": "INR crore",
+      "period": "N/A",
+      "file": "Anchor Intimation Letter.pdf",
+      "page": 4,
+      "excerpt": "Stated anchor allocation summary"
+    },
+    {
+      "field_key": "lead_managers",
+      "value": "JM Financial Limited / IIFL Capital Services Limited",
+      "value_type": "text",
+      "unit": "text",
+      "period": "N/A",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 2,
+      "excerpt": "JM Financial Limited / IIFL Capital Services Limited"
+    },
+    {
+      "field_key": "registrar",
+      "value": "KFin Technologies Limited",
+      "value_type": "text",
+      "unit": "text",
+      "period": "N/A",
+      "file": "Tonbo imaging India limited RHP.pdf",
+      "page": 2,
+      "excerpt": "KFin Technologies Limited"
+    }
+  ]
 }

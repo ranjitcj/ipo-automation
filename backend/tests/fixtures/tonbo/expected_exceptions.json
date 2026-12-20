@@ -1,0 +1,6 @@
+{
+  "finance_costs": "CONFLICT",
+  "reference_ref_error": "REF_ERROR",
+  "missing_price": "NOT_COMPARABLE",
+  "exposure": "RECONCILIATION"
+}

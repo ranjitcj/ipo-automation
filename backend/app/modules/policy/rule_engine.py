@@ -451,38 +451,58 @@ def _blocked_summary_no_locked_policy(
     )
 
 
-def _stamp_policy_unverified(test: ComplianceTest) -> ComplianceTest:
-    """Attach the 'policy unverified' label to a ComplianceTest in DEMO-UNVERIFIED mode."""
-
-    new_flags = (
-        test.flags
-        if "policy unverified" in test.flags
-        else test.flags + ("policy unverified",)
-    )
-    new_details = dict(test.details)
-    new_details["policy_label"] = "policy unverified"
-    reason_prefix = "[policy unverified] "
-    new_reason = (
-        test.reason
-        if test.reason.startswith(reason_prefix)
-        else f"{reason_prefix}{test.reason}".strip()
-    )
-    return ComplianceTest(
-        case_id=test.case_id,
-        test_id=test.test_id,
-        rule_id=test.rule_id,
-        clause_ref=test.clause_ref,
-        policy_page=test.policy_page,
-        threshold=test.threshold,
-        actual=test.actual,
-        status=test.status,
-        reason=new_reason,
-        input_lineage=test.input_lineage,
-        flags=new_flags,
-        details=new_details,
-        raises_policy_breach=test.raises_policy_breach,
-        evaluated_at=test.evaluated_at,
-    )
+def _qualify_result(test: ComplianceTest, ctx: EvaluationContext, policy_unverified: bool) -> ComplianceTest:
+    """Keep provisional arithmetic visible without presenting it as a compliance decision."""
+    from dataclasses import replace
+    unverified = []
+    evidence = ctx.get_reviewer_input("input_evidence", {})
+    evidence = evidence if isinstance(evidence, dict) else {}
+    def same_value(a, b):
+        if isinstance(a, (list, tuple)) or isinstance(b, (list, tuple)):
+            return isinstance(a, (list, tuple)) and isinstance(b, (list, tuple)) and len(a) == len(b) and all(same_value(x, y) for x, y in zip(a, b))
+        try:
+            return Decimal(str(a)) == Decimal(str(b))
+        except (ValueError, ArithmeticError):
+            return a == b
+    def documented(key):
+        entry = evidence.get(key)
+        return (isinstance(entry, dict) and entry.get("verified") is True
+                and all(str(entry.get(k) or "").strip() for k in ("source", "as_of", "reason"))
+                and same_value(entry.get("value"), ctx.reviewer_inputs.get(key)))
+    def verified_metric(key):
+        metric = ctx.metrics.get(key)
+        return bool(metric and metric.status == "CALCULATED" and metric.inputs and
+                    all(i.validation_status in {"verified", "overridden", "reviewer"} for i in metric.inputs))
+    for item in test.input_lineage:
+        if item.validation_status and item.validation_status not in {"verified", "overridden", "reviewer"}:
+            unverified.append(item.key)
+        if item.source == "reviewer" and not documented(item.key):
+            unverified.append(item.key)
+        if item.source == "calculated" and not verified_metric(item.key) and item.validation_status != "verified":
+            unverified.append(item.key)
+    if any(flag in test.flags for flag in ("STALE", "NET_WORTH_DERIVED_CONFLICT", "EXISTING_GROUP_ALLOTMENT_DEFAULTED_TO_ZERO")):
+        unverified.append("conflicting or stale inputs")
+    if ctx.flags.get("transaction_review_required"):
+        unverified.append("transaction purpose or amount basis")
+    if not policy_unverified and not unverified:
+        return test
+    details = dict(test.details)
+    details["provisional_status"] = test.status.value
+    details["evidence_pending"] = ", ".join(dict.fromkeys(unverified))
+    if policy_unverified:
+        details["policy_label"] = "policy unverified"
+    original_flags = tuple("PROVISIONAL_BREACH" if f == "POLICY_BREACH" else f for f in test.flags)
+    flags = tuple(dict.fromkeys((*original_flags, *(("policy unverified",) if policy_unverified else ()),
+                                 *(("EVIDENCE_UNVERIFIED",) if unverified else ()))))
+    status = test.status
+    if status in {ComplianceStatus.PASS, ComplianceStatus.FAIL, ComplianceStatus.CONDITIONAL}:
+        status = ComplianceStatus.MANUAL_REVIEW
+    reason = "Provisional calculation — " + ("policy unverified; confirmation pending" if policy_unverified else "source verification pending")
+    if unverified:
+        reason += "; review " + ", ".join(dict.fromkeys(unverified))
+    if test.reason:
+        reason += ". " + test.reason
+    return replace(test, status=status, reason=reason, flags=flags, details=details, raises_policy_breach=False)
 
 
 def evaluate_all(
@@ -610,8 +630,8 @@ def evaluate_all(
     proposed_amount = ctx.get_reviewer_input("proposed_amount")
     results.extend(evaluate_limits(ctx, proposed_amount=proposed_amount))
 
-    if is_demo_unverified:
-        results = [_stamp_policy_unverified(test) for test in results]
+    results = [_qualify_result(test, ctx, is_demo_unverified or not ctx.policy_version_confirmed)
+               for test in results]
 
     approval_route = resolve_approval_route(active_policy, ctx.regime)
 

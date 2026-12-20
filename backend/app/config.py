@@ -44,6 +44,8 @@ class Settings(BaseSettings):
     llm_model: str | None = None
     llm_api_key: SecretStr | None = None
     llm_timeout_s: int = Field(default=60, gt=0)
+    openai_api_key: SecretStr | None = None
+    openai_model: str = "gpt-6.1-terra"
 
     # Validation and snapshots
     snapshot_max_age_hours: int = Field(default=24, gt=0)

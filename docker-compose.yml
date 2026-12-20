@@ -33,10 +33,17 @@ services:
       DATABASE_URL: postgresql+psycopg://ipo_app:change_this_local_password@postgres:5432/ipo_automation
       CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
       STORAGE_ROOT: /app/storage
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-6.1-terra}
     ports:
       - "8000:8000"
     volumes:
       - backend_storage:/app/storage
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health/ready', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
 
 volumes:
   postgres_data:

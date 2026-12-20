@@ -1,0 +1,21 @@
+id: ic_note_v1
+layout: investment_approval_memo_v2
+sections:
+  - {id: executive_summary, title: Executive summary, binding: summary}
+  - {id: promoters, title: Promoter and director background, binding: promoters}
+  - {id: company, title: Company and industry profile, binding: company}
+  - {id: objects, title: Objects of the issue, binding: objects}
+  - {id: strengths, title: Competitive strengths and strategies, binding: strengths}
+  - {id: financials, title: Financial analysis, binding: financials}
+  - {id: valuation, title: Valuation and peer comparison, binding: valuation}
+  - {id: anchor, title: Anchor assessment, binding: anchor}
+  - {id: limits, title: Limits and current exposure, binding: limits}
+  - {id: proposal, title: Proposal, binding: proposal}
+  - {id: policy, title: Investment policy guidelines, binding: policy, narrative: false}
+  - {id: deviations, title: Deviation statement and regulatory limits, binding: policy, narrative: false}
+  - {id: risks, title: Risk factors and red flags, binding: risks}
+  - {id: questions, title: Management questions, binding: questions}
+  - {id: lead_manager, title: Lead-manager price track record, binding: lead_manager, applies: SME}
+  - {id: market_maker, title: Market-maker track record, binding: market_maker, applies: SME}
+  - {id: recommendation, title: Recommendation, binding: recommendation, narrative: false}
+  - {id: annexures, title: Annexures, binding: annexures}

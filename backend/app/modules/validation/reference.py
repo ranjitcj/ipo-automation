@@ -290,6 +290,8 @@ def scan_reference(blocks, *, known_prices=()):
 def _documents(session, case_id):
     docs = session.scalars(select(DocumentModel).where(
         DocumentModel.case_id == case_id, DocumentModel.reference_only.is_(True)))
+    from app.modules.workflow.document_lifecycle import active_documents
+    docs = active_documents(session, case_id, docs)
     allowed = {"EXPECTED_WORKING", "EXPECTED_IC_NOTE", "IC_NOTE", "PREVIOUS_NOTE"}
     return [d for d in docs if d.doc_type.upper() in allowed or
             re.search(r"\b(?:working|ic[\s_-]*note)\b", d.file_name.replace("_", " "), re.I)]

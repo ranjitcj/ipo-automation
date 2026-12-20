@@ -36,6 +36,7 @@ def test_4_12_t1_net_worth_limits_calculation():
             "net_worth": Decimal("19626.95"),
             "paid_up_capital_and_reserves": Decimal("19973"),
             "oversubscription_multiples": [Decimal("25")],
+            "internal_mainboard_exposure": Decimal("2328.84"),
         },
         exposure=_exposure(),
         reference_exposure=Decimal("2345.66"),
@@ -48,9 +49,12 @@ def test_4_12_t1_net_worth_limits_calculation():
     assert single.status == ComplianceStatus.PASS
     assert abs(single.threshold - Decimal("1962.695")) < Decimal("0.001")
     assert abs(agg.threshold - Decimal("2944.0425")) < Decimal("0.001")
-    assert agg.details["current_exposure"] == Decimal("902.71")
+    assert agg.details["current_exposure"] == Decimal("2328.84")
     assert agg.details["reconciliation_reference_exposure"] == Decimal("2345.66")
-    assert agg.details["exposure_as_on_date"] == "2026-09-30"
+    assert agg.details["exposure_as_on_date"] is None
+    assert res["mainboard_regulatory_cme_limit"].details["current_exposure"] == Decimal("902.71")
+    assert res["mainboard_regulatory_aggregate_limit"].status == ComplianceStatus.BLOCKED
+    assert res["mainboard_internal_single_ipo_limit"].threshold != Decimal("294.40425")
     assert len(agg.details["post_allotment_view"]) == 1
 
 
@@ -61,6 +65,7 @@ def test_4_12_t2_paid_up_capital_and_reserves_regulatory_limits():
         reviewer_inputs={
             "net_worth": Decimal("19626.95"),
             "paid_up_capital_and_reserves": Decimal("19973"),
+            "regulatory_equity_exposure": Decimal("1000"),
         },
         exposure=_exposure(),
     )
@@ -83,6 +88,7 @@ def test_4_12_t3_total_equals_limit_passes_with_zero_headroom():
         reviewer_inputs={
             "net_worth": Decimal("10000"),
             "paid_up_capital_and_reserves": Decimal("10000"),
+            "internal_mainboard_exposure": Decimal("905"),
         },
         exposure=_exposure(current=Decimal("905")),
     )
@@ -101,6 +107,7 @@ def test_4_12_t4_thin_headroom_20_20_flagged():
         reviewer_inputs={
             "net_worth": Decimal("19626.95"),
             "paid_up_capital_and_reserves": Decimal("19973"),
+            "internal_mainboard_exposure": Decimal("2328.8425"),
         },
         exposure=_exposure(current=Decimal("2328.8425")),
     )
@@ -160,6 +167,7 @@ def test_4_12_sme_uses_1_5_percent_internal_limits():
         reviewer_inputs={
             "net_worth": Decimal("10000"),
             "paid_up_capital_and_reserves": Decimal("10000"),
+            "internal_sme_exposure": Decimal("100"),
         },
         exposure=_exposure(current=Decimal("100")),
     )

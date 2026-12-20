@@ -1,0 +1,131 @@
+{
+  "anchor_category_allotted_shares": {
+    "file": "Anchor Intimation Letter.pdf",
+    "page": 1,
+    "expected": {
+      "shares": {
+        "domestic_mutual_funds": "2105565",
+        "life_insurance": "285810",
+        "other": "1256638"
+      },
+      "total_shares": "3648013",
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  },
+  "top_n_anchor_allocation_value": {
+    "file": "Anchor Intimation Letter.pdf",
+    "page": 1,
+    "expected": {
+      "allocations": {
+        "5": {
+          "shares": "1155903",
+          "amount_inr_crore": "80.91321"
+        },
+        "10": {
+          "shares": "1874103",
+          "amount_inr_crore": "131.18721"
+        }
+      },
+      "pages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    }
+  },
+  "peers": {
+    "file": "Tonbo imaging India limited RHP.pdf",
+    "page": 146,
+    "expected": {
+      "peers": [
+        {
+          "name": "Paras Defence and Space Technologies Limited",
+          "basis": "Consolidated",
+          "revenue_inr_million": "4765.70",
+          "face_value": "5.00",
+          "closing_price": "1286.95",
+          "pe": "117.74",
+          "basic_eps": "10.93",
+          "diluted_eps": "10.93",
+          "ronw_percent": null,
+          "nav": "90.02",
+          "price_date": "October 7, 2026",
+          "financial_period": "FY26",
+          "page": 146
+        },
+        {
+          "name": "Data Patterns (India) Limited",
+          "basis": "Standalone",
+          "revenue_inr_million": "9247.70",
+          "face_value": "2.00",
+          "closing_price": "4231.00",
+          "pe": "87.29",
+          "basic_eps": "48.47",
+          "diluted_eps": "48.47",
+          "ronw_percent": "17.00",
+          "nav": "310.08",
+          "price_date": "October 7, 2026",
+          "financial_period": "FY26",
+          "page": 146
+        },
+        {
+          "name": "Astra Microwave Products Limited",
+          "basis": "Consolidated",
+          "revenue_inr_million": "11628.02",
+          "face_value": "2.00",
+          "closing_price": "1701.15",
+          "pe": "83.92",
+          "basic_eps": "20.32",
+          "diluted_eps": "20.27",
+          "ronw_percent": null,
+          "nav": "138.46",
+          "price_date": "October 7, 2026",
+          "financial_period": "FY26",
+          "page": 146
+        },
+        {
+          "name": "Zen Technologies Limited",
+          "basis": "Consolidated",
+          "revenue_inr_million": "6876.90",
+          "face_value": "1.00",
+          "closing_price": "1580.35",
+          "pe": "73.44",
+          "basic_eps": "21.52",
+          "diluted_eps": "21.52",
+          "ronw_percent": null,
+          "nav": "209.22",
+          "price_date": "October 7, 2026",
+          "financial_period": "FY26",
+          "page": 146
+        },
+        {
+          "name": "Bharat Electronics Limited",
+          "basis": "Consolidated",
+          "revenue_inr_million": "276101.10",
+          "face_value": "1.00",
+          "closing_price": "378.85",
+          "pe": "45.70",
+          "basic_eps": "8.29",
+          "diluted_eps": "8.29",
+          "ronw_percent": null,
+          "nav": "32.82",
+          "price_date": "October 7, 2026",
+          "financial_period": "FY26",
+          "page": 146
+        }
+      ]
+    }
+  }
+}

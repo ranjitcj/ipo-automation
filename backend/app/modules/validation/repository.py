@@ -32,7 +32,9 @@ def load_evidence(session, case_id):
     ).order_by(ExtractedFieldModel.created_at, ExtractedFieldModel.id)))
     if not rows:
         return []
-    docs = list(session.scalars(select(DocumentModel).where(DocumentModel.case_id == case_id)))
+    from app.modules.workflow.document_lifecycle import active_documents
+    docs = active_documents(session, case_id, session.scalars(
+        select(DocumentModel).where(DocumentModel.case_id == case_id)))
     doc_types = {d.id: d.doc_type for d in docs}
     latest_docs = {}
     for d in docs:
@@ -48,12 +50,15 @@ def load_evidence(session, case_id):
             and (r.document_id is None or r.document_id in active_ids)]
     candidates = list(session.scalars(select(FieldCandidateModel).where(
         FieldCandidateModel.case_id == case_id)))
+    from app.modules.review.field_verification import current_confirmations, signature
+    confirmations = current_confirmations(session, case_id)
     result = []
     for row in rows:
         def evidence(value, unit, doc, page, excerpt, confidence):
             return Evidence(row.field_key, row.period_label, row.basis, value, unit,
                             doc_types.get(doc, "UNKNOWN"), doc, page, row.id, excerpt,
-                            confidence, row.validation_status, _precision(value, excerpt))
+                            confidence, "verified" if signature(row) in confirmations else row.validation_status,
+                            _precision(value, excerpt))
         if row.value_numeric is not None or row.value_text is not None:
             result.append(evidence(row.value_numeric if row.value_numeric is not None else row.value_text,
                                    row.unit, row.document_id, row.page_no, row.excerpt, row.confidence))

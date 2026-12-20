@@ -1,0 +1,59 @@
+{
+  "status": "user_approved_interpretation",
+  "amount_scenarios": {
+    "maximum_offer_shares": 12174046,
+    "employee_shares_assumed": 14000,
+    "employee_discount_inr": "65",
+    "floor_inr": "665",
+    "cap_inr": "700",
+    "formula": "(shares * price - employee_shares * discount) / 10000000",
+    "floor_crore": "809.483059",
+    "cap_crore": "852.09222",
+    "applies_to": [
+      "ofs_amount",
+      "total_issue_size"
+    ],
+    "source_refs": [
+      {
+        "file": "Tonbo imaging India limited RHP.pdf",
+        "page": 1
+      },
+      {
+        "file": "Issue Information - NSE India.pdf",
+        "page": 2
+      }
+    ],
+    "qualification": "Indicative calculated amounts assuming maximum shares and full employee reservation at the stated discount."
+  },
+  "price_band": {
+    "floor_inr": "665",
+    "cap_inr": "700",
+    "file": "Issue Information - NSE India.pdf",
+    "page": 2,
+    "anchor_price_inr": "700",
+    "anchor_file": "Anchor Intimation Letter.pdf",
+    "anchor_page": 1,
+    "qualification": "Anchor allocation price is separate from final issue price."
+  },
+  "lock_in": {
+    "anchor_shares": 3648013,
+    "file": "Anchor Intimation Letter.pdf",
+    "page": 1,
+    "total_post_offer_locked_shares": null,
+    "status": "partial",
+    "rules_file": "Tonbo imaging India limited RHP.pdf",
+    "rules_pages": [
+      125,
+      126
+    ]
+  },
+  "rating": {
+    "grade": "CRISIL BBB+",
+    "outlook": "Stable",
+    "file": "Rating Rationale.pdf",
+    "page": 1,
+    "scope": "bank loan facilities",
+    "policy_mapping": "Internal note uses facility rating for issuer policy; reviewer sign-off remains pending.",
+    "issuer_specific_rating_verified": false
+  }
+}

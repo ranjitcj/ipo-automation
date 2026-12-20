@@ -1,0 +1,91 @@
+{
+  "required_keys": [
+    "book_value_per_share",
+    "cash_and_cash_equivalents",
+    "closing_net_worth",
+    "current_exposure",
+    "ebitda",
+    "fresh_issue_amount",
+    "issue_dates",
+    "issue_price",
+    "issue_type",
+    "issuer_name",
+    "issuer_rating",
+    "issuer_rating_outlook",
+    "lock_in_shares",
+    "lot_size",
+    "ofs_amount",
+    "post_issue_equity_shares",
+    "pre_issue_equity_shares",
+    "profit_after_tax",
+    "promoter_holding_shares",
+    "public_offer_shares",
+    "revenue_from_operations",
+    "rhp_diluted_eps",
+    "total_debt",
+    "total_issue_size"
+  ],
+  "covered_keys": [
+    "book_value_per_share",
+    "cash_and_cash_equivalents",
+    "closing_net_worth",
+    "current_exposure",
+    "ebitda",
+    "fresh_issue_amount",
+    "issue_dates",
+    "issue_type",
+    "issuer_name",
+    "lot_size",
+    "post_issue_equity_shares",
+    "pre_issue_equity_shares",
+    "profit_after_tax",
+    "promoter_holding_shares",
+    "public_offer_shares",
+    "revenue_from_operations",
+    "rhp_diluted_eps",
+    "total_debt"
+  ],
+  "missing_keys": [
+    "issue_price",
+    "issuer_rating",
+    "issuer_rating_outlook",
+    "lock_in_shares",
+    "ofs_amount",
+    "total_issue_size"
+  ],
+  "key_coverage_percent": 75.0,
+  "sample_values": 80,
+  "sample_keys": 35,
+  "sample_accuracy_percent": 100,
+  "sample_critical_accuracy_percent": 100,
+  "measurement": "Local Tonbo RHP, NSE PDF and exposure slide extraction gate; value, unit, period, file and location",
+  "limitations": [
+    "Critical key coverage uses exact final-field values and excludes indicative scenarios.",
+    "Full accuracy remains unmeasured while applicable slots lack verified values."
+  ],
+  "applicability_counts": {
+    "VERIFIED": 79,
+    "PENDING": 6,
+    "MANUAL_REVIEW": 2,
+    "NOT_APPLICABLE": 1
+  },
+  "structured_checks": {
+    "total": 3,
+    "correct": 3,
+    "fields": [
+      "anchor_category_allotted_shares",
+      "top_n_anchor_allocation_value",
+      "peers"
+    ]
+  },
+  "catalogue_measurement": {
+    "applicable_slots": 87,
+    "verified_slots": 79,
+    "unresolved_slots": 8,
+    "verified_coverage_percent": 90.8,
+    "measured_values": 83,
+    "correct_values": 83,
+    "measured_accuracy_percent": 100,
+    "full_accuracy_percent": null
+  }
+}

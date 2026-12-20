@@ -56,6 +56,8 @@ def submit_correction(field_id, new_value, unit, reason, reviewer, *, session, r
     if check_plausibility(evidence):
         raise ValidationFailed("Correction fails plausibility checks")
     case.current_version += 1
+    session.add(CaseVersionModel(case_id=case.id, version_no=case.current_version,
+                                 reason=reason, created_by=reviewer))
     override = OverrideRepository(session).add_override(field_id=field_id, unit=unit, reason=reason,
         reviewer_id=reviewer, new_value_numeric=value if isinstance(value, Decimal) else None,
         new_value_text=None if isinstance(value, Decimal) else str(value), version=case.current_version)
@@ -119,7 +121,81 @@ def set_case_inputs(case_id, inputs, reviewer, *, session):
         if not isinstance(item, dict) or not item.get("unit") or "value" not in item:
             raise ValidationFailed("Input value and unit required", {"key": key})
         value, unit = item["value"], item["unit"]
-        if key in {"policy_version_confirmed", "tech_led", "allotment_date"}:
+        if key == "policy_version_confirmed":
+            from app.modules.workflow.policy_confirmation import policy_is_confirmed
+            if not policy_is_confirmed({key: value}):
+                raise ValidationFailed("Confirmation must reference the current policy and include a review note")
+            number = None
+        elif key == "input_evidence":
+            previous = session.scalars(select(CaseInputModel).where(CaseInputModel.case_id == case_id,
+                CaseInputModel.input_key == key).order_by(CaseInputModel.version.desc(),
+                CaseInputModel.created_at.desc())).first()
+            if isinstance(value, dict):
+                value = {k: dict(v) if isinstance(v, dict) else v for k, v in value.items()}
+                for k, v in value.items():
+                    if not isinstance(v, dict):
+                        continue
+                    if k in inputs and isinstance(inputs[k], dict):
+                        raw = inputs[k].get("value")
+                        v["value"] = [str(to_decimal(x)) for x in raw] if isinstance(raw, list) else str(to_decimal(raw))
+                    else:
+                        prior = session.scalars(select(CaseInputModel).where(CaseInputModel.case_id == case_id,
+                            CaseInputModel.input_key == k).order_by(CaseInputModel.version.desc(),
+                            CaseInputModel.created_at.desc())).first()
+                        if prior and prior.value_numeric is not None:
+                            v["value"] = str(prior.value_numeric)
+            if previous and isinstance(previous.value_json, dict) and isinstance(value, dict):
+                value = {**previous.value_json, **value}
+            if not isinstance(value, dict) or not all(isinstance(v, dict) and
+                all(isinstance(v.get(k), str) and v[k].strip() for k in ("source", "as_of", "reason"))
+                for v in value.values()):
+                raise ValidationFailed("Input evidence requires source, as-of date and reason")
+            number = None
+        elif key == "transaction_review":
+            if (not isinstance(value, dict) or value.get("purpose") not in
+                {"PRE_ISSUE_PROPOSAL", "RETROSPECTIVE", "POST_LISTING_HOLDING"} or
+                value.get("amount_basis") not in {"APPLICATION", "EXPECTED_ALLOTMENT", "FINAL_EXPOSURE"} or
+                not isinstance(value.get("reason"), str) or len(value["reason"].strip()) < 10):
+                raise ValidationFailed("Transaction purpose, amount basis and explanation required")
+            number = None
+        elif key == "reviewer_recommendation":
+            if (not isinstance(value, dict) or value.get("outcome") not in {"PROPOSE", "DEFER", "DO_NOT_PROPOSE"}
+                or not isinstance(value.get("rationale"), str) or len(value["rationale"].strip()) < 10):
+                raise ValidationFailed("Reviewer recommendation and rationale required")
+            if value["outcome"] == "PROPOSE":
+                try:
+                    quantity = to_decimal(value.get("quantity"))
+                    price = to_decimal(value.get("max_price"))
+                    valid = quantity > 0 and quantity == quantity.to_integral_value() and price > 0
+                except (ValueError, TypeError, ArithmeticError):
+                    valid = False
+                if not valid or not all(isinstance(value.get(k), str) and value[k].strip()
+                                        for k in ("conditions", "stop_loss")):
+                    raise ValidationFailed("A proposal requires shares, maximum price, conditions and stop-loss terms")
+            number = None
+        elif key == "oversubscription_multiples":
+            raw = value if isinstance(value, list) else [value]
+            try:
+                numbers = [to_decimal(x) for x in raw]
+                if not numbers or any(not x.is_finite() or x <= 0 for x in numbers):
+                    raise ValueError()
+            except (ValueError, TypeError, ArithmeticError):
+                raise ValidationFailed("Subscription multiples must be positive") from None
+            value = [str(x) for x in numbers]
+            number = None
+        elif key == "ai_narrative_enabled":
+            if not isinstance(value, bool):
+                raise ValidationFailed("AI narrative preference must be a boolean")
+            if value:
+                from app.modules.generation.note.ai_sections import ai_configuration
+                if not ai_configuration()["configured"]:
+                    raise ValidationFailed("Configure the OpenAI API key before enabling AI narrative")
+            number = None
+        elif key == "tech_led":
+            if not isinstance(value, bool):
+                raise ValidationFailed("Tech-led input must be a boolean")
+            number = None
+        elif key == "allotment_date":
             number = None
         else:
             try:
@@ -131,7 +207,11 @@ def set_case_inputs(case_id, inputs, reviewer, *, session):
                     ("rate" in key or "pct" in key) and number > 100):
                 raise ValidationFailed("Input outside allowed range", {"key": key})
         validated.append((key, value, unit, number))
+    if not validated:
+        return []
     case.current_version += 1
+    session.add(CaseVersionModel(case_id=case.id, version_no=case.current_version,
+                                 reason="Reviewer inputs updated", created_by=reviewer))
     rows = []
     repo = OverrideRepository(session)
     for key, value, unit, number in validated:

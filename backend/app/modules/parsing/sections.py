@@ -65,6 +65,8 @@ def locate_sections(
             )
             continue
         keyword_page = _keyword_page(pages, document.id, name, indexed)
+        if keyword_page is None and _normalise(name) == _normalise("Restated Consolidated Financial Information"):
+            keyword_page = _keyword_page(pages, document.id, "Restated Consolidated Financial Statements", indexed)
         if keyword_page is not None:
             located[name] = SectionRange(
                 name=name,
@@ -128,7 +130,14 @@ def _keyword_page(pages: PageRepository, document_id: str, name: str, indexed) -
 def _assign_ends(located: dict[str, SectionRange], toc_entries: list[tuple[str, int]], indexed) -> None:
     starts = [page_no for _, page_no in toc_entries]
     for name, section in located.items():
-        if not section.found or section.start_page is None or section.method != "toc":
+        if not section.found or section.start_page is None:
+            continue
+        if section.method == "keyword" and _normalise(name) == _normalise("Restated Consolidated Financial Information"):
+            later = [s.start_page for s in located.values() if s.found and s.start_page and s.start_page > section.start_page]
+            end = min(later) - 1 if later else _last_page(indexed, section.start_page)
+            located[name] = SectionRange(name, True, section.start_page, end, section.method, section.confidence)
+            continue
+        if section.method != "toc":
             continue
         later = [page_no for page_no in starts if page_no > section.start_page]
         end = (min(later) - 1) if later else _last_page(indexed, section.start_page)

@@ -64,10 +64,16 @@ def _tonbo_context(include_reviewer_inputs: bool = True) -> EvaluationContext:
             "oversubscription_multiples": [Decimal("25"), Decimal("50")],
             "net_worth": Decimal("19626.95"),
             "paid_up_capital_and_reserves": Decimal("19973"),
+            "existing_group_allotment": Decimal("0"),
         }
         if include_reviewer_inputs
         else {}
     )
+    if reviewer_inputs:
+        reviewer_inputs["input_evidence"] = {
+            k: {"value": v, "verified": True, "source": "test approved evidence", "as_of": "2026-09-30", "reason": "Verified test fixture"}
+            for k, v in reviewer_inputs.items()
+        }
     return EvaluationContext(
         case_id="TONBO-REF-2026",
         regime="MAINBOARD",
@@ -245,6 +251,14 @@ def test_4_14_t1_tonbo_with_inputs_set(tmp_path):
     assert summary.approval_route is not None
     assert summary.approval_route.committee_name == "IPO Committee"
     assert len(repo.get_runs("TONBO-REF-2026")) == 1
+    from dataclasses import replace
+    ctx = _tonbo_context()
+    evidence = {k: {**v, "verified": False} for k, v in ctx.reviewer_inputs["input_evidence"].items()}
+    pending = evaluate_all(ctx.case_id, context=replace(ctx, reviewer_inputs={**ctx.reviewer_inputs,
+        "input_evidence": evidence}), policy_path=write_locked_policy_fixture(tmp_path))
+    single = next(r for r in pending.results if r.rule_id == "mainboard_internal_single_ipo_limit")
+    assert single.status == ComplianceStatus.MANUAL_REVIEW
+    assert single.details["provisional_status"] == "PASS"
 
 
 def test_4_14_t2_inputs_absent_blocks_holding_concentration_limits(tmp_path):
@@ -286,6 +300,15 @@ def test_4_14_t4_any_blocked_or_manual_review_disables_automated_conclusion(tmp_
         policy_path=write_locked_policy_fixture(tmp_path),
     )
     assert summary.counts_by_status["MANUAL_REVIEW"] > 0
+    from dataclasses import replace
+    from app.modules.policy.rule_engine import _qualify_result
+    unverified = _qualify_result(next(r for r in summary.results if r.status == ComplianceStatus.PASS),
+        replace(ctx, reviewer_inputs={}), True)
+    assert unverified.status == ComplianceStatus.MANUAL_REVIEW
+    assert unverified.details["provisional_status"] == "PASS"
+    assert all(r.status not in {ComplianceStatus.PASS, ComplianceStatus.FAIL, ComplianceStatus.CONDITIONAL}
+               for r in evaluate_all("TONBO-REF-2026", context=ctx, policy_path=PROD_POLICY_PATH,
+                                     allow_demo_unverified=True).results)
     assert summary.automated_conclusion_allowed is False
 
 
@@ -337,7 +360,7 @@ def test_4_14_sme_regime_evaluates_end_to_end(tmp_path):
     )
     by_id = {r.rule_id: r for r in summary.results}
     assert by_id["sme_free_float"].status == ComplianceStatus.PASS
-    assert by_id["sme_bank_holding"].status == ComplianceStatus.PASS
+    assert by_id["sme_bank_holding"].status == ComplianceStatus.MANUAL_REVIEW
     assert summary.approval_route.committee_name == "SME IPO Committee"
 
 

@@ -1,0 +1,96 @@
+{
+  "stages": [
+    {
+      "stage": "INGEST",
+      "status": "DONE",
+      "counts": {
+        "documents": 8
+      },
+      "seconds": 0.006
+    },
+    {
+      "stage": "PARSE",
+      "status": "DONE_WITH_EXCEPTIONS",
+      "counts": {
+        "indexed": 7
+      },
+      "seconds": 5.005
+    },
+    {
+      "stage": "EXTRACT",
+      "status": "DONE_WITH_EXCEPTIONS",
+      "counts": {
+        "deferred": 19,
+        "not_available": 25,
+        "extracted_unverified": 80,
+        "manual_review": 2
+      },
+      "seconds": 42.952
+    },
+    {
+      "stage": "VALIDATE",
+      "status": "DONE_WITH_EXCEPTIONS",
+      "counts": {
+        "STALE_DATA": 6
+      },
+      "seconds": 0.34
+    },
+    {
+      "stage": "CALCULATE",
+      "status": "DONE_WITH_EXCEPTIONS",
+      "counts": {
+        "metrics": 108,
+        "blocked": 70,
+        "changed": 38
+      },
+      "seconds": 0.7
+    },
+    {
+      "stage": "POLICY",
+      "status": "DONE_WITH_EXCEPTIONS",
+      "counts": {
+        "PASS": 0,
+        "FAIL": 0,
+        "CONDITIONAL": 0,
+        "MANUAL_REVIEW": 0,
+        "BLOCKED": 24,
+        "NOT_APPLICABLE": 0,
+        "UNVERIFIED": 0
+      },
+      "seconds": 0.685
+    },
+    {
+      "stage": "REG_CHECK",
+      "status": "DONE_WITH_EXCEPTIONS",
+      "counts": {
+        "regulatory_status": "UNVERIFIED"
+      },
+      "seconds": 0.008
+    },
+    {
+      "stage": "GENERATE",
+      "status": "DONE_WITH_EXCEPTIONS",
+      "counts": {
+        "outputs": 3
+      },
+      "seconds": 1.396
+    }
+  ],
+  "workbook_rows": 107,
+  "note_facts": 75,
+  "verified_workbook_rows": 0,
+  "material_note_facts": 0,
+  "note_fact_tags": {
+    "STATUS": 74,
+    "REVIEWER INPUT": 1
+  },
+  "traceability_gate_pass": false,
+  "acceptance_status": "NOT_ACCEPTED",
+  "untraced_workbook_rows": 0,
+  "untraced_note_facts": 0,
+  "untraced_note_labels": {},
+  "generation_messages": [
+    "PDF export unavailable. Install LibreOffice to generate the PDF."
+  ],
+  "completed_without_uncaught_exception": true
+}

@@ -432,11 +432,7 @@ class EvaluationContext:
                             f"reviewer_inputs[{k!r}][{idx}] must not be float; use Decimal"
                         )
 
-        # Allow policy_version_confirmed to also be passed as a reviewer input.
-        confirmed = self.policy_version_confirmed or bool(
-            self.reviewer_inputs.get("policy_version_confirmed", False)
-        )
-        object.__setattr__(self, "policy_version_confirmed", confirmed)
+        # Only the workflow's checked policy confirmation may set this flag.
         object.__setattr__(self, "metrics", MappingProxyType(dict(self.metrics)))
         object.__setattr__(self, "fields", MappingProxyType(dict(self.fields)))
         object.__setattr__(

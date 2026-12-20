@@ -76,7 +76,9 @@ def auto_close_if_cleared(case_id, *, session, now=None):
     now = now or utc_now()
     evidence = load_evidence(session, case_id)
     conflicts = {(c.field_key, c.period) for c in conflicts_for(evidence)}
-    docs = {d.id: d for d in session.scalars(select(DocumentModel).where(DocumentModel.case_id == case_id))}
+    from app.modules.workflow.document_details import effective_document
+    docs = {d.id: effective_document(d, session) for d in session.scalars(
+        select(DocumentModel).where(DocumentModel.case_id == case_id))}
     stale = {(s.field_key, s.period) for s in stale_findings(evidence, docs, now)}
     closed = []
     for row in ExceptionRepository(session).list_by_case(case_id):
@@ -90,8 +92,8 @@ def auto_close_if_cleared(case_id, *, session, now=None):
         reason = None
         if row.type == "MISSING_FIELD":
             reason = "The field now has cited evidence"
-        elif row.type == "LOW_CONFIDENCE" and all(e.confidence >= Decimal("0.90") for e in entries):
-            reason = "Current evidence meets the confidence threshold"
+        elif row.type == "LOW_CONFIDENCE" and all(e.status == "verified" for e in entries):
+            reason = "Current evidence was verified by a reviewer"
         elif row.type == "STALE_DATA" and key not in stale and all(e.document_id in docs for e in entries):
             reason = "Current source data is within the freshness limit"
         if reason:

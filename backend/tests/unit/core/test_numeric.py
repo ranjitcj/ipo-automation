@@ -262,3 +262,30 @@ def test_within_tolerance_rejects_nan():
             Decimal("100"),
             Decimal("0.01"),
         )
+
+def test_numeric_invalid_inputs_and_nil_representation(monkeypatch):
+    import pickle
+    from decimal import InvalidOperation
+    import app.core.numeric as numeric
+    assert repr(NIL) == str(NIL) == "NIL" and pickle.loads(pickle.dumps(NIL)) is NIL
+    for raw in (None, "", "(1", "(-1)", "1-2"):
+        with pytest.raises(InvalidNumber):
+            parse_indian_number(raw)
+    for raw in (None, "-%"):
+        with pytest.raises(InvalidNumber):
+            parse_percentage(raw)
+    for value in ("bad", object()):
+        with pytest.raises((InvalidNumber, TypeError)):
+            to_decimal(value)
+    with pytest.raises(TypeError):
+        within_tolerance(1, Decimal(1), Decimal(0))
+    with pytest.raises(ValueError):
+        within_tolerance(Decimal("NaN"), Decimal(1), Decimal(0))
+    for value, places in ((1, 2), (Decimal(1), True), (Decimal(1), "2")):
+        with pytest.raises(TypeError):
+            round_for_display(value, places)
+    def failed_conversion(_):
+        raise InvalidOperation
+    monkeypatch.setattr(numeric, "Decimal", failed_conversion)
+    with pytest.raises(InvalidNumber):
+        parse_indian_number("12")

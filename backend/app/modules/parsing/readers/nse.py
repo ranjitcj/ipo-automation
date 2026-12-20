@@ -220,6 +220,17 @@ def parse_nse_issue_info(
                         )
                     )
 
+    # Exchange printouts often place the label and value on separate lines.
+    if issue_open_date is None or issue_close_date is None:
+        period = re.search(r"(\d{2}-[A-Za-z]{3}-\d{4})\s+to\s+(\d{2}-[A-Za-z]{3}-\d{4})", text, re.I)
+        if period:
+            issue_open_date = issue_open_date or parse_indian_date(period.group(1))
+            issue_close_date = issue_close_date or parse_indian_date(period.group(2))
+    if lot_size is None:
+        match = re.search(r"(?im)^\s*Bid Lot\s*\n\s*([0-9][0-9,]*)\s+Equity Shares", text)
+        if match:
+            lot_size = parse_decimal_token(match.group(1))
+
     if (
         issue_open_date is not None
         and issue_close_date is not None
@@ -365,6 +376,12 @@ def parse_post_anchor(
                 if parsed_amt is not None:
                     amt_val = parsed_amt[0]
             raw_cat_rows.append((_match_anchor_category(cat_label), shares, amt_val))
+
+    if total_anchor_shares is None:
+        # The NSE security-parameters PDF prints the anchor portion inside Issue size.
+        match = re.search(r"anchor reservation portion of\s*([0-9][0-9,]*)\s*Equity Shares", text, re.I)
+        if match:
+            total_anchor_shares = parse_decimal_token(match.group(1))
 
     if anchor_allotted_shares is None and total_anchor_shares is not None:
         anchor_allotted_shares = total_anchor_shares

@@ -51,6 +51,10 @@ class ExtractedFieldModel(Base):
     superseded: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False, default=utc_now)
 
+    @property
+    def can_undo_verification(self):
+        return self.route == "VALIDATION" and self.run_id.startswith("review-") and not self.superseded
+
 
 class FieldCandidateModel(Base):
     __tablename__ = "field_candidates"

@@ -32,7 +32,7 @@ def _metric_to_dict(metrics: Sequence[CalculatedMetric] | Mapping[str, Calculate
         if not isinstance(metric, CalculatedMetric):
             raise TypeError("metrics must contain CalculatedMetric instances")
         prev = mapped.get(metric.formula_id)
-        if prev is None or metric.computed_at >= prev.computed_at:
+        if prev is None or (metric.period.end_date, metric.computed_at) >= (prev.period.end_date, prev.computed_at):
             mapped[metric.formula_id] = metric
     return mapped
 

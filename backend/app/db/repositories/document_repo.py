@@ -130,7 +130,8 @@ class DocumentRepository:
                 return []
             stmt = stmt.where(DocumentModel.confidentiality.in_(allowed))
         stmt = stmt.order_by(DocumentModel.ingested_at.asc(), DocumentModel.version_no.asc())
-        return list(self._session.scalars(stmt).all())
+        from app.modules.workflow.document_lifecycle import active_documents
+        return active_documents(self._session, case_id, self._session.scalars(stmt).all())
 
     def add_quarantined_sheet(
         self,

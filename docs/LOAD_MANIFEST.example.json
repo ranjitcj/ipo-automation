@@ -1,0 +1,13 @@
+{
+  "issuer_name": "Local timing case",
+  "structure": "OFS",
+  "regime": "MAINBOARD",
+  "documents": [
+    {
+      "path": "REPLACE_WITH_LOCAL_RHP_PATH",
+      "type": "RHP",
+      "kind": "pdf_text",
+      "version_date": "2026-01-01"
+    }
+  ]
+}

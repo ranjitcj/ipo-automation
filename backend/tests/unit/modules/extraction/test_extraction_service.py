@@ -77,3 +77,20 @@ def test_pdf_routes_persist_cited_value(tmp_path, monkeypatch):
         assert row.page_no == 1 and row.excerpt
         assert row.confidence == Decimal("0.920")
     engine.dispose()
+
+
+def test_fresh_issue_requires_explicit_cover_disclosure():
+    from types import SimpleNamespace
+    from app.modules.extraction.summary_text import fresh_issue_candidate
+    task = SimpleNamespace(field=SimpleNamespace(field_key="fresh_issue_amount"),
+                           period="", basis="consolidated", document_id="rhp")
+    cover = SimpleNamespace(pdf_page_no=1, text="RED HERRING PROSPECTUS Fresh Issue Size Offer for Sale Size Not applicable Up to 12,174,046 Equity Shares")
+    assert fresh_issue_candidate(task, [cover]).value == Decimal("0")
+    from app.modules.extraction.summary_text import ofs_only_cover_shares
+    assert ofs_only_cover_shares(cover.text) == Decimal("12174046")
+    assert ofs_only_cover_shares("RED HERRING PROSPECTUS Fresh Issue Size Offer for Sale Size 100") is None
+    cover.text = "RED HERRING PROSPECTUS Fresh Issue Size Offer for Sale 100"
+    assert fresh_issue_candidate(task, [cover]) is None
+    cover.text = "RED HERRING PROSPECTUS Fresh Issue Size Offer for Sale Size Not applicable Up to 12,174,046 Equity Shares"
+    cover.pdf_page_no = 2
+    assert fresh_issue_candidate(task, [cover]) is None

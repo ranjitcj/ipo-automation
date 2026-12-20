@@ -125,8 +125,29 @@ def test_7_3_t1_render_page_image_full_and_clipped(tmp_path):
         render_page_image(doc, 1, 0, image_root=tmp_path)
 
 
-def test_7_4_t1_ocr_page_is_deferred_stub():
+def test_7_4_t1_ocr_page_handles_missing_and_available_engine(tmp_path, monkeypatch):
+    import subprocess
+    monkeypatch.setattr("shutil.which", lambda _: None)
     with pytest.raises(ExtractionError) as exc:
         ocr_page(SimpleNamespace(id="doc-1"), 1)
-    assert exc.value.details.get("ocr_deferred") is True
+    assert exc.value.details.get("ocr_unavailable") is True
     assert exc.value.details.get("page_no") == 1
+
+    path = tmp_path / "scan.pdf"
+    _make_pdf(path, [""])
+    tsv = ("level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n"
+           "5\t1\t1\t1\t1\t1\t10\t20\t30\t40\t95\tRevenue\n"
+           "5\t1\t1\t1\t1\t2\t45\t20\t20\t40\t90\t100\n")
+    monkeypatch.setattr("shutil.which", lambda _: "tesseract")
+    monkeypatch.setattr(subprocess, "run", lambda *args, **kwargs:
+                        SimpleNamespace(stdout=tsv.encode("utf-8")))
+    result = ocr_page(SimpleNamespace(storage_path=str(path)), 1)
+    assert result.text == "Revenue 100"
+    assert len(result.words) == 2
+    assert str(result.mean_conf) == "0.925"
+    def timeout(*args, **kwargs):
+        raise subprocess.TimeoutExpired("tesseract", 90)
+    monkeypatch.setattr(subprocess, "run", timeout)
+    with pytest.raises(ExtractionError) as exc:
+        ocr_page(SimpleNamespace(storage_path=str(path)), 1)
+    assert exc.value.details.get("ocr_failed") is True

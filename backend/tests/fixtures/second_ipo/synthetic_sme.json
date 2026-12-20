@@ -1,0 +1,12 @@
+{
+  "fixture_type": "SYNTHETIC",
+  "issuer_name": "SYNTHETIC SME Example",
+  "regime": "SME",
+  "structure": "FRESH",
+  "fields": [
+    {"field_key":"revenue_from_operations","value":"120","unit":"INR crore","period":"FY26","page":2},
+    {"field_key":"profit_after_tax","value":"12","unit":"INR crore","period":"FY26","page":2},
+    {"field_key":"profit_after_tax","value":"10","unit":"INR crore","period":"FY25","page":3},
+    {"field_key":"issue_price","value":"100","unit":"INR","period":"FY26","page":4}
+  ]
+}
